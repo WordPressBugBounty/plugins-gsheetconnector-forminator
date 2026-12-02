@@ -65,9 +65,8 @@ class FORMI_GSC_googlesheet
 
     private static function creds()
    {
-   return is_multisite()
-   ? get_site_option('forminatorgsc_api_creds')
-   : get_option('forminatorgsc_api_creds');
+   // Stored encrypted; returned decrypted.
+   return GS_FORMNTR_Free_Utility::get_api_credentials();
    }
 
 
@@ -199,7 +198,7 @@ class FORMI_GSC_googlesheet
             }
          }
          $tokenJson = json_encode($tokenData);
-         update_option('gs_formntr_token', $tokenJson);
+         update_option('gs_formntr_token', GS_FORMNTR_Credential_Crypto::encrypt($tokenJson));
 
 
       } catch (Exception $e) {
@@ -247,10 +246,10 @@ class FORMI_GSC_googlesheet
         if ($maunal_setting == '1')
             $tokenData = json_decode(get_option('gs_frmin_token_manual'), true);
         else
-            $tokenData = json_decode(get_option('gs_formntr_token'), true);;
+            $tokenData = json_decode(GS_FORMNTR_Credential_Crypto::decrypt(get_option('gs_formntr_token')), true);
         //$tokenData = json_decode(get_option('gs_formntr_token'), true);
         if (!isset($tokenData['refresh_token']) || empty($tokenData['refresh_token'])) {
-            throw new LogicException("Auth, Invalid OAuth2 access token");
+            throw new LogicException("Auth, Invalid OAuth2 access token (Existing Method)");
             exit();
         }
 

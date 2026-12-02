@@ -33,7 +33,7 @@ $feed_name = $feed_record ? $feed_record['feed_name'] : '';
 // Feed creation timestamp (stored MySQL datetime) for the Feed Details panel.
 $feed_created_raw = ($feed_record && isset($feed_record['created_at'])) ? $feed_record['created_at'] : '';
 if ($feed_created_raw !== '' && $feed_created_raw !== '1970-01-01 00:00:00') {
-    $feed_created_display = date(get_option('date_format') . ' ' . get_option('time_format'), strtotime($feed_created_raw));// phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date
+    $feed_created_display = date(get_option('date_format') . ' ' . get_option('time_format'), strtotime($feed_created_raw)); // phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date
 
     $feed_tz_string = get_option('timezone_string');
     if ($feed_tz_string) {
@@ -163,7 +163,7 @@ if (!empty($formntr_email_account) && $formntr_per == 'valid') {
                 <div class="col-6 res-top-20">
                     <div class="form-group field-row mr-10">
                         <label
-                            for="edit-sheet-name"><?php echo esc_html(__('Sheet Name', 'gsheetconnector-forminator')); ?>
+                            for="edit-sheet-name"><?php echo esc_html(__('Google Spreadsheet Name', 'gsheetconnector-forminator')); ?>
                             <span class="tooltip"
                                 data-tooltip="<?php echo esc_html(__("Enter the exact name of your Google Spreadsheet (as shown in Google Sheets).", 'gsheetconnector-forminator')); ?>"
                                 data-tooltip-pos="right" data-tooltip-length="medium">
@@ -178,7 +178,7 @@ if (!empty($formntr_email_account) && $formntr_per == 'valid') {
                 <div class="col-6 res-top-20">
                     <div class="form-group field-row mr-10">
                         <label
-                            for="edit-sheet-id"><?php echo esc_html(__('Sheet ID', 'gsheetconnector-forminator')); ?>
+                            for="edit-sheet-id"><?php echo esc_html(__('Google Spreadsheet ID', 'gsheetconnector-forminator')); ?>
                             <span class="tooltip"
                                 data-tooltip="<?php echo esc_html(__("Paste the Spreadsheet ID from your Google Sheet URL. (Example: ", 'gsheetconnector-forminator')); ?> https://docs.google.com/spreadsheets/d/**SPREADSHEET_ID**/edit)"
                                 data-tooltip-pos="right" data-tooltip-length="medium">
@@ -193,7 +193,7 @@ if (!empty($formntr_email_account) && $formntr_per == 'valid') {
                 <div class="col-6 mt-20">
                     <div class="form-group field-row mr-10">
                         <label
-                            for="edit-tab-name"><?php echo esc_html(__('Tab Name', 'gsheetconnector-forminator')); ?>
+                            for="edit-tab-name"><?php echo esc_html(__('Google Spreadsheet Tab Name', 'gsheetconnector-forminator')); ?>
                             <span class="tooltip"
                                 data-tooltip="<?php echo esc_html(__("Enter the exact sheet tab name (e.g., Sheet1) from the bottom of your Google Spreadsheet.", 'gsheetconnector-forminator')); ?>"
                                 data-tooltip-pos="right" data-tooltip-length="medium">
@@ -208,7 +208,7 @@ if (!empty($formntr_email_account) && $formntr_per == 'valid') {
                 <div class="col-6 mt-20">
                     <div class="form-group field-row mr-10">
                         <label
-                            for="edit-tab-id"><?php echo esc_html(__('Tab ID', 'gsheetconnector-forminator')); ?>
+                            for="edit-tab-id"><?php echo esc_html(__('Google Spreadsheet Tab ID', 'gsheetconnector-forminator')); ?>
                             <span class="tooltip"
                                 data-tooltip="<?php echo esc_html(__("Get the Tab ID from your sheet URL after gid=.", 'gsheetconnector-forminator')); ?>"
                                 data-tooltip-pos="right" data-tooltip-length="medium">
@@ -220,10 +220,6 @@ if (!empty($formntr_email_account) && $formntr_per == 'valid') {
                         <span class="field-error-msg" id="edit-tab-id-error"></span>
                     </div> <!-- field row #end -->
                 </div>
-
-
-
-
                 <div class="sheet-url field-row mt-20" id="sheet-url">
                     <?php if ((isset($sheet_id) && $sheet_id != "") && (isset($tab_id) && $tab_id != "")) : ?>
                         <div class="d-flex align-center gap-10">
@@ -247,10 +243,6 @@ if (!empty($formntr_email_account) && $formntr_per == 'valid') {
                         </div>
                     <?php endif; ?>
                 </div>
-
-
-
-
                 <?php $gs_formntr_auth_method = get_option('gs_formntr_manual_setting', '0'); ?>
                 <div class="field-row mt-20" id="">
                     <input type="submit"
@@ -368,7 +360,7 @@ if (!empty($formntr_email_account) && $formntr_per == 'valid') {
                 <div class="row">
                     <div class="col-4">
                         <div class="mr-10">
-                            <label><?php echo esc_html(__('Sheet Name', 'gsheetconnector-forminator')); ?></label>
+                            <label><?php echo esc_html(__('Google Spreadsheet Name', 'gsheetconnector-forminator')); ?></label>
                             <select name="gscf-ff[gsc-fluentform-sheet-id]" class="auto-select-display w-100 mt-5" id="gsc-fluentform-sheet-id">
                                 <option value="">
                                     <?php echo esc_html(__('Select', 'gsheetconnector-forminator')); ?>
@@ -383,7 +375,7 @@ if (!empty($formntr_email_account) && $formntr_per == 'valid') {
                     <span class="loading-sign">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
                     <i class="errorSelect errorSelectsheet"></i>
                     <div class="col-4">
-                        <label><?php echo esc_html(__('Sheet Tab Name', 'gsheetconnector-forminator')); ?></label>
+                        <label><?php echo esc_html(__('Google Spreadsheet Tab Name', 'gsheetconnector-forminator')); ?></label>
                         <select name="gscf-ff[gs-sheet-tab-name]" class="auto-select-display w-100 mt-5" id="gscfff-sheet-tab-name">
                             <option value="">
                                 <?php echo esc_html(__('Select', 'gsheetconnector-forminator')); ?>
@@ -689,6 +681,13 @@ if (!empty($formntr_email_account) && $formntr_per == 'valid') {
                             <span class="slider round button-toggle"></span>
                         </label>
                     </div>
+                    <div class="toggle-button freeze-column-toggle d-flex align-items-center justify-between mb-15">
+                        <span class="label-text fw-400"><?php esc_html_e('Freeze Column', 'gsheetconnector-forminator'); ?></span>
+                        <label class="switch">
+                            <input type="checkbox" id="freeze-column-checkbox" name="forminatorform-gs[freeze_colum,n]" value="true" disabled>
+                            <span class="slider round button-toggle"></span>
+                        </label>
+                    </div>
                 </div>
 
                 <div class="sheet_sorting sheet_formatting mb-15">
@@ -897,6 +896,69 @@ if (!empty($formntr_email_account) && $formntr_per == 'valid') {
                     <p id="popup-message">Starting...</p>
                     <p id="popup-progress" style="font-weight:bold;">0 / 0</p>
                     <button id="popup-close">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="google-sheet-sync gsfrmnp-cron-card shadow-box mt-40 p-30">
+        <div class="current-toggle-wrapper d-flex justify-between align-center">
+            <div class="heading mt-0 mb-0"><?php esc_html_e('Cron Schedule', 'gsheetconnector-forminator'); ?><span class="pro-ver"><?php esc_html_e('PRO', 'gsheetconnector-forminator'); ?></span></div>
+            <div class="custom-check d-flex align-center gap-10">
+                <input type="checkbox" id="sheet_cron-checkbox" name="gscf-frmn[sheet_cron]" value="1" checked disabled>
+                <label for="sheet_cron-checkbox" class="button-toggle"></label>
+            </div>
+        </div>
+
+        <div class="cron-settings-row mt-20" id="cron-settings-row">
+            <p class="mb-20"><?php esc_html_e('Automatically send entries that are not yet in the Google Sheet, on a schedule.', 'gsheetconnector-forminator'); ?></p>
+
+            <div class="radio-group d-flex gap-20 mb-20">
+                <label><input type="radio" name="gscf-frmn[schedule_type]" value="auto" checked disabled> <?php esc_html_e('Automatic Scheduling', 'gsheetconnector-forminator'); ?></label>
+                <label><input type="radio" name="gscf-frmn[schedule_type]" value="none" disabled> <?php esc_html_e('Not Scheduled', 'gsheetconnector-forminator'); ?></label>
+            </div>
+
+            <div id="automatic-options" class="sub-section">
+                <div class="radio-group d-flex gap-20 mb-20">
+                    <label><input type="radio" name="gscf-frmn[auto_option]" value="recurrence" checked disabled> <?php esc_html_e('Schedule Recurrence', 'gsheetconnector-forminator'); ?></label>
+                    <label><input type="radio" name="gscf-frmn[auto_option]" value="weekly" disabled> <?php esc_html_e('Every week on…', 'gsheetconnector-forminator'); ?></label>
+                    <label><input type="radio" name="gscf-frmn[auto_option]" value="once" disabled> <?php esc_html_e('One time run at…', 'gsheetconnector-forminator'); ?></label>
+                </div>
+
+                <div id="recurrence-options" class="form-group">
+                    <select name="gscf-frmn[recurrence_frequency]" disabled>
+                        <option value="10min" selected="selected" disabled><?php esc_html_e('Every Ten Minutes', 'gsheetconnector-forminator'); ?></option>
+                        <option value="30min"><?php esc_html_e('Every Thirty Minutes', 'gsheetconnector-forminator'); ?></option>
+                        <option value="daily"><?php esc_html_e('Once Daily', 'gsheetconnector-forminator'); ?></option>
+                        <option value="twicedaily"><?php esc_html_e('Twice Daily', 'gsheetconnector-forminator'); ?></option>
+                        <option value="15days"><?php esc_html_e('Every Fifteen Days', 'gsheetconnector-forminator'); ?></option>
+                        <option value="monthly"><?php esc_html_e('Monthly', 'gsheetconnector-forminator'); ?></option>
+                    </select>
+                </div>
+
+                <div id="weekly-options" class="form-group" style="display:none;">
+                    <select name="gscf-frmn[weekly_day]">
+                        <option value="sun" selected="selected"><?php esc_html_e('Sunday', 'gsheetconnector-forminator'); ?></option>
+                        <option value="mon"><?php esc_html_e('Monday', 'gsheetconnector-forminator'); ?></option>
+                        <option value="tue"><?php esc_html_e('Tuesday', 'gsheetconnector-forminator'); ?></option>
+                        <option value="wed"><?php esc_html_e('Wednesday', 'gsheetconnector-forminator'); ?></option>
+                        <option value="thu"><?php esc_html_e('Thursday', 'gsheetconnector-forminator'); ?></option>
+                        <option value="fri"><?php esc_html_e('Friday', 'gsheetconnector-forminator'); ?></option>
+                        <option value="sat"><?php esc_html_e('Saturday', 'gsheetconnector-forminator'); ?></option>
+                    </select>
+                </div>
+
+                <div id="once-options" class="form-group d-flex gap-10 flex-wrap" style="display:none;">
+                    <div class="d-flex align-center gap-10 cron-one-time-run">
+                        <div class="form-group w-100">
+                            <label for="one_time_date"><?php esc_html_e('Pick Date', 'gsheetconnector-forminator'); ?></label>
+                            <input type="date" id="one_time_date" name="gscf-frmn[one_time_date]" value="" min="<?php echo esc_attr(wp_date('Y-m-d')); ?>">
+                        </div>
+                        <div class="form-group w-100">
+                            <label for="one_time_time"><?php esc_html_e('Pick Time', 'gsheetconnector-forminator'); ?></label>
+                            <input type="time" id="one_time_time" name="gscf-frmn[one_time_time]" value="">
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

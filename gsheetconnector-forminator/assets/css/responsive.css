@@ -298,7 +298,8 @@
   }
   /** End Integration Tab Panel Section **/
   /*Start Integration Debug LOG */
-  .gsfrm-free .error-log-table {
+  .gsfrm-free .error-log-table,
+  .gsfrm-free .gsfrmnf-error-log-table {
     width: 100%;
     min-width: 900px;
     border-collapse: collapse;

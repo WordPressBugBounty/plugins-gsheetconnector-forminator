@@ -1,0 +1,165 @@
+.gsfrmng-free .gsfrmng-activate-banner {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  background: linear-gradient(90deg, #eff6ff, #ffffff);
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  margin: 40px 20px 20px 20px;
+  position: relative;
+}
+
+.gsfrmng-free .gsfrmng-activate-logo img {
+  width: 100%;
+  max-width: 240px;
+  object-fit: contain;
+}
+
+.gsfrmng-free .gsfrmng-activate-content-header {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e3a8a;
+  line-height: normal;
+}
+
+.gsfrmng-free .gsfrmng-activate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+.gsfrmng-free .gsfrmng-btn-activate {
+  background: #2563eb;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.gsfrmng-btn-activate:hover {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.gsfrmng-free .gsfrmng-btn-secondary,
+.gsfrmng-free .gsfrmng-btn-secondary:hover {
+  text-decoration: underline;
+  color: #000;
+}
+
+.gsfrmng-free .gsfrmng-upgrade-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-size: 16px;
+  color: #787c82;
+}
+
+.gsfrmng-free .gsfrmng-review-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(90deg, #ecfdf5, #ffffff);
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  margin: 40px 20px 20px 20px;
+  position: relative;
+}
+
+.gsfrmng-free .gsfrmng-review-content {
+  flex: 1;
+}
+
+.gsfrmng-free .gsfrmng-review-heading {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #065f46;
+  line-height: normal;
+}
+
+.gsfrmng-free .gsfrmng-review-content p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.gsfrmng-free .gsfrmng-review-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.gsfrmng-free .gsfrmng-review-button {
+  background: #199436;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.gsfrmng-free .gsfrmng-review-button:hover {
+  background: #15803d;
+  color: #fff;
+}
+
+.gsfrmng-free .gsfrmng-review-dismiss {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+}
+
+.gsfrmng-free .gsfrmng-review-dismiss:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.gsfrmng-free .gsfrmng-review-help {
+  color: #374151;
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.gsfrmng-free .gsfrmng-review-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 18px;
+  color: #787c82;
+}
+
+@media (max-width: 782px) {
+  .gsfrmng-free .gsfrmng-activate-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .gsfrmng-free .gsfrmng-activate-logo img {
+    max-width: 160px;
+  }
+
+  .gsfrmng-free .gsfrmng-review-banner {
+    align-items: flex-start;
+  }
+}

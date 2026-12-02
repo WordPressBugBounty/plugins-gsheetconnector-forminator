@@ -1,61 +1,118 @@
-# Translation file
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Project-Id-Version: GSheetConnector for Forminator Forms\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-24 17:58+0530\n"
+"PO-Revision-Date: 2026-11-27 21:25+0530\n"
+"Last-Translator: POForge <noreply@poforge.com>\n"
+"Language-Team: fr_FR <noreply@poforge.com>\n"
 "Language: fr_FR\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.9\n"
 
 msgid "Hey %1$s"
-msgstr "Bonjour %1$s"
+msgstr "Salut %1$s"
 
-msgid "Please help us improve %2$s! If you opt-in, some data about your usage of %2$s will be sent to %5$s. If you skip this, that's okay! %2$s will still work just fine."
-msgstr "S'il vous plaît, aidez-nous à améliorer %2$s! Si vous acceptez, certaines données sur votre utilisation de %2$s seront envoyées à %5$s. Si vous sautez ceci, c'est ok ! %2$s fonctionnera encore très bien."
+msgid ""
+"Please help us improve %2$s! If you opt-in, some data about your usage of %2$s "
+"will be sent to %5$s. If you skip this, that's okay! %2$s will still work just "
+"fine."
+msgstr ""
+"Veuillez nous aider à améliorer %2$s ! Si vous choisissez de participer, "
+"certaines données concernant votre utilisation de %2$s seront envoyées à %5$s. Si "
+"vous sautez cela, ce n'est pas grave ! %2$s fonctionnera toujours très bien."
 
-msgid "Forminator Google Sheet Connector Add-on requires Forminator plugin to be installed and activated."
-msgstr "Le module complémentaire Forminator Google Sheet Connector nécessite l’installation et l’activation du plug-in Forminator."
+msgid ""
+"Forminator Google Sheet Connector Add-on requires Forminator plugin to be "
+"installed and activated."
+msgstr ""
+"L'extension Forminator Google Sheet Connector nécessite que le plugin Forminator "
+"soit installé et activé."
 
 msgid "Google Sheet"
-msgstr "Feuille Google"
+msgstr "Google Sheet"
+
+msgid "Google Sheets"
+msgstr "Google Sheets"
 
 msgid "Settings"
-msgstr "Préférences"
+msgstr "Paramètres"
 
 msgid "GSheetConnector for Forminator Forms"
-msgstr "GSheetConnector pour les formulaires Forminator"
+msgstr "GSheetConnector pour Forminator Forms"
 
 msgid "Upgrade to Pro"
-msgstr "Passez à la version PRO"
+msgstr "Passer à Pro"
 
 msgid "View Documentation"
-msgstr "Documentation en ligne"
+msgstr "Voir la documentation"
 
 msgid "Docs"
 msgstr "Docs"
 
 msgid "Get Support"
-msgstr "Ticket de support"
+msgstr "Obtenir de l'aide"
 
 msgid "Support"
 msgstr "Support"
 
-msgid "Error Log"
-msgstr "Log des erreurs"
+msgid "Permission denied."
+msgstr "Permission refusée."
 
-msgid "Error logs are saved in the database. Please clear them regularly to avoid increasing the database size."
-msgstr "Les journaux d’erreurs sont enregistrés dans la base de données. Veuillez les vider régulièrement afin d’éviter d’augmenter sa taille."
+msgid "Entries"
+msgstr "Entrées"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "No entries"
+msgstr "Aucune entrée"
+
+msgid "Total Entries"
+msgstr "Total des entrées"
+
+msgid "New Today"
+msgstr "Nouveau aujourd'hui"
+
+msgid "Entries Dashboard"
+msgstr "Tableau de bord des entrées"
+
+msgid "Form"
+msgstr "Formulaire"
+
+msgid "All Forms (%s)"
+msgstr "Tous les formulaires (%s)"
+
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+msgid "Entries Over Time (Last %d Days)"
+msgstr "Entrées au fil du temps (Derniers %d jours)"
+
+msgid "Entries by Form"
+msgstr "Entrées par formulaire"
+
+msgid "View All Entries"
+msgstr "Voir toutes les entrées"
+
+msgid "Error Log"
+msgstr "Journal des erreurs"
+
+msgid ""
+"Error logs are saved in the database. Please clear them regularly to avoid "
+"increasing the database size."
+msgstr ""
+"Les journaux d'erreurs sont enregistrés dans la base de données. Veuillez les "
+"effacer régulièrement pour éviter d'augmenter la taille de la base de données."
 
 msgid "Clear Logs"
-msgstr "Effacer"
+msgstr "Effacer les journaux"
 
 msgid "Download CSV"
-msgstr "Télécharger"
+msgstr "Télécharger CSV"
 
 msgid "Copy Logs"
 msgstr "Copier les journaux"
@@ -64,7 +121,7 @@ msgid "Date"
 msgstr "Date"
 
 msgid "Error ID"
-msgstr "Log des erreurs"
+msgstr "ID d'erreur"
 
 msgid "Code"
 msgstr "Code"
@@ -76,10 +133,193 @@ msgid "Details"
 msgstr "Détails"
 
 msgid "No logs found"
-msgstr "Aucune erreur n’a été trouvée."
+msgstr "Aucun journal trouvé"
 
-msgid "Permission denied."
-msgstr "Autorisation refusée."
+msgid "GSheetConnector"
+msgstr "GSheetConnector"
+
+msgid "Authenticate with Your Google Account"
+msgstr "Authentifiez-vous avec votre compte Google"
+
+msgid "Your connection has expired or hasn’t been set up yet."
+msgstr "Votre connexion a expiré ou n’a pas encore été configurée."
+
+msgid ""
+"Your Google connection for <strong>GSheetConnector for Forminator Forms</strong> "
+"is missing or expired. Please authenticate to continue syncing data without "
+"interruptions."
+msgstr ""
+"Votre connexion Google pour <strong>GSheetConnector pour Forminator Forms</"
+"strong> est manquante ou expirée. Veuillez vous authentifier pour continuer à "
+"synchroniser les données sans interruptions."
+
+msgid "Authenticate Now"
+msgstr "S'authentifier maintenant"
+
+msgid "Learn How"
+msgstr "Apprendre comment"
+
+msgid "Dismiss"
+msgstr "Ignorer"
+
+msgid "Enjoying the Plugin?"
+msgstr "Vous appréciez le plugin ?"
+
+msgid ""
+"If you are enjoying <strong>GSheetConnector for Forminator Forms</strong> please "
+"consider leaving a 5-star review. Your support helps us improve and grow."
+msgstr ""
+"Si vous appréciez <strong>GSheetConnector pour Forminator Forms</strong>, "
+"veuillez envisager de laisser un avis 5 étoiles. Votre soutien nous aide à nous "
+"améliorer et à croître."
+
+msgid "Ok, you deserve it!"
+msgstr "D'accord, vous le méritez !"
+
+msgid "I already did"
+msgstr "Je l'ai déjà fait"
+
+msgid "I need help"
+msgstr "J'ai besoin d'aide"
+
+msgid "Maybe Later"
+msgstr "Peut-être plus tard"
+
+msgid "Dismiss review notice"
+msgstr "Ignorer l'avis"
+
+msgid "Privacy Policy"
+msgstr "Politique de confidentialité"
+
+msgid "GSheetConnector Privacy Policy"
+msgstr "Politique de confidentialité GSheetConnector"
+
+msgid "Forminator Form Submissions and Google Sheets Integration"
+msgstr "Soumissions de formulaires Forminator et intégration avec Google Sheets"
+
+msgid ""
+"When you submit an inquiry through our website's Forminator forms, we collect the "
+"personal information you provide, such as your name, email address, phone number, "
+"and message details, for the purpose of processing your submission, responding to "
+"your inquiry, and providing relevant support."
+msgstr ""
+"Lorsque vous soumettez une demande via les formulaires Forminator de notre site "
+"web, nous collectons les informations personnelles que vous fournissez, telles "
+"que votre nom, adresse e-mail, numéro de téléphone et détails du message, dans le "
+"but de traiter votre soumission, de répondre à votre demande et de fournir un "
+"support pertinent."
+
+msgid "Use of Third-Party Services"
+msgstr "Utilisation de services tiers"
+
+msgid ""
+"To manage and process form submissions, we may use the following third-party "
+"services:"
+msgstr ""
+"Pour gérer et traiter les soumissions de formulaire, nous pouvons utiliser les "
+"services tiers suivants :"
+
+msgid "Google Sheets (Google LLC):"
+msgstr "Google Sheets (Google LLC) :"
+
+msgid ""
+"When a form is connected to Google Sheets, the submitted information may be "
+"transmitted to and stored in the connected Google spreadsheet. This allows us to "
+"organize submissions, manage inquiries, and follow up on requests. Google's "
+"handling of personal information is described in its"
+msgstr ""
+"Lorsqu'un formulaire est connecté à Google Sheets, les informations soumises "
+"peuvent être transmises et stockées dans la feuille de calcul Google connectée. "
+"Cela nous permet d'organiser les soumissions, de gérer les demandes et de suivre "
+"les requêtes. Le traitement par Google des informations personnelles est décrit "
+"dans son"
+
+msgid "GSheetConnector:"
+msgstr "GSheetConnector :"
+
+msgid ""
+"We use GSheetConnector to integrate supported website forms with Google Sheets. "
+"The integration facilitates the transfer of form submission data between the "
+"website and the connected Google services. For more information about "
+"GSheetConnector's data handling practices, please review the"
+msgstr ""
+"Nous utilisons GSheetConnector pour intégrer les formulaires de site Web pris en "
+"charge avec Google Sheets. L'intégration facilite le transfert des données de "
+"soumission de formulaire entre le site Web et les services Google connectés. Pour "
+"plus d'informations sur les pratiques de traitement des données de "
+"GSheetConnector, veuillez consulter le"
+
+msgid "Data Sharing and Retention"
+msgstr "Partage et conservation des données"
+
+msgid ""
+"We do not sell personal information collected through our Forminator forms. "
+"Access to submitted information is limited to authorized personnel and service "
+"providers as necessary for the purposes described in this policy."
+msgstr ""
+"Nous ne vendons pas les informations personnelles collectées via nos formulaires "
+"Forminator. L'accès aux informations soumises est limité au personnel autorisé et "
+"aux prestataires de services si nécessaire pour les finalités décrites dans cette "
+"politique."
+
+msgid ""
+"We retain personal information only for as long as reasonably necessary to "
+"fulfill the purpose for which it was collected, provide support, maintain "
+"relevant records, or comply with applicable legal obligations. When the "
+"information is no longer required, we take appropriate steps to delete it, "
+"subject to applicable retention requirements."
+msgstr ""
+"Nous conservons les informations personnelles uniquement aussi longtemps que "
+"raisonnablement nécessaire pour remplir l'objectif pour lequel elles ont été "
+"collectées, fournir un support, maintenir des dossiers pertinents ou respecter "
+"les obligations légales applicables. Lorsque les informations ne sont plus "
+"nécessaires, nous prenons des mesures appropriées pour les supprimer, sous "
+"réserve des exigences de conservation applicables."
+
+msgid "Your Privacy Rights"
+msgstr "Vos droits en matière de vie privée"
+
+msgid ""
+"Depending on your location and applicable data protection laws, you may have the "
+"right to request access to, correction of, or deletion of your personal "
+"information, or to object to or restrict certain processing activities. To "
+"exercise applicable rights or ask questions about how your information is "
+"handled, please contact us using the contact details provided on this website."
+msgstr ""
+"En fonction de votre emplacement et des lois sur la protection des données "
+"applicables, vous pouvez avoir le droit de demander l'accès, la correction ou la "
+"suppression de vos informations personnelles, ou de vous opposer à ou de "
+"restreindre certaines activités de traitement. Pour exercer vos droits "
+"applicables ou poser des questions sur la façon dont vos informations sont "
+"traitées, veuillez nous contacter en utilisant les coordonnées fournies sur ce "
+"site Web."
+
+msgid ""
+"Your form submission will be securely sent to and stored in Google Sheets to help "
+"us process your request and respond to your inquiry."
+msgstr ""
+"Votre soumission de formulaire sera envoyée et stockée en toute sécurité dans "
+"Google Sheets pour nous aider à traiter votre demande et à répondre à votre "
+"requête."
+
+msgid "Powered by"
+msgstr "Propulsé par"
+
+msgid "Privacy, GDPR & Branding settings saved successfully."
+msgstr ""
+"Paramètres de confidentialité, de RGPD et de branding enregistrés avec succès."
+
+msgid "Invalid form ID."
+msgstr "ID de formulaire invalide."
+
+msgid "You are not allowed to preview this form."
+msgstr "Vous n'êtes pas autorisé à prévisualiser ce formulaire."
+
+msgid "Form Preview"
+msgstr "Aperçu du formulaire"
+
+msgid "Unable to load form preview."
+msgstr "Impossible de charger l'aperçu du formulaire."
 
 msgid "Select"
 msgstr "Sélectionner"
@@ -88,25 +328,30 @@ msgid "Not connected"
 msgstr "Non connecté"
 
 msgid "No Form Feeds Created Yet"
-msgstr "Aucun flux de formulaire créé pour l’instant"
+msgstr "Aucun flux de formulaire n’a encore été créé"
 
-msgid "Connect your form to Google Sheets to automatically sync submissions in real time. Create a feed to start sending data to your spreadsheet."
-msgstr "Connectez votre formulaire à Google Sheets pour synchroniser automatiquement les envois en temps réel. Créez un flux pour commencer à envoyer des données vers votre feuille de calcul."
+msgid ""
+"Connect your form to Google Sheets to automatically sync submissions in real "
+"time. Create a feed to start sending data to your spreadsheet."
+msgstr ""
+"Connectez votre formulaire à Google Sheets pour synchroniser automatiquement les "
+"soumissions en temps réel. Créez un flux pour commencer à envoyer des données "
+"vers votre feuille de calcul."
 
 msgid "Create Feed"
-msgstr "Créer un nouveau"
+msgstr "Créer un flux"
 
 msgid "Error log table not found."
-msgstr "Table des journaux d'erreurs introuvable."
+msgstr "Tableau des journaux d'erreur introuvable."
 
 msgid "Logs are cleared."
-msgstr "Les journaux ont été supprimés."
+msgstr "Les journaux ont été effacés."
 
 msgid "Please enter a feed name and select a form."
-msgstr "Veuillez saisir un nom de flux et sélectionner un formulaire."
+msgstr "Veuillez entrer un nom de flux et sélectionner un formulaire."
 
 msgid "A feed with this name already exists for this form."
-msgstr "Un flux portant ce nom existe déjà pour ce formulaire."
+msgstr "Un flux avec ce nom existe déjà pour ce formulaire."
 
 msgid "Feed added successfully."
 msgstr "Flux ajouté avec succès."
@@ -115,85 +360,90 @@ msgid "Something went wrong. Please try again."
 msgstr "Une erreur s’est produite. Veuillez réessayer."
 
 msgid "Invalid security token"
-msgstr "Jeton de sécurité non valide"
+msgstr "Jeton de sécurité invalide"
 
 msgid "Invalid feed ID"
-msgstr "ID du flux non valide"
+msgstr "ID de flux invalide"
 
 msgid "Feed name cannot be empty"
 msgstr "Le nom du flux ne peut pas être vide"
 
 msgid "Feed not found"
-msgstr "Aucun fil trouvé !"
+msgstr "Flux introuvable"
 
 msgid "Failed to update feed name"
 msgstr "Échec de la mise à jour du nom du flux"
 
 msgid "Feed name updated successfully"
-msgstr "Flux ajouté avec succès."
+msgstr "Nom du flux mis à jour avec succès"
 
 msgid "Failed to delete feed"
-msgstr "Impossible de supprimer le flux"
+msgstr "Échec de la suppression du flux"
 
 msgid "Feed deleted successfully"
-msgstr "Flux ajouté avec succès."
+msgstr "Flux supprimé avec succès"
 
 msgid "You do not have permission to change feed status."
-msgstr "Vous n’avez pas la permission d'accéder à cette page."
+msgstr "Vous n'avez pas la permission de changer l'état du flux."
 
 msgid "Failed to update feed status"
 msgstr "Échec de la mise à jour de l'état du flux"
 
 msgid "Feed enabled"
-msgstr "Nom du flux"
+msgstr "Flux activé"
 
 msgid "Feed disabled"
-msgstr "Nom du flux"
+msgstr "Flux désactivé"
 
 msgid "Forminator Data Settings saved successfully."
-msgstr "Les paramètres de données Forminator ont été enregistrés avec succès."
+msgstr "Paramètres de données de Forminator enregistrés avec succès."
 
 msgid "Feed name already exists in the list, Please enter unique name of feed."
-msgstr "Le nom du flux existe déjà dans la liste, veuillez saisir le nom unique du flux."
+msgstr ""
+"Le nom du feed existe déjà dans la liste. Veuillez saisir un nom de feed unique."
 
 msgid "There's something wrong with your code..."
-msgstr "Il ya quelque chose de mal avec votre code ..."
+msgstr "Il y a un problème avec votre code..."
 
 msgid "Administrator"
 msgstr "Administrateur"
 
 msgid "Please rate"
-msgstr "S’il vous plaît noter"
+msgstr "Veuillez évaluer"
 
 msgid "on"
-msgstr "activé"
+msgstr "sur"
 
 msgid "WordPress.org"
 msgstr "WordPress.org"
 
 msgid "to help us spread the word."
-msgstr "pour nous aider à passer le mot."
+msgstr "pour nous aider à faire passer le mot."
 
 msgid "Version:"
 msgstr "Version :"
 
 msgid "Plugins"
-msgstr "Extensions gratuites"
+msgstr "Plugins"
 
 msgid " Google - "
-msgstr "Sélectionnez Google Sheet dans votre compte Google."
+msgstr " Google - "
 
 msgid "  API Settings"
-msgstr "  Paramètres de l’API"
+msgstr "  Paramètres de l'API"
 
-msgid "Create new google APIs with Client ID and Client Secret keys to get an access for the google drive and google sheets."
-msgstr "Créez de nouvelles API Google avec des clés d’ID client et de clé secrète client pour obtenir un accès à Google Drive et Google Sheets. "
+msgid ""
+"Create new google APIs with Client ID and Client Secret keys to get an access for "
+"the google drive and google sheets."
+msgstr ""
+"Créez de nouvelles API Google avec les clés Client ID et Client Secret pour "
+"obtenir un accès à Google Drive et Google Sheets."
 
 msgid "Client Id"
-msgstr "ID Client"
+msgstr "ID client"
 
 msgid "Client Secret"
-msgstr "Client Secret"
+msgstr "Secret Client"
 
 msgid "Client Token"
 msgstr "Jeton client"
@@ -202,97 +452,111 @@ msgid "Click here to generate an Authentication Token"
 msgstr "Cliquez ici pour générer un jeton d’authentification"
 
 msgid "Save"
-msgstr "Sauvegarder"
+msgstr "Enregistrer"
 
 msgid "Reset"
 msgstr "Réinitialiser"
 
 msgid "Use Existing Client/Secret Key (Auto Google API Configuration)"
-msgstr "Utiliser une clé client/secrète existante (configuration automatique de l’API Google)"
+msgstr ""
+"Utiliser la clé client/secret existante (Configuration automatique de l'API "
+"Google)"
 
 msgid "invalid"
-msgstr "non valide"
+msgstr "invalide"
 
 msgid "Not Connected"
 msgstr "Non connecté"
 
 msgid "Back to Feeds List"
-msgstr "Retour à la liste des flux"
+msgstr "Retour à la Liste des Flux"
 
 msgid "Google Account Connection"
-msgstr "Connecteur CF7 Google Sheets"
+msgstr "Connexion au compte Google"
 
 msgid "Connected Email Account"
-msgstr "Compte de messagerie connecté :"
+msgstr "Compte email connecté"
 
 msgid "Connected"
-msgstr "Nom des feuilles connectées"
+msgstr "Connecté"
 
 msgid "Feed Details"
 msgstr "Détails du flux"
 
-msgid "Displays the form and feed information used for Google Sheets synchronization."
-msgstr "Affiche le formulaire et les informations du flux utilisés pour la synchronisation avec Google Sheets."
+msgid ""
+"Displays the form and feed information used for Google Sheets synchronization."
+msgstr ""
+"Affiche les informations sur le formulaire et le flux utilisés pour la "
+"synchronisation avec Google Sheets."
 
 msgid "Form ID"
-msgstr "Saut de page"
+msgstr "ID du formulaire"
 
 msgid "Feed Name"
 msgstr "Nom du flux"
 
 msgid "Form Name"
-msgstr "Nom du flux"
+msgstr "Nom du formulaire"
 
 msgid "Timestamp"
 msgstr "Horodatage"
 
 msgid "Manual Google Sheets Configuration"
-msgstr "AVADAForms - Intégration de Google Sheet"
+msgstr "Configuration manuelle de Google Sheets"
 
 msgid "Connect your Google Sheet by entering the required sheet information."
-msgstr "Connectez votre feuille Google en saisissant les informations requises."
+msgstr ""
+"Connectez votre Google Sheet en entrant les informations requises sur la feuille."
 
-msgid "Sheet Name"
-msgstr "Nom de la feuille"
+msgid "Google Spreadsheet Name"
+msgstr "Nom du tableur Google"
 
 msgid "Enter the exact name of your Google Spreadsheet (as shown in Google Sheets)."
-msgstr "Saisissez le nom exact de votre feuille de calcul Google (tel qu’il apparaît dans Google Sheets)."
+msgstr ""
+"Entrez le nom exact de votre feuille de calcul Google (tel qu'affiché dans Google "
+"Sheets)."
 
-msgid "Sheet ID"
-msgstr "ID de feuille"
+msgid "Google Spreadsheet ID"
+msgstr "ID de feuille de calcul Google"
 
 msgid "Paste the Spreadsheet ID from your Google Sheet URL. (Example: "
-msgstr "Collez l’ID de la feuille de calcul depuis l’URL de votre feuille Google. (Exemple : "
+msgstr ""
+"Collez l'ID de la feuille de calcul depuis l'URL de votre Google Sheet. "
+"(Exemple : "
 
-msgid "Tab Name"
-msgstr "Nom de l'onglet"
+msgid "Google Spreadsheet Tab Name"
+msgstr "Nom de l'onglet Google Spreadsheet"
 
-msgid "Enter the exact sheet tab name (e.g., Sheet1) from the bottom of your Google Spreadsheet."
-msgstr "Saisissez le nom exact de l’onglet de la feuille (par exemple, Sheet1) situé en bas de votre feuille de calcul Google."
+msgid ""
+"Enter the exact sheet tab name (e.g., Sheet1) from the bottom of your Google "
+"Spreadsheet."
+msgstr ""
+"Entrez le nom exact de l'onglet de la feuille (par exemple, Feuille1) en bas de "
+"votre feuille de calcul Google."
 
-msgid "Tab ID"
-msgstr "ID de l’Onglet"
+msgid "Google Spreadsheet Tab ID"
+msgstr "ID de l'onglet de la feuille de calcul Google"
 
 msgid "Get the Tab ID from your sheet URL after gid=."
-msgstr "Récupérez l’ID de l’onglet à partir de l’URL de votre feuille, après gid=."
+msgstr "Obtenez l'ID de l'onglet à partir de l'URL de votre feuille après gid=."
 
 msgid "View Spreadsheet"
-msgstr "Créer une feuille de calcul"
+msgstr "Voir la feuille de calcul"
 
 msgid "Spreadsheet Download (PRO)"
-msgstr "Téléchargement de la feuille de calcul (PRO)"
+msgstr "Téléchargement de feuille de calcul (PRO)"
 
 msgid "Unlock Advanced Features with Form Feeds"
-msgstr "Débloquez les fonctionnalités avancées avec les flux de formulaires"
+msgstr "Débloquez des fonctionnalités avancées avec les alimentations de formulaire"
 
 msgid "FREE users get special upgrade pricing"
-msgstr "Les utilisateurs de la version gratuite bénéficient d’un tarif de mise à niveau spécial"
+msgstr "Les utilisateurs GRATUITS bénéficient de tarifs de mise à niveau spéciaux"
 
 msgid "Automatically Google Sheet Configuration"
-msgstr "AVADAForms - Intégration de Google Sheet"
+msgstr "Configuration automatique de Google Sheet"
 
 msgid "Auto fetch Google Sheets list"
-msgstr "Google Sheets"
+msgstr "Récupération automatique de la liste des Google Sheets"
 
 msgid "Auto detect sheet tabs"
 msgstr "Détection automatique des onglets de feuille"
@@ -304,7 +568,7 @@ msgid "Real-time entry sync"
 msgstr "Synchronisation des entrées en temps réel"
 
 msgid "Select Fields to Sync & Conditional Logic"
-msgstr "Sélection des champs à synchroniser et logique conditionnelle"
+msgstr "Sélectionner les champs à synchroniser et la logique conditionnelle"
 
 msgid "Drag & drop field reordering"
 msgstr "Réorganisation des champs par glisser-déposer"
@@ -322,25 +586,25 @@ msgid "Sync data only when conditions match"
 msgstr "Synchroniser les données uniquement lorsque les conditions correspondent"
 
 msgid "Header Settings & Sheet Sorting"
-msgstr "Paramètres En-tête de la Page"
+msgstr "Paramètres d'en-tête et tri des feuilles"
 
 msgid "Freeze header row"
-msgstr "Geler l’en-tête"
+msgstr "Geler la ligne d'en-tête"
 
 msgid "Custom font styling"
 msgstr "Style de police personnalisé"
 
 msgid "Header & row color control"
-msgstr "Contrôle des couleurs de l’en-tête et des lignes"
+msgstr "Contrôle de la couleur de l'en-tête et des lignes"
 
 msgid "Sort by any column"
-msgstr "Trier par n’importe quelle colonne"
+msgstr "Trier par n'importe quelle colonne"
 
 msgid "Google Sheets Data Sync"
-msgstr "Google Sheets"
+msgstr "Synchronisation des données Google Sheets"
 
 msgid "Bulk sync past entries"
-msgstr "Synchronisation en lot des entrées passées"
+msgstr "Synchroniser en masse les anciennes entrées"
 
 msgid "Date range sync"
 msgstr "Synchronisation par plage de dates"
@@ -349,31 +613,38 @@ msgid "Real-time entry updates"
 msgstr "Mises à jour des entrées en temps réel"
 
 msgid "Upgrade to Unlock"
-msgstr "Passez à la version PRO"
+msgstr "Mettez à niveau pour déverrouiller"
 
 msgid "Automatic Google Sheets Configurationn"
-msgstr "AVADAForms - Intégration de Google Sheet"
+msgstr "Configuration automatique de Google Sheets"
 
 msgid "PRO"
 msgstr "PRO"
 
-msgid "Automatically configure your Google Sheets and start syncing form submissions in real time."
-msgstr "Configurez automatiquement vos feuilles Google et commencez à synchroniser les envois de formulaires en temps réel."
+msgid ""
+"Automatically configure your Google Sheets and start syncing form submissions in "
+"real time."
+msgstr ""
+"Configurez automatiquement vos Google Sheets et commencez à synchroniser les "
+"soumissions de formulaires en temps réel."
+
+msgid "Sheet Name"
+msgstr "Nom de la Feuille"
 
 msgid "Create New"
-msgstr "Créer un nouveau"
+msgstr "Créer Nouveau"
 
 msgid "Sheet Tab Name"
-msgstr "Nom de la feuille"
+msgstr "Nom de l'onglet de la feuille"
 
 msgid "Fetch Sheets"
-msgstr "Google Sheets"
+msgstr "Récupérer les feuilles"
 
 msgid "Spreadsheet Name and URL not showing?"
-msgstr "Le nom et l’URL de la feuille de calcul ne s’affichent pas ?"
+msgstr "Nom de la feuille de calcul et URL non affichés ?"
 
 msgid "Click Here"
-msgstr "Cliquez ici "
+msgstr "Cliquez ici"
 
 msgid "to fetch sheets."
 msgstr "pour récupérer les feuilles."
@@ -381,62 +652,78 @@ msgstr "pour récupérer les feuilles."
 msgid "Select Fields to Sync"
 msgstr "Sélectionner les champs à synchroniser"
 
-msgid "Enable the fields you want to send to Google Sheets and rename columns if needed."
-msgstr "Activez les champs que vous souhaitez envoyer à Google Sheets et renommez les colonnes si nécessaire."
+msgid ""
+"Enable the fields you want to send to Google Sheets and rename columns if needed."
+msgstr ""
+"Activez les champs que vous souhaitez envoyer à Google Sheets et renommez les "
+"colonnes si nécessaire."
 
 msgid "Field List"
-msgstr "Liste de champs"
+msgstr "Liste des champs"
 
 msgid "Select All Fields"
-msgstr "Tout sélectionner"
+msgstr "Sélectionner tous les champs"
 
 msgid "Conditional Logic"
 msgstr "Logique conditionnelle"
 
-msgid "The Enable Conditional Logic option in the field settings allows you to create rules to dynamically display or hide the submission to google sheet based on values."
-msgstr "L’option Activer la logique conditionnelle dans les paramètres du champ vous permet de créer des règles pour afficher ou masquer dynamiquement l’envoi vers Google Sheets en fonction des valeurs."
+msgid ""
+"The Enable Conditional Logic option in the field settings allows you to create "
+"rules to dynamically display or hide the submission to google sheet based on "
+"values."
+msgstr ""
+"L'option Activer la logique conditionnelle dans les paramètres de champ vous "
+"permet de créer des règles pour afficher ou masquer dynamiquement la soumission "
+"vers Google Sheet en fonction des valeurs."
 
 msgid "Process this feed if"
-msgstr "Traiter ce flux si"
+msgstr "Traitez ce flux si"
 
 msgid "Header Settings"
-msgstr "Paramètres En-tête de la Page"
+msgstr "Paramètres d'en-tête"
 
-msgid "Customize the appearance and behavior of your sheet headers and rows for better readability and organization."
-msgstr "Personnalisez l’apparence et le comportement des en-têtes et des lignes de votre feuille pour améliorer la lisibilité et l’organisation."
+msgid ""
+"Customize the appearance and behavior of your sheet headers and rows for better "
+"readability and organization."
+msgstr ""
+"Personnalisez l'apparence et le comportement de vos en-têtes et lignes de feuille "
+"pour une meilleure lisibilité et organisation."
 
 msgid "Header Behavior"
-msgstr "Paramètres En-tête de la Page"
+msgstr "Comportement de l'en-tête"
 
 msgid "Freeze Header"
-msgstr "Geler l’en-tête"
+msgstr "Geler l'en-tête"
+
+msgid "Freeze Column"
+msgstr "Geler la Colonne"
 
 msgid "Sheet Sorting"
-msgstr "Préférences"
+msgstr "Tri des feuilles"
 
 msgid "Sort Column"
-msgstr "Trier la colonne"
+msgstr "Trier par colonne"
 
 msgid "Header Style"
-msgstr "Paramètres En-tête de la Page"
+msgstr "Style d'En-tête"
 
 msgid "Header Appearance"
-msgstr "Apparence de l’en-tête"
+msgstr "Apparence de l'en-tête"
 
 msgid "Font Color"
-msgstr "Couleur de la police"
+msgstr "Couleur de police"
 
 msgid "Row Style"
-msgstr "Style de ligne"
+msgstr "Style de Ligne"
 
 msgid "Header Background"
-msgstr "Couleur d’arrière-plan de la feuille"
+msgstr "Arrière-plan de l'en-tête"
 
 msgid "Odd Row Color"
-msgstr "Couleur des lignes impaires"
+msgstr "Couleur de ligne impair"
 
 msgid "Even Row Color"
-msgstr "Couleur des lignes paires"
+msgstr "Couleur de ligne pair"
 
 msgid "Row Appearance"
 msgstr "Apparence de la ligne"
@@ -444,11 +731,16 @@ msgstr "Apparence de la ligne"
 msgid "Font Size"
 msgstr "Taille de police"
 
-msgid "Easily sync past form submissions to your connected Google Sheet. Choose a date range and ensure your spreadsheet stays complete and up to date."
-msgstr "Synchronisez facilement les anciennes soumissions de formulaire avec votre feuille Google Sheets connectée. Choisissez une plage de dates et assurez-vous que votre feuille de calcul reste complète et à jour."
+msgid ""
+"Easily sync past form submissions to your connected Google Sheet. Choose a date "
+"range and ensure your spreadsheet stays complete and up to date."
+msgstr ""
+"Synchronisez facilement les soumissions de formulaires passées avec votre Google "
+"Sheet connecté. Choisissez une plage de dates et assurez-vous que votre feuille "
+"de calcul reste complète et à jour."
 
 msgid " Sync All Submissions"
-msgstr " Synchroniser tous les envois"
+msgstr " Synchroniser toutes les soumissions"
 
 msgid " Sync by Date Range"
 msgstr " Synchroniser par plage de dates"
@@ -457,223 +749,431 @@ msgid "From Date"
 msgstr "Date de début"
 
 msgid "To Date"
-msgstr "Jusqu’à la date"
+msgstr "Date de fin"
 
 msgid "Sync Entries"
-msgstr "Importation des entrées"
+msgstr "Synchroniser les entrées"
+
+msgid "Cron Schedule"
+msgstr "Planification Cron"
+
+msgid ""
+"Automatically send entries that are not yet in the Google Sheet, on a schedule."
+msgstr ""
+"Envoyer automatiquement les entrées qui ne sont pas encore dans la feuille "
+"Google, selon un calendrier."
+
+msgid "Automatic Scheduling"
+msgstr "Planification automatique"
+
+msgid "Not Scheduled"
+msgstr "Non programmé"
+
+msgid "Schedule Recurrence"
+msgstr "Récurrence de planification"
+
+msgid "Every week on…"
+msgstr "Chaque semaine le..."
+
+msgid "One time run at…"
+msgstr "Exécution unique à..."
+
+msgid "Every Ten Minutes"
+msgstr "Toutes les dix minutes"
+
+msgid "Every Thirty Minutes"
+msgstr "Toutes les trente minutes"
+
+msgid "Once Daily"
+msgstr "Une fois par jour"
+
+msgid "Twice Daily"
+msgstr "Deux fois par jour"
+
+msgid "Every Fifteen Days"
+msgstr "Tous les quinze jours"
+
+msgid "Monthly"
+msgstr "Mensuel"
+
+msgid "Sunday"
+msgstr "Dimanche"
+
+msgid "Monday"
+msgstr "Lundi"
+
+msgid "Tuesday"
+msgstr "Mardi"
+
+msgid "Wednesday"
+msgstr "Mercredi"
+
+msgid "Thursday"
+msgstr "Jeudi"
+
+msgid "Friday"
+msgstr "Vendredi"
+
+msgid "Saturday"
+msgstr "Samedi"
+
+msgid "Pick Date"
+msgstr "Choisir une date"
+
+msgid "Pick Time"
+msgstr "Choisir une heure"
 
 msgid " Back to Forms List"
 msgstr " Retour à la liste des formulaires"
 
 msgid "+ Add Feed to Form"
-msgstr "+ Ajouter le flux au formulaire"
+msgstr "+ Ajouter un flux au formulaire"
 
 msgid "Sr No"
-msgstr "Sr No"
+msgstr "N°"
 
 msgid "Edit Feed"
 msgstr "Modifier le flux"
 
 msgid "Delete Feed"
-msgstr "Supprimer le fil"
+msgstr "Supprimer le flux"
 
 msgid " Edit Feed and Integrate with Google Sheets"
-msgstr " Modifier le flux et l’intégrer à Google Sheets"
+msgstr " Modifier le flux et s'intégrer avec Google Sheets"
 
 msgid "Delete this feed."
 msgstr "Supprimer ce flux."
 
 msgid "No Feeds Found!"
-msgstr "Aucun fil trouvé !"
+msgstr "Aucun flux trouvé !"
 
 msgid "Add Feed"
 msgstr "Ajouter un flux"
 
 msgid "Submit"
-msgstr "Envoyer"
+msgstr "Soumettre"
 
 msgid "About GSheetConnector"
-msgstr "GSheetConnector"
+msgstr "À propos de GSheetConnector"
 
 msgid "Built by Experts. Trusted by Thousands."
-msgstr "Conçu par des experts. Approuvé par des milliers d’utilisateurs."
+msgstr "Construit par des experts. Fiable pour des milliers."
 
-msgid "Led by experienced developers and powered by a passionate team, GSheetConnector helps WordPress users automate their workflows with confidence."
-msgstr "Dirigé par des développeurs expérimentés et porté par une équipe passionnée, GSheetConnector aide les utilisateurs de WordPress à automatiser leurs flux de travail en toute confiance."
+msgid ""
+"Led by experienced developers and powered by a passionate team, GSheetConnector "
+"helps WordPress users automate their workflows with confidence."
+msgstr ""
+"Dirigé par des développeurs expérimentés et soutenu par une équipe passionnée, "
+"GSheetConnector aide les utilisateurs de WordPress à automatiser leurs flux de "
+"travail en toute confiance."
 
-msgid "We focus on building tools that are fast, secure, and easy to use - so you can spend less time managing data."
-msgstr "Nous nous concentrons sur la création d’outils rapides, sécurisés et faciles à utiliser, afin que vous passiez moins de temps à gérer les données."
+msgid ""
+"We focus on building tools that are fast, secure, and easy to use - so you can "
+"spend less time managing data."
+msgstr ""
+"Nous nous concentrons sur la création d'outils rapides, sécurisés et faciles à "
+"utiliser - afin que vous puissiez passer moins de temps à gérer les données."
 
 msgid "WordPress Plugin Founder"
-msgstr "Fondateur d’extension WordPress"
+msgstr "Fondateur de Plugin WordPress"
 
 msgid "Product Lead & Visionary"
-msgstr "Responsable produit et visionnaire"
+msgstr "Responsable Produit & Visionnaire"
 
 msgid "Abdullah Kaludi"
 msgstr "Abdullah Kaludi"
 
 msgid "Founder & Lead Developer"
-msgstr "Fondateur et développeur principal"
+msgstr "Fondateur & Développeur Principal"
 
 msgid "Meet Our Core Team"
-msgstr "Découvrez notre équipe principale"
+msgstr "Rencontrez notre équipe principale"
 
 msgid "Our Mission"
 msgstr "Notre mission"
 
-msgid "Our mission is to make form automation simple, secure, and reliable for every WordPress user - from beginners to enterprise teams."
-msgstr "Notre mission est de rendre l’automatisation des formulaires simple, sécurisée et fiable pour chaque utilisateur WordPress, des débutants aux équipes d’entreprise."
+msgid ""
+"Our mission is to make form automation simple, secure, and reliable for every "
+"WordPress user - from beginners to enterprise teams."
+msgstr ""
+"Notre mission est de rendre l'automatisation des formulaires simple, sécurisée et "
+"fiable pour chaque utilisateur de WordPress - des débutants aux équipes "
+"d'entreprise."
 
 msgid "Fast & Reliable Data Sync"
-msgstr "Synchronisation rapide et fiable des données"
+msgstr "Synchronisation des données rapide et fiable"
 
 msgid "100% Secure Authentication"
-msgstr "Enregistrer et authentifier"
+msgstr "Authentification 100% sécurisée"
 
 msgid "Real-Time Google Sheets Updates"
-msgstr "Google Sheets"
+msgstr "Mises à jour Google Sheets en temps réel"
 
 msgid "Easy Setup & Configuration"
-msgstr "Installation et configuration faciles"
+msgstr "Configuration et installation faciles"
 
 msgid "Dedicated Support Team"
-msgstr "Ticket de support"
+msgstr "Équipe de support dédiée"
 
 msgid "Forms Successfully Synced"
 msgstr "Formulaires synchronisés avec succès"
 
 msgid "Trusted by Active Users"
-msgstr "Approuvé par les utilisateurs actifs"
+msgstr "Fiable pour les utilisateurs actifs"
 
 msgid "Reliable Uptime"
 msgstr "Disponibilité fiable"
 
 msgid "Dedicated Support"
-msgstr "Ticket de support"
+msgstr "Support dédié"
 
 msgid "Add-ons & Extensions"
-msgstr "Extensions"
+msgstr "Add-ons & Extensions"
 
-msgid "Extend your Google Sheets integration with powerful add-ons. Install, manage, and activate extensions to unlock advanced features."
-msgstr "Étendez votre intégration à Google Sheets avec des modules complémentaires puissants. Installez, gérez et activez des extensions pour débloquer des fonctionnalités avancées."
+msgid ""
+"Extend your Google Sheets integration with powerful add-ons. Install, manage, and "
+"activate extensions to unlock advanced features."
+msgstr ""
+"Étendez votre intégration Google Sheets avec des add-ons puissants. Installez, "
+"gérez et activez des extensions pour débloquer des fonctionnalités avancées."
 
-msgid "CF7 Google Sheet Connector"
-msgstr "Connecteur CF7 Google Sheets"
+msgid "Forminator Forms Google Sheet Connector"
+msgstr "Forminator Forms Google Sheet Connector"
 
-msgid "Easily connect Contact Form 7 to Google Sheets and automatically sync form submissions in real-time. Every entry is instantly added to your selected spreadsheet, helping you manage leads, inquiries, and customer data efficiently without manual export."
-msgstr "Connectez facilement Contact Form 7 à Google Sheets et synchronisez automatiquement les soumissions de formulaires en temps réel. Chaque entrée est ajoutée instantanément à la feuille de calcul sélectionnée, ce qui vous aide à gérer efficacement les prospects, les demandes et les données clients sans export manuel."
+msgid ""
+"Integrate Forminator Forms with Google Sheets to automatically store form entries "
+"in your spreadsheet. Eliminate manual data entry and ensure accurate, real-time "
+"syncing for better data tracking and analysis."
+msgstr ""
+"Intégrez Forminator Forms avec Google Sheets pour stocker automatiquement les "
+"entrées de formulaires dans votre feuille de calcul. Éliminez la saisie manuelle "
+"des données et assurez une synchronisation précise en temps réel pour un meilleur "
+"suivi et une meilleure analyse des données."
 
 msgid "Install"
 msgstr "Installer"
 
-msgid "WPForms Google Sheet Connector"
-msgstr "Connecteur WPForms Google Sheet"
-
-msgid "Integrate WPForms with Google Sheets and send form entries directly to your spreadsheet automatically. Track leads, manage customer data, and streamline reporting with seamless Google Sheets integration and real-time sync."
-msgstr "Intégrez WPForms à Google Sheets et envoyez automatiquement les entrées de formulaire directement dans votre feuille de calcul. Suivez les prospects, gérez les données client et simplifiez les rapports grâce à une intégration fluide avec Google Sheets et une synchronisation en temps réel."
-
-msgid "Gravity Forms Google Sheet Connector"
-msgstr "Connecteur Google Sheet de Gravity Forms"
-
-msgid "Connect Gravity Forms to Google Sheets and automatically push form submissions to your spreadsheet. Simplify data management, improve workflow automation, and keep all entries organized in one secure location."
-msgstr "Connectez Gravity Forms à Google Sheets et transférez automatiquement les soumissions de formulaires vers votre feuille de calcul. Simplifiez la gestion des données, améliorez l’automatisation des processus et centralisez toutes les entrées dans un emplacement sécurisé."
-
-msgid "Ninja Forms Google Sheet Connector"
-msgstr "Connecteur Google Sheet de Ninja Forms"
-
-msgid "Automatically sync Ninja Forms submissions to Google Sheets with one-click integration. Capture leads, monitor responses, and manage data efficiently with instant spreadsheet updates and easy reporting."
-msgstr "Synchronisez automatiquement les soumissions de Ninja Forms avec Google Sheets grâce à une intégration en un clic. Capturez des prospects, suivez les réponses et gérez efficacement les données avec des mises à jour instantanées du tableau et des rapports faciles."
-
-msgid "Forminator Forms Google Sheet Connector"
-msgstr "Connecteur Google Sheet d’Elementor Forms"
-
-msgid "Integrate Forminator Forms with Google Sheets to automatically store form entries in your spreadsheet. Eliminate manual data entry and ensure accurate, real-time syncing for better data tracking and analysis."
-msgstr "Intégrez Forminator Forms à Google Sheets pour enregistrer automatiquement les entrées de formulaire dans votre feuille de calcul. Éliminez la saisie manuelle des données et assurez une synchronisation exacte en temps réel pour un meilleur suivi et une meilleure analyse des données."
-
 msgid "Free"
 msgstr "Gratuit"
 
-msgid "Formidable Forms Google Sheet Connector"
-msgstr "Connecteur Google Sheet de Ninja Forms"
+msgid "Gravity Forms Google Sheet Connector"
+msgstr "Gravity Forms Google Sheet Connector"
 
-msgid "Automatically sync Formidable Forms entries to Google Sheets. Manage leads, track submissions, and simplify data reporting with real-time integration."
-msgstr "Synchronisez automatiquement les entrées Formidable Forms avec Google Sheets. Gérez les prospects, suivez les soumissions et simplifiez la génération de rapports grâce à une intégration en temps réel."
+msgid ""
+"Connect Gravity Forms to Google Sheets and automatically push form submissions to "
+"your spreadsheet. Simplify data management, improve workflow automation, and keep "
+"all entries organized in one secure location."
+msgstr ""
+"Connectez Gravity Forms à Google Sheets et poussez automatiquement les "
+"soumissions de formulaires vers votre feuille de calcul. Simplifiez la gestion "
+"des données, améliorez l'automatisation des flux de travail et gardez toutes les "
+"entrées organisées dans un endroit sécurisé."
 
 msgid "Fluent Forms Google Sheet Connector"
-msgstr "Connecteur Google Sheet d’Elementor Forms"
+msgstr "Fluent Forms Google Sheet Connector"
 
-msgid "Automatically sync Fluent Forms submissions to Google Sheets in real-time. Every form entry is instantly added to your selected spreadsheet, helping you manage leads, customer inquiries, and business data without manual export. Streamline your workflow, improve reporting accuracy, and keep all submissions organized with seamless Google Sheets integration."
-msgstr "Synchronisez automatiquement en temps réel les envois de Fluent Forms vers Google Sheets. Chaque entrée de formulaire est ajoutée instantanément à la feuille de calcul sélectionnée, ce qui vous aide à gérer les prospects, les demandes des clients et les données de votre entreprise sans exportation manuelle. Simplifiez votre workflow, améliorez la précision des rapports et conservez tous les envois organisés grâce à une intégration fluide avec Google Sheets."
+msgid ""
+"Automatically sync Fluent Forms submissions to Google Sheets in real-time. Every "
+"form entry is instantly added to your selected spreadsheet, helping you manage "
+"leads, customer inquiries, and business data without manual export. Streamline "
+"your workflow, improve reporting accuracy, and keep all submissions organized "
+"with seamless Google Sheets integration."
+msgstr ""
+"Synchronisez automatiquement les soumissions de Fluent Forms avec Google Sheets "
+"en temps réel. Chaque entrée de formulaire est instantanément ajoutée à votre "
+"feuille de calcul sélectionnée, vous aidant à gérer les prospects, les demandes "
+"des clients et les données commerciales sans exportation manuelle. Rationalisez "
+"votre flux de travail, améliorez la précision des rapports et gardez toutes les "
+"soumissions organisées avec une intégration transparente de Google Sheets."
+
+msgid "CF7 Google Sheet Connector"
+msgstr "CF7 Google Sheet Connector"
+
+msgid ""
+"Easily connect Contact Form 7 to Google Sheets and automatically sync form "
+"submissions in real-time. Every entry is instantly added to your selected "
+"spreadsheet, helping you manage leads, inquiries, and customer data efficiently "
+"without manual export."
+msgstr ""
+"Connectez facilement Contact Form 7 à Google Sheets et synchronisez "
+"automatiquement les soumissions de formulaires en temps réel. Chaque entrée est "
+"instantanément ajoutée à votre feuille de calcul sélectionnée, vous aidant à "
+"gérer les prospects, les demandes et les données clients efficacement sans "
+"exportation manuelle."
+
+msgid "WPForms Google Sheet Connector"
+msgstr "WPForms Google Sheet Connector"
+
+msgid ""
+"Integrate WPForms with Google Sheets and send form entries directly to your "
+"spreadsheet automatically. Track leads, manage customer data, and streamline "
+"reporting with seamless Google Sheets integration and real-time sync."
+msgstr ""
+"Intégrez WPForms avec Google Sheets et envoyez les entrées de formulaires "
+"directement à votre feuille de calcul automatiquement. Suivez les prospects, "
+"gérez les données clients et simplifiez les rapports avec une intégration "
+"transparente de Google Sheets et une synchronisation en temps réel."
+
+msgid "Ninja Forms Google Sheet Connector"
+msgstr "Ninja Forms Google Sheet Connector"
+
+msgid ""
+"Automatically sync Ninja Forms submissions to Google Sheets with one-click "
+"integration. Capture leads, monitor responses, and manage data efficiently with "
+"instant spreadsheet updates and easy reporting."
+msgstr ""
+"Synchronisez automatiquement les soumissions de Ninja Forms avec Google Sheets "
+"grâce à une intégration en un clic. Capturez des prospects, surveillez les "
+"réponses et gérez les données efficacement avec des mises à jour instantanées de "
+"la feuille de calcul et des rapports faciles."
+
+msgid "Formidable Forms Google Sheet Connector"
+msgstr "Formidable Forms Google Sheet Connector"
+
+msgid ""
+"Automatically sync Formidable Forms entries to Google Sheets. Manage leads, track "
+"submissions, and simplify data reporting with real-time integration."
+msgstr ""
+"Synchronisez automatiquement les entrées de Formidable Forms avec Google Sheets. "
+"Gérez les prospects, suivez les soumissions et simplifiez les rapports de données "
+"avec une intégration en temps réel."
 
 msgid "Elementor Forms Google Sheet Connector"
-msgstr "Connecteur Google Sheet d’Elementor Forms"
+msgstr "Elementor Forms Google Sheet Connector"
 
-msgid "Sync Elementor Forms with Google Sheets instantly. Automatically add new form submissions to your spreadsheet, manage leads efficiently, and simplify reporting with real-time data synchronization."
-msgstr "Synchronisez instantanément Elementor Forms avec Google Sheets. Ajoutez automatiquement les nouvelles soumissions de formulaires à votre feuille de calcul, gérez efficacement les prospects et simplifiez les rapports grâce à la synchronisation des données en temps réel."
+msgid ""
+"Sync Elementor Forms with Google Sheets instantly. Automatically add new form "
+"submissions to your spreadsheet, manage leads efficiently, and simplify reporting "
+"with real-time data synchronization."
+msgstr ""
+"Synchronisez instantanément les formulaires Elementor avec Google Sheets. Ajoutez "
+"automatiquement les nouvelles soumissions de formulaires à votre feuille de "
+"calcul, gérez les prospects efficacement et simplifiez les rapports grâce à la "
+"synchronisation des données en temps réel."
 
 msgid "Avada Forms Google Sheet Connector"
-msgstr "Avada Forms Google Sheet Connector Pro"
+msgstr "Avada Forms Google Sheet Connector"
 
-msgid "Connect Avada Forms to Google Sheets and automatically transfer form entries to your spreadsheet. Streamline lead management, automate data collection, and improve business reporting with seamless integration."
-msgstr "Connectez Avada Forms à Google Sheets et transférez automatiquement les entrées de formulaire vers votre feuille de calcul. Simplifiez la gestion des prospects, automatisez la collecte des données et améliorez le reporting de votre entreprise grâce à une intégration transparente."
+msgid ""
+"Connect Avada Forms to Google Sheets and automatically transfer form entries to "
+"your spreadsheet. Streamline lead management, automate data collection, and "
+"improve business reporting with seamless integration."
+msgstr ""
+"Connectez les formulaires Avada à Google Sheets et transférez automatiquement les "
+"entrées de formulaires vers votre feuille de calcul. Rationalisez la gestion des "
+"prospects, automatisez la collecte de données et améliorez les rapports "
+"d'entreprise avec une intégration transparente."
+
+msgid "Get Pro"
+msgstr "Obtenir Pro"
 
 msgid "Available PRO Version"
-msgstr "Déjà utilisé la version PRO"
+msgstr "Version PRO disponible"
 
 msgid "Divi Forms Google Sheet Connector"
-msgstr "Divi Forms Google Sheet Connector Pro"
+msgstr "Divi Forms Google Sheet Connector"
 
-msgid "Integrate Divi Forms with Google Sheets and automatically sync submissions in real-time. Store customer data securely, track inquiries efficiently, and eliminate manual spreadsheet updates."
-msgstr "Intégrez Divi Forms à Google Sheets et synchronisez automatiquement les soumissions en temps réel. Stockez les données clients en toute sécurité, suivez efficacement les demandes et éliminez les mises à jour manuelles des feuilles de calcul."
+msgid ""
+"Integrate Divi Forms with Google Sheets and automatically sync submissions in "
+"real-time. Store customer data securely, track inquiries efficiently, and "
+"eliminate manual spreadsheet updates."
+msgstr ""
+"Intégrez les formulaires Divi avec Google Sheets et synchronisez automatiquement "
+"les soumissions en temps réel. Stockez les données clients en toute sécurité, "
+"suivez les demandes efficacement et éliminez les mises à jour manuelles des "
+"feuilles de calcul."
 
 msgid "WP Core Google Sheet Connector"
-msgstr "Connecteur WPForms Google Sheet"
+msgstr "WP Core Google Sheet Connector"
 
-msgid "Automatically send WordPress core data (like comments or custom submissions) to Google Sheets. Simplify website data tracking, automate record keeping, and centralize important information in one organized spreadsheet."
-msgstr "Envoyez automatiquement les données du cœur de WordPress (comme les commentaires ou les envois de contenu personnalisé) vers Google Sheets. Simplifiez le suivi des données du site, automatisez l’enregistrement et centralisez les informations importantes dans une feuille de calcul organisée."
+msgid ""
+"Automatically send WordPress core data (like comments or custom submissions) to "
+"Google Sheets. Simplify website data tracking, automate record keeping, and "
+"centralize important information in one organized spreadsheet."
+msgstr ""
+"Envoyez automatiquement les données de base de WordPress (comme les commentaires "
+"ou les soumissions personnalisées) vers Google Sheets. Simplifiez le suivi des "
+"données du site web, automatisez la tenue des dossiers et centralisez les "
+"informations importantes dans une feuille de calcul organisée."
 
 msgid "WooCommerce Google Sheet Connector"
-msgstr "Connecteur WooCommerce Google Sheet"
+msgstr "WooCommerce Google Sheet Connector"
 
-msgid "Sync WooCommerce orders with Google Sheets automatically. Store order details, customer information, and transaction data in real-time for easy reporting, accounting, and business analysis."
-msgstr "Synchronisez automatiquement les commandes WooCommerce avec Google Sheets. Enregistrez en temps réel les détails des commandes, les informations clients et les données de transaction pour faciliter les rapports, la comptabilité et l’analyse de l’activité."
+msgid ""
+"Sync WooCommerce orders with Google Sheets automatically. Store order details, "
+"customer information, and transaction data in real-time for easy reporting, "
+"accounting, and business analysis."
+msgstr ""
+"Synchronisez automatiquement les commandes WooCommerce avec Google Sheets. "
+"Stockez les détails des commandes, les informations clients et les données de "
+"transaction en temps réel pour des rapports, de la comptabilité et une analyse "
+"commerciale faciles."
 
 msgid "Easy Digital Downloads Google Sheet Connector"
-msgstr "Téléchargement numérique facile Connecteur Google Sheet"
+msgstr "Easy Digital Downloads Google Sheet Connector"
 
-msgid "Automatically send Easy Digital Downloads (EDD) order details to Google Sheets. Track digital product sales, monitor transactions, and manage customer data effortlessly with real-time spreadsheet integration."
-msgstr "Envoyez automatiquement les détails des commandes Easy Digital Downloads (EDD) vers Google Sheets. Suivez les ventes de produits numériques, surveillez les transactions et gérez les données clients grâce à une intégration en temps réel avec les feuilles de calcul."
+msgid ""
+"Automatically send Easy Digital Downloads (EDD) order details to Google Sheets. "
+"Track digital product sales, monitor transactions, and manage customer data "
+"effortlessly with real-time spreadsheet integration."
+msgstr ""
+"Envoyez automatiquement les détails des commandes Easy Digital Downloads (EDD) "
+"vers Google Sheets. Suivez les ventes de produits numériques, surveillez les "
+"transactions et gérez les données clients sans effort grâce à l'intégration de "
+"feuilles de calcul en temps réel."
+
+msgid "Jetform Google Sheet Connector"
+msgstr "Jetform Google Sheet Connector"
+
+msgid ""
+"Automatically send JetFormBuilder form submissions to Google Sheets. Sync form "
+"entries, manage submitted data, and organize your form responses with smooth "
+"Google Sheets integration."
+msgstr ""
+"Envoyez automatiquement les soumissions de formulaire JetFormBuilder vers Google "
+"Sheets. Synchronisez les entrées de formulaire, gérez les données soumises et "
+"organisez vos réponses de formulaire avec une intégration fluide dans Google "
+"Sheets."
 
 msgid "Installed & Active Plugins"
-msgstr "Extensions installées et actives"
+msgstr "Plugins installés et actifs"
 
-msgid "View and manage all currently installed and active connectors on your site. You can activate, deactivate, or upgrade plugins from here."
-msgstr "Affichez et gérez tous les connecteurs actuellement installés et actifs sur votre site. Vous pouvez activer, désactiver ou mettre à niveau les extensions depuis ici."
+msgid ""
+"View and manage all currently installed and active connectors on your site. You "
+"can activate, deactivate, or upgrade plugins from here."
+msgstr ""
+"Voir et gérer tous les connecteurs actuellement installés et actifs sur votre "
+"site. Vous pouvez activer, désactiver ou mettre à niveau les plugins depuis ici."
 
 msgid "Pro"
 msgstr "Pro"
 
 msgid "View Docs"
-msgstr "Docs"
+msgstr "Voir les docs"
 
 msgid "Deactivate"
 msgstr "Désactiver"
 
 msgid "Recommended Plugins"
-msgstr "Extensions gratuites"
+msgstr "Plugins recommandés"
 
-msgid "Discover recommended plugins that enhance your workflow and help you get more value from your Google Sheets integration."
-msgstr "Découvrez des extensions recommandées qui améliorent votre flux de travail et vous aident à tirer davantage parti de votre intégration à Google Sheets."
+msgid ""
+"Discover recommended plugins that enhance your workflow and help you get more "
+"value from your Google Sheets integration."
+msgstr ""
+"Découvrez des plugins recommandés qui améliorent votre flux de travail et vous "
+"aident à tirer plus de valeur de votre intégration Google Sheets."
 
 msgid "Activate"
 msgstr "Activer"
 
 msgid "Explore More Plugins"
-msgstr "Extensions gratuites"
+msgstr "Explorer plus de plugins"
 
 msgid "Discover the right connector for your workflow and automate data syncing."
-msgstr "Découvrez le bon connecteur pour votre flux de travail et automatisez la synchronisation des données."
+msgstr ""
+"Découvrez le bon connecteur pour votre flux de travail et automatisez la "
+"synchronisation des données."
 
 msgid "All"
 msgstr "Tout"
@@ -685,55 +1185,55 @@ msgid "Page Builders"
 msgstr "Constructeurs de pages"
 
 msgid "eCommerce"
-msgstr "e-commerce"
+msgstr "eCommerce"
 
 msgid "View Demo"
-msgstr "Voir"
+msgstr "Voir la démo"
 
 msgid "Deactivate Plugin"
-msgstr "Désactiver"
+msgstr "Désactiver le plugin"
 
 msgid "Are you sure you want to deactivate this plugin?"
-msgstr "Êtes-vous sûr de vouloir désactiver cette extension ?"
+msgstr "Êtes-vous sûr de vouloir désactiver ce plugin ?"
 
 msgid "Cancel"
 msgstr "Annuler"
 
 msgid "You do not have permission to install plugin"
-msgstr "Vous n’avez pas la permission d'accéder à cette page."
+msgstr "Vous n'avez pas la permission d'installer le plugin"
 
 msgid "Missing required parameters"
 msgstr "Paramètres requis manquants"
 
 msgid "Invalid plugin data"
-msgstr "Données de l’extension non valides"
+msgstr "Données du plugin invalides"
 
 msgid "Upgrade failed: "
-msgstr "Passez à la version PRO"
+msgstr "Échec de la mise à niveau : "
 
 msgid "Plugin upgraded successfully"
-msgstr "Flux ajouté avec succès."
+msgstr "Plugin mis à niveau avec succès"
 
 msgid "Plugin already installed and up to date"
-msgstr "Extension déjà installée et à jour"
+msgstr "Plugin déjà installé et à jour"
 
 msgid "Installation failed: "
-msgstr "Échec de l’installation : "
+msgstr "Échec de l'installation : "
 
 msgid "Plugin installed successfully"
-msgstr "Flux ajouté avec succès."
+msgstr "Plugin installé avec succès"
 
 msgid "You do not have permission to activate plugin"
-msgstr "Vous n’avez pas la permission d'accéder à cette page."
+msgstr "Vous n'avez pas la permission d'activer le plugin"
 
 msgid "Plugin slug is missing"
-msgstr "Le slug de l’extension est manquant"
+msgstr "Slug du plugin manquant"
 
 msgid "Plugin is already activated"
-msgstr "L’extension est déjà activée"
+msgstr "Le plugin est déjà activé"
 
 msgid "Plugin activated successfully"
-msgstr "Flux ajouté avec succès."
+msgstr "Plugin activé avec succès"
 
 msgid "Existing"
 msgstr "Existant"
@@ -741,20 +1241,35 @@ msgstr "Existant"
 msgid "Auth Required"
 msgstr "Authentification requise"
 
-msgid "You`re using GSheetConnector for Forminator Forms. To unlock more features consider "
-msgstr "Caractéristiques de GSheetConnector pour Forminator PRO"
+msgid ""
+"You`re using GSheetConnector for Forminator Forms. To unlock more features "
+"consider "
+msgstr ""
+"Vous utilisez GSheetConnector pour Forminator Forms. Pour débloquer plus de "
+"fonctionnalités, envisagez de "
 
 msgid "upgrading to Pro"
-msgstr "Passez à la version PRO"
+msgstr "mettre à niveau vers Pro"
 
 msgid "Unlock Advance Features of Forminator Forms Pro version 🚀"
-msgstr "Débloquez les fonctionnalités avancées de la version Pro de Forminator Forms 🚀"
+msgstr ""
+"Débloquer les fonctionnalités avancées de la version Pro de Forminator Forms 🚀"
 
-msgid "Use advanced features like Manual Authentication and automatic field mapping, no need to create columns in Google Sheets manually."
-msgstr "Utilisez des fonctionnalités avancées comme l’authentification manuelle et le mappage automatique des champs, sans avoir à créer manuellement des colonnes dans Google Sheets."
+msgid ""
+"Use advanced features like Manual Authentication and automatic field mapping, no "
+"need to create columns in Google Sheets manually."
+msgstr ""
+"Utilisez des fonctionnalités avancées comme l'authentification manuelle et le "
+"mappage automatique des champs, sans avoir besoin de créer manuellement des "
+"colonnes dans Google Sheets."
 
-msgid "Choose only the fields you need with simple toggles, use advanced tags, sync past form entries, and get priority support."
-msgstr "Choisissez uniquement les champs dont vous avez besoin à l’aide de simples interrupteurs, utilisez des balises avancées, synchronisez les entrées de formulaire passées et bénéficiez d’une assistance prioritaire."
+msgid ""
+"Choose only the fields you need with simple toggles, use advanced tags, sync past "
+"form entries, and get priority support."
+msgstr ""
+"Choisissez uniquement les champs dont vous avez besoin avec des bascules simples, "
+"utilisez des balises avancées, synchronisez les anciennes entrées de formulaires "
+"et obtenez un support prioritaire."
 
 msgid "View License Types"
 msgstr "Voir les types de licence"
@@ -762,50 +1277,32 @@ msgstr "Voir les types de licence"
 msgid "Compare Features"
 msgstr "Comparer les fonctionnalités"
 
-msgid "Maybe Later"
-msgstr "Peut-être plus tard"
-
-msgid "Enjoying the Plugin?"
-msgstr "Vous appréciez l’extension ?"
-
-msgid "If you are enjoying the plugin, please consider leaving a 5-star review. Your support helps us improve and grow."
-msgstr "Si vous appréciez l’extension, veuillez envisager de laisser un avis 5 étoiles. Votre soutien nous aide à l’améliorer et à la développer."
-
-msgid "Ok, you deserve it!"
-msgstr "D’accord, vous le méritez !"
-
-msgid "I already did"
-msgstr "Je l'ai déjà fait"
-
-msgid "I need help"
-msgstr "J’ai besoin d’aide"
+msgid ""
+"If you are enjoying the plugin, please consider leaving a 5-star review. Your "
+"support helps us improve and grow."
+msgstr ""
+"Si vous appréciez le plugin, veuillez envisager de laisser un avis 5 étoiles. "
+"Votre soutien nous aide à améliorer et à grandir."
 
 msgid " Enhance Your Setup"
-msgstr " Améliorez votre configuration"
+msgstr "Améliorez votre configuration"
 
 msgid "Extend your workflow with our add-ons."
-msgstr "Étendez votre flux de travail avec nos modules complémentaires."
+msgstr "Étendez votre flux de travail avec nos extensions."
 
 msgid "Discover tools that integrate seamlessly and help you get more done."
-msgstr "Découvrez des outils qui s’intègrent parfaitement et vous aident à en faire plus."
+msgstr ""
+"Découvrez des outils qui s'intègrent parfaitement et vous aident à en faire plus."
 
 msgid "View Details"
 msgstr "Voir les détails"
 
-msgid "Authenticate with Your Google Account"
-msgstr "Authentifiez-vous avec votre compte Google, procédez comme suit :"
-
-msgid "Your connection has expired or hasn’t been set up yet."
-msgstr "Votre connexion a expiré ou n’a pas encore été configurée."
-
-msgid "Please reauthenticate with your google account to continue syncing data without interruptions."
-msgstr "Authentifiez-vous avec votre compte Google, procédez comme suit :"
-
-msgid "Authenticate Now"
-msgstr "Enregistrer et authentifier"
-
-msgid "Learn How"
-msgstr "En savoir plus"
+msgid ""
+"Please reauthenticate with your google account to continue syncing data without "
+"interruptions."
+msgstr ""
+"Veuillez vous réauthentifier avec votre compte Google pour continuer à "
+"synchroniser les données sans interruptions."
 
 msgid "v"
 msgstr "v"
@@ -817,52 +1314,59 @@ msgid "Integration"
 msgstr "Intégration"
 
 msgid "Form Feeds"
-msgstr "Saut de page"
+msgstr "Flux de Formulaire"
 
 msgid "System Status"
-msgstr "État du système"
+msgstr "État du Système"
+
+msgid "GDPR & Privacy Policy"
+msgstr "RGPD et Politique de confidentialité"
 
 msgid "Extensions"
 msgstr "Extensions"
 
 msgid "Advanced Tools for Easy Spreadsheet Control"
-msgstr "Outils avancés pour un contrôle simple des feuilles de calcul"
+msgstr "Outils avancés pour un contrôle facile des feuilles de calcul"
 
-msgid "Improve your sheet management with smart automation and flexible customization features."
-msgstr "Améliorez la gestion de vos feuilles avec des fonctionnalités d’automatisation intelligente et de personnalisation flexible."
+msgid ""
+"Improve your sheet management with smart automation and flexible customization "
+"features."
+msgstr ""
+"Améliorez la gestion de vos feuilles avec une automatisation intelligente et des "
+"fonctionnalités de personnalisation flexibles."
 
 msgid "Google Sheets API v4"
-msgstr "Google Sheets"
+msgstr "API Google Sheets v4"
 
 msgid "One-Click Authentication"
-msgstr "Documentation en ligne"
+msgstr "Authentification en un clic"
 
 msgid "Authenticated Email Display"
-msgstr "Affichage des e-mails authentifiés"
+msgstr "Affichage de l'e-mail authentifié"
 
 msgid "Click & Fetch Automation"
 msgstr "Automatisation Click & Fetch"
 
 msgid "Create New Spreadsheet"
-msgstr "Créer une feuille de calcul"
+msgstr "Créer une nouvelle feuille de calcul"
 
 msgid "Manually Adding Sheet Name & Tab Name"
-msgstr "Ajout manuel du nom de la feuille et du nom de l’onglet"
+msgstr "Ajout manuel du nom de la feuille et du nom de l'onglet"
 
 msgid "Freeze Header / Color Option"
-msgstr "Geler l’en-tête"
+msgstr "Geler l'en-tête / Option de couleur"
 
 msgid "Automated Sheet Name & Tab Name"
-msgstr "Noms des feuilles et des onglets automatiques"
+msgstr "Nom de la feuille automatisée et nom de l'onglet"
 
 msgid "Multiple Forms to Sheets"
 msgstr "Plusieurs formulaires vers des feuilles"
 
 msgid "Send Missed Entries to GSheet"
-msgstr "Envoyer les entrées manquées vers GSheet"
+msgstr "Envoyer les entrées manquées à GSheet"
 
 msgid "Custom Ordering"
-msgstr "Ordre personnalisé"
+msgstr "Commande personnalisée"
 
 msgid "Drag-and-Drop Column Order"
 msgstr "Ordre des colonnes par glisser-déposer"
@@ -871,13 +1375,13 @@ msgid "Enable/Disable Sheet Headers"
 msgstr "Activer/Désactiver les en-têtes de feuille"
 
 msgid "Image / PDF Attachment Link"
-msgstr "Lien de pièce jointe image / PDF"
+msgstr "Lien de pièce jointe Image / PDF"
 
 msgid "Dynamic Fields & Advanced Fields"
-msgstr "Champs dynamiques et champs avancés"
+msgstr "Champs dynamiques & Champs avancés"
 
 msgid "Sync Past Entries"
-msgstr "Importation des entrées"
+msgstr "Synchroniser les entrées passées"
 
 msgid "Role Management"
 msgstr "Gestion des rôles"
@@ -886,46 +1390,46 @@ msgid "Quick Configuration"
 msgstr "Configuration rapide"
 
 msgid "Multi-Language Support"
-msgstr "Multi langues"
+msgstr "Support multilingue"
 
 msgid "Multi-Site Support"
-msgstr "Ticket de support"
+msgstr "Support multi-site"
 
 msgid "Latest WP & PHP Support"
-msgstr "Prise en charge des dernières versions de WordPress et de PHP"
+msgstr "Dernier support WP & PHP"
 
 msgid "Excellent Priority Customer Support"
-msgstr "Assistance client prioritaire d’excellence"
+msgstr "Support client prioritaire excellent"
 
 msgid "Comprehensive Documentation"
-msgstr "Documentation en ligne"
+msgstr "Documentation complète"
 
 msgid "Unlock Beta Version Control"
-msgstr "Déverrouiller le contrôle des versions bêta"
+msgstr "Déverrouiller le contrôle de version bêta"
 
 msgid "Test upcoming features before official release"
-msgstr "Testez les fonctionnalités à venir avant leur publication officielle"
+msgstr "Testez les fonctionnalités à venir avant la sortie officielle"
 
 msgid "Early Access"
 msgstr "Accès anticipé"
 
 msgid "Get updates before public release"
-msgstr "Recevoir les mises à jour avant la publication publique"
+msgstr "Recevez des mises à jour avant la sortie publique"
 
 msgid "Test new features in advance"
-msgstr "Testez les nouvelles fonctionnalités à l’avance"
+msgstr "Testez de nouvelles fonctionnalités à l'avance"
 
 msgid "Try improvements early"
-msgstr "Essayez les améliorations en avant-première"
+msgstr "Essayez les améliorations tôt"
 
 msgid "Stay ahead with new changes"
-msgstr "Gardez une longueur d’avance face aux nouveautés"
+msgstr "Restez en avance avec les nouveaux changements"
 
 msgid "Testing Purpose"
-msgstr "Objet du test"
+msgstr "But de test"
 
 msgid "Features may still be under testing"
-msgstr "Les fonctionnalités peuvent encore être en phase de test"
+msgstr "Les fonctionnalités peuvent encore être en cours de test"
 
 msgid "Some options may change later"
 msgstr "Certaines options peuvent changer plus tard"
@@ -940,13 +1444,13 @@ msgid "Safety Notice"
 msgstr "Avis de sécurité"
 
 msgid "Recommended for staging sites"
-msgstr "Recommandé pour les sites de préproduction"
+msgstr "Recommandé pour les sites de staging"
 
 msgid "Avoid enabling on live websites"
-msgstr "Évitez de l’activer sur les sites en production"
+msgstr "Évitez d'activer sur des sites Web en direct"
 
 msgid "Take backup before testing"
-msgstr "Effectuer une sauvegarde avant le test"
+msgstr "Faites une sauvegarde avant de tester"
 
 msgid "Disable anytime if needed"
 msgstr "Désactivez à tout moment si nécessaire"
@@ -955,103 +1459,136 @@ msgid "Update Control"
 msgstr "Contrôle des mises à jour"
 
 msgid "Receive beta notifications"
-msgstr "Recevoir les notifications bêta"
+msgstr "Recevez des notifications bêta"
 
 msgid "Updates are not installed automatically"
 msgstr "Les mises à jour ne sont pas installées automatiquement"
 
 msgid "You control when to update"
-msgstr "Vous choisissez quand mettre à jour"
+msgstr "Vous contrôlez quand mettre à jour"
 
 msgid "Switch on/off anytime"
-msgstr "Activez ou désactivez à tout moment"
+msgstr "Activez/désactivez à tout moment"
 
 msgid "Beta Program Access"
 msgstr "Accès au programme bêta"
 
-msgid "Get early access to upcoming features and improvements before they are officially released. Beta versions may include experimental updates and should be used for testing purposes only."
-msgstr "Accédez en avant-première aux prochaines fonctionnalités et améliorations avant leur publication officielle. Les versions bêta peuvent inclure des nouveautés expérimentales et doivent être utilisées à des fins de test uniquement."
+msgid ""
+"Get early access to upcoming features and improvements before they are officially "
+"released. Beta versions may include experimental updates and should be used for "
+"testing purposes only."
+msgstr ""
+"Obtenez un accès anticipé aux fonctionnalités et améliorations à venir avant leur "
+"publication officielle. Les versions bêta peuvent inclure des mises à jour "
+"expérimentales et doivent être utilisées uniquement à des fins de test."
 
 msgid "Enable Beta Updates"
 msgstr "Activer les mises à jour bêta"
 
-msgid "Receive notifications and access to beta releases. Updates will not be installed automatically."
-msgstr "Recevez des notifications et accédez aux versions bêta. Les mises à jour ne seront pas installées automatiquement."
+msgid ""
+"Receive notifications and access to beta releases. Updates will not be installed "
+"automatically."
+msgstr ""
+"Recevez des notifications et un accès aux versions bêta. Les mises à jour ne "
+"seront pas installées automatiquement."
 
 msgid "Beta Usage Notice"
-msgstr "Avis d’utilisation de la version bêta"
+msgstr "Avis d'utilisation bêta"
 
 msgid "Beta versions may include unfinished or experimental features"
-msgstr "Les versions bêta peuvent inclure des fonctionnalités inachevées ou expérimentales"
+msgstr ""
+"Les versions bêta peuvent inclure des fonctionnalités inachevées ou expérimentales"
 
 msgid "Some features may change or be removed in future updates"
-msgstr "Certaines fonctionnalités peuvent être modifiées ou supprimées lors de futures mises à jour"
+msgstr ""
+"Certaines fonctionnalités peuvent changer ou être supprimées dans les mises à "
+"jour futures"
 
 msgid "Minor bugs or performance issues may occur"
-msgstr "Des bogues mineurs ou des problèmes de performances peuvent survenir"
+msgstr "De petits bugs ou problèmes de performance peuvent survenir"
 
 msgid "We recommend enabling beta only on test or staging sites"
-msgstr "Nous recommandons d’activer la version bêta uniquement sur les sites de test ou de préproduction"
+msgstr ""
+"Nous recommandons d'activer la bêta uniquement sur des sites de test ou de staging"
 
-msgid "Beta versions are intended for testing purposes. Do not enable on live production websites without proper backups."
-msgstr "Les versions bêta sont destinées aux tests. Ne les activez pas sur des sites de production en ligne sans sauvegardes appropriées."
+msgid ""
+"Beta versions are intended for testing purposes. Do not enable on live production "
+"websites without proper backups."
+msgstr ""
+"Les versions bêta sont destinées à des fins de test. Ne pas activer sur des sites "
+"de production en direct sans sauvegardes appropriées."
 
 msgid "Save Settings"
-msgstr "Paramètres En-tête de la Page"
+msgstr "Enregistrer les paramètres"
 
 msgid "Forminator Forms Connected with Google Sheets."
-msgstr "Forminator Forms connecté à Google Sheets"
+msgstr "Forminator Forms connectés à Google Sheets."
 
 msgid "Sheet URL"
-msgstr "URL de la feuille"
+msgstr "URL de la Feuille"
 
 msgid "No Forminator Forms are connected with Google Sheets"
-msgstr "Aucun formulaire Forminator n’est connecté à Google Sheets"
+msgstr "Aucun Forminator Forms n'est connecté à Google Sheets"
+
+msgid "Existing Client/Secret Key (Auto Google API Configuration)"
+msgstr "Client existant / Clé secrète (Configuration automatique de l'API Google)"
 
 msgid "Welcome To GSheetConnector"
-msgstr "GSheetConnector"
+msgstr "Bienvenue dans GSheetConnector"
 
-msgid "GSheetConnector is a powerful automation plugin that syncs WordPress data with Google Sheets in real time. It supports WooCommerce, Easy Digital Downloads, and popular form plugins such as Forminator, Gravity Forms, Elementor Forms, along with 10+ additional WordPress integrations for efficient data management."
-msgstr "GSheetConnector est une puissante extension d’automatisation qui synchronise en temps réel les données WordPress avec Google Sheets. Elle prend en charge WooCommerce, Easy Digital Downloads et des extensions de formulaires populaires telles que Forminator, Gravity Forms, Elementor Forms, ainsi que plus de 10 autres intégrations WordPress pour une gestion efficace des données."
+msgid ""
+"GSheetConnector is a powerful automation plugin that syncs WordPress data with "
+"Google Sheets in real time. It supports WooCommerce, Easy Digital Downloads, and "
+"popular form plugins such as Forminator, Gravity Forms, Elementor Forms, along "
+"with 10+ additional WordPress integrations for efficient data management."
+msgstr ""
+"GSheetConnector est un puissant plugin d'automatisation qui synchronise les "
+"données WordPress avec Google Sheets en temps réel. Il prend en charge "
+"WooCommerce, Easy Digital Downloads et des plugins de formulaire populaires tels "
+"que Forminator, Gravity Forms, Elementor Forms, ainsi que plus de 10 intégrations "
+"WordPress supplémentaires pour une gestion efficace des données."
 
 msgid "Loading feeds..."
 msgstr "Chargement des flux..."
 
 msgid "Let's Connect"
-msgstr "GSheetConnector"
+msgstr "Connectons-nous"
 
 msgid "Setup Guide & Troubleshooting"
 msgstr "Guide d'installation et dépannage"
 
-msgid "Sync Forminator data with Google Sheets in real-time effortlessly and accurately."
-msgstr "Synchronisez les données Forminator avec Google Sheets en temps réel, facilement et avec précision."
+msgid ""
+"Sync Forminator data with Google Sheets in real-time effortlessly and accurately."
+msgstr ""
+"Synchronisez les données de Forminator avec Google Sheets en temps réel sans "
+"effort et avec précision."
 
 msgid "Getting Started"
-msgstr "pour commencer."
+msgstr "Commencer"
 
 msgid "Installation Process"
-msgstr "Processus d’installation"
+msgstr "Processus d'installation"
 
 msgid "Integration with Google (Existing Method)"
-msgstr "Configurer l’intégration des formulaires avec Google Sheets"
+msgstr "Intégration avec Google (Méthode existante)"
 
 msgid "Plugin Settings"
-msgstr "Préférences"
+msgstr "Paramètres du plugin"
 
 msgid "Docs & Troubleshooting"
-msgstr "Documentation et dépannage"
+msgstr "Docs et dépannage"
 
 msgid "Licence Management"
 msgstr "Gestion des licences"
 
 msgid "Renew Subscription"
-msgstr "Renouveler l’abonnement"
+msgstr "Renouveler l'abonnement"
 
 msgid "Cancel Subscription"
-msgstr "Résilier l’abonnement"
+msgstr "Annuler l'abonnement"
 
 msgid "Upgrade Plugin"
-msgstr "Extensions gratuites"
+msgstr "Mettre à jour le plugin"
 
 msgid "How to Enable Debugging in WordPress"
 msgstr "Comment activer le débogage dans WordPress"
@@ -1060,85 +1597,87 @@ msgid "Invalid OAuth2 token"
 msgstr "Jeton OAuth2 invalide"
 
 msgid "Change Date/Time Format and Time Zone in Google Sheets"
-msgstr "Modifier le format de date/heure et le fuseau horaire dans Google Sheets"
+msgstr "Changer le format de date/heure et le fuseau horaire dans Google Sheets"
 
 msgid "Additional Resources"
 msgstr "Ressources supplémentaires"
 
 msgid "Integration with Google (Manual Method)"
-msgstr "Configurer l’intégration des formulaires avec Google Sheets"
+msgstr "Intégration avec Google (Méthode manuelle)"
 
 msgid "Integration with Google (Service Method)"
-msgstr "Configurer l’intégration des formulaires avec Google Sheets"
+msgstr "Intégration avec Google (Méthode de service)"
 
 msgid "Plugin Feed Pro Settings"
-msgstr "  Paramètres de l’API"
+msgstr "Paramètres du plugin Feed Pro"
 
 msgid "Plugins by Category"
-msgstr "Extensions par catégorie"
+msgstr "Plugins par catégorie"
 
 msgid "Find the perfect connector for your WordPress workflow."
-msgstr "Trouvez le connecteur idéal pour votre flux de travail WordPress."
+msgstr "Trouvez le connecteur parfait pour votre flux de travail WordPress."
 
 msgid "Contact Form Connectors"
-msgstr "Contact Form Connectors"
+msgstr "Connecteurs de formulaires de contact"
 
 msgid "6 plugins available"
-msgstr "6 extensions disponibles"
+msgstr "6 plugins disponibles"
 
 msgid "eCommerce Connectors"
-msgstr "Connecteur WooCommerce Google Sheet"
+msgstr "Connecteurs eCommerce"
 
 msgid "2 plugins available"
-msgstr "2 extensions disponibles"
+msgstr "2 plugins disponibles"
 
 msgid "Page Builder Forms"
-msgstr "Formulaires Page Builder"
+msgstr "Formulaires de constructeur de page"
 
 msgid "3 plugins available"
-msgstr "3 extensions disponibles"
+msgstr "3 plugins disponibles"
 
 msgid "WP Core Connector"
-msgstr "Connecteur WPForms Google Sheet"
+msgstr "Connecteur WP Core"
 
 msgid "1 plugin available"
-msgstr "1 extension disponible"
+msgstr "1 plugin disponible"
 
 msgid "Free Plugins"
-msgstr "Extensions gratuites"
+msgstr "Plugins Gratuits"
 
 msgid "12 plugins available"
-msgstr "12 extensions disponibles"
+msgstr "12 plugins disponibles"
 
 msgid "Need more support? We're here to help."
-msgstr "Besoin d’assistance ? Nous sommes là pour vous aider."
+msgstr "Besoin de plus de support ? Nous sommes là pour vous aider."
 
 msgid "Submit a Support Ticket"
-msgstr "Soumettre une demande d’assistance"
+msgstr "Soumettre un ticket de support"
 
 msgid "Our fast and friendly support team is always happy to help!"
-msgstr "Notre équipe d’assistance rapide et sympathique est toujours heureuse de vous aider !"
+msgstr ""
+"Notre équipe de support rapide et amicale est toujours heureuse de vous aider !"
 
 msgid "Amazing Key Features"
-msgstr "Fonctionnalités clés remarquables"
+msgstr "Fonctionnalités clés incroyables"
 
 msgid "Everything You Need to Sync Data"
-msgstr "Tout ce qu’il vous faut pour synchroniser les données"
+msgstr "Tout ce dont vous avez besoin pour synchroniser des données"
 
-msgid "Common features shared across every GSheetConnector Pro add-on built for reliability, flexibility, and scale."
-msgstr "Fonctionnalités communes à tous les modules d’extension GSheetConnector Pro, conçus pour la fiabilité, la flexibilité et l’évolutivité."
+msgid ""
+"Common features shared across every GSheetConnector Pro add-on built for "
+"reliability, flexibility, and scale."
+msgstr ""
+"Fonctionnalités communes partagées par chaque module complémentaire "
+"GSheetConnector Pro conçu pour la fiabilité, la flexibilité et l'évolutivité."
 
 msgid "View Full Features"
-msgstr "Afficher toutes les fonctionnalités"
-
-msgid "Form"
-msgstr "Saut de page"
+msgstr "Voir toutes les fonctionnalités"
 
 msgid "Processing"
 msgstr "Traitement"
 
 msgid "Sheet"
-msgstr "ID de feuille"
+msgstr "Feuille"
 
 msgid "Instant"
 msgstr "Instantané"
@@ -1156,232 +1695,406 @@ msgid "Flexible"
 msgstr "Flexible"
 
 msgid "Custom mapping"
-msgstr "Mappage personnalisé"
+msgstr "Mapping personnalisé"
+
+msgid ""
+"Manage the notices displayed on your connected forms and your website’s Privacy "
+"Policy page. Customize the messages to explain how submitted information may be "
+"used and stored."
+msgstr ""
+"Gérez les avis affichés sur vos formulaires connectés et la page de politique de "
+"confidentialité de votre site Web. Personnalisez les messages pour expliquer "
+"comment les informations soumises peuvent être utilisées et stockées."
+
+msgid "Enable GDPR Notice"
+msgstr "Activer l'avis RGPD"
+
+msgid ""
+"Display a notice below Forminator forms connected to Google Sheets through "
+"GSheetConnector."
+msgstr ""
+"Afficher un avis en dessous des formulaires Forminator connectés à Google Sheets "
+"via GSheetConnector."
+
+msgid ""
+"You can customize this message using the text editor above. The notice is "
+"displayed only when this setting is enabled."
+msgstr ""
+"Vous pouvez personnaliser ce message en utilisant l'éditeur de texte ci-dessus. "
+"L'avis est affiché uniquement lorsque ce paramètre est activé."
+
+msgid "Enable “Powered by GSheetConnector” credit"
+msgstr "Activer le crédit “Propulsé par GSheetConnector”"
+
+msgid "Show a small credit link below your Forminator forms."
+msgstr "Afficher un petit lien de crédit sous vos formulaires Forminator."
+
+msgid "Preview of the branding credit"
+msgstr "Aperçu du crédit de marque"
+
+msgid "Display"
+msgstr "Afficher"
+
+msgid "Visible beneath the form notice"
+msgstr "Visible sous l'avis du formulaire"
+
+msgid "Hidden"
+msgstr "Caché"
+
+msgid "Add rel=\"nofollow\" to the branding link"
+msgstr "Ajouter rel=\"nofollow\" au lien de branding"
+
+msgid "Enable Privacy Policy Notice"
+msgstr "Activer l'avis de Politique de confidentialité"
+
+msgid ""
+"Choose where to display a privacy notice on your website’s designated Privacy "
+"Policy page."
+msgstr ""
+"Choisissez où afficher un avis de confidentialité sur la page de politique de "
+"confidentialité désignée de votre site Web."
+
+msgid "Display On"
+msgstr "Afficher sur"
+
+msgid "Shown on your website’s designated Privacy Policy page."
+msgstr ""
+"Affiché sur la page de politique de confidentialité désignée de votre site Web."
+
+msgid "View Privacy Policy Page"
+msgstr "Voir la page de Politique de confidentialité"
+
+msgid ""
+"No Privacy Policy page has been selected. Please configure one in Settings → "
+"Privacy."
+msgstr ""
+"Aucune page de Politique de confidentialité n'a été sélectionnée. Veuillez en "
+"configurer une dans Paramètres → Confidentialité."
+
+msgid ""
+"Customize this message to match your website’s data practices. The notice is "
+"displayed according to the setting selected above."
+msgstr ""
+"Personnalisez ce message pour qu'il corresponde aux pratiques de données de votre "
+"site Web. L'avis est affiché selon le paramètre sélectionné ci-dessus."
+
+msgid "GDPR Notices"
+msgstr "Avis RGPD"
+
+msgid "No forms found"
+msgstr "Aucun formulaire trouvé"
+
+msgid "Loading form preview…"
+msgstr "Chargement de l'aperçu du formulaire…"
+
+msgid "No Forminator forms found."
+msgstr "Aucun formulaire Forminator trouvé."
+
+msgid "Settings saved successfully."
+msgstr "Paramètres enregistrés avec succès."
 
 msgid "General Settings"
-msgstr "Réglages généraux"
+msgstr "Paramètres généraux"
 
 msgid "Role Permissions"
-msgstr "Permissions des rôles"
+msgstr "Permissions de rôle"
 
 msgid "Version Control"
-msgstr "Version :"
+msgstr "Contrôle de version"
 
 msgid "Plugin Preferences"
-msgstr "Préférences de l’extension"
+msgstr "Préférences du plugin"
 
-msgid "Manage how plugin settings and data are handled when the plugin is uninstalled."
-msgstr "Gérez la manière dont les réglages et les données de l’extension sont traités lors de sa désinstallation."
+msgid ""
+"Manage how plugin settings and data are handled when the plugin is uninstalled."
+msgstr ""
+"Gérez comment les paramètres et les données du plugin sont traités lors de la "
+"désinstallation du plugin."
 
 msgid "Delete Plugin Data on Uninstall"
-msgstr "Supprimer les données de l’extension lors de la désinstallation"
+msgstr "Supprimer les données du plugin lors de la désinstallation"
 
 msgid "Removes all plugin data (options, metadata) when the plugin is deleted."
-msgstr "Supprime toutes les données de l’extension (options, métadonnées) lorsque l’extension est supprimée."
+msgstr ""
+"Supprime toutes les données du plugin (options, métadonnées) lorsque le plugin "
+"est supprimé."
 
 msgid "Uninstall Data Notice"
-msgstr "Avertissement de désinstallation des données"
+msgstr "Avis de désinstallation des données"
 
 msgid "Enable this option only if you want a complete cleanup"
 msgstr "Activez cette option uniquement si vous souhaitez un nettoyage complet"
 
 msgid "All plugin settings and data will be permanently removed"
-msgstr "Tous les réglages et données de l’extension seront définitivement supprimés"
+msgstr "Tous les paramètres et données du plugin seront définitivement supprimés"
 
 msgid "Incorrect settings can delete all sensitive form and user data"
-msgstr "Des réglages incorrects peuvent supprimer toutes les données sensibles des formulaires et des utilisateurs"
+msgstr ""
+"Des paramètres incorrects peuvent supprimer toutes les données sensibles des "
+"formulaires et des utilisateurs"
 
 msgid "Confirm Data Deletion"
 msgstr "Confirmer la suppression des données"
 
-msgid "Enabling this option will permanently delete all plugin data, including settings and integrations, when the plugin is uninstalled."
-msgstr "L’activation de cette option supprimera définitivement toutes les données de l’extension, y compris les réglages et les intégrations, lors de sa désinstallation."
+msgid ""
+"Enabling this option will permanently delete all plugin data, including settings "
+"and integrations, when the plugin is uninstalled."
+msgstr ""
+"Activer cette option supprimera définitivement toutes les données du plugin, y "
+"compris les paramètres et les intégrations, lorsque le plugin sera désinstallé."
 
-msgid "If you plan to upgrade from Free to Pro, you may lose your existing configuration data."
-msgstr "Si vous prévoyez de passer de la version gratuite à la version Pro, vous risquez de perdre vos données de configuration existantes."
+msgid ""
+"If you plan to upgrade from Free to Pro, you may lose your existing configuration "
+"data."
+msgstr ""
+"Si vous prévoyez de passer de la version gratuite à la version Pro, vous pourriez "
+"perdre vos données de configuration existantes."
 
 msgid "Proceed only if you want a complete cleanup. This action cannot be undone."
-msgstr "Ne poursuivez que si vous souhaitez un nettoyage complet. Cette action est irréversible."
+msgstr ""
+"Procédez uniquement si vous souhaitez un nettoyage complet. Cette action ne peut "
+"pas être annulée."
 
 msgid "Enable Deletion"
 msgstr "Activer la suppression"
 
 msgid "Google Sheets Setup Required"
-msgstr "Google Sheets"
+msgstr "Configuration de Google Sheets requise"
 
 msgid "your selected Method is : "
-msgstr "Votre méthode sélectionnée est : "
+msgstr "votre méthode sélectionnée est : "
 
-msgid "To start sending form entries to Google Sheets, please connect your Google account first."
-msgstr "Pour commencer à envoyer les entrées du formulaire vers Google Sheets, veuillez d’abord connecter votre compte Google."
+msgid ""
+"To start sending form entries to Google Sheets, please connect your Google "
+"account first."
+msgstr ""
+"Pour commencer à envoyer des entrées de formulaire à Google Sheets, veuillez "
+"d'abord connecter votre compte Google."
 
 msgid "✔ Click on the Sign in with Google button"
-msgstr "Cliquez sur le bouton « Se connecter avec Google »."
+msgstr "✔ Cliquez sur le bouton Se connecter avec Google"
 
 msgid "✔ Log in using your Google account"
-msgstr "✔ Se connecter avec votre compte Google"
+msgstr "✔ Connectez-vous en utilisant votre compte Google"
 
 msgid "✔ Select the Google account where your Sheets are stored"
-msgstr "✔ Sélectionnez le compte Google où sont stockées vos feuilles de calcul"
+msgstr "✔ Sélectionnez le compte Google où vos feuilles sont stockées"
 
 msgid "✔ Grant access to: Google Drive & Google Sheets"
-msgstr "Cela permettra à l’intégration d’accéder à votre Google Drive et Google Sheets."
+msgstr "✔ Accordez l'accès à : Google Drive & Google Sheets"
 
 msgid "✔ Save the authentication code if prompted"
-msgstr "✔ Enregistrez le code d’authentification si demandé"
+msgstr "✔ Enregistrez le code d'authentification si demandé"
 
 msgid "Go to Integration Setup"
-msgstr "Intégration"
+msgstr "Allez à la configuration de l'intégration"
 
 msgid "Sheet Sync Feeds"
-msgstr "Flux de synchronisation des feuilles"
+msgstr "Flux de Synchronisation de Feuille"
 
-msgid "Create, connect, manage, and monitor how your form submissions are automatically synced to Google Sheets in real time."
-msgstr "Modifiez facilement les paramètres de votre flux et connectez vos soumissions de formulaires directement à Google Sheets pour une gestion des données en temps réel."
+msgid ""
+"Create, connect, manage, and monitor how your form submissions are automatically "
+"synced to Google Sheets in real time."
+msgstr ""
+"Créez, connectez, gérez et surveillez comment vos soumissions de formulaires sont "
+"automatiquement synchronisées avec Google Sheets en temps réel."
 
 msgid "+ Add Form Feed"
-msgstr "Saut de page"
+msgstr "+ Ajouter un Flux de Formulaire"
 
 msgid "- Close Form Feed"
-msgstr "Saut de page"
+msgstr "- Fermer le Flux de Formulaire"
 
 msgid "Create Sheet Sync Feeds"
-msgstr "Créer des flux de synchronisation pour les feuilles"
+msgstr "Créer des Flux de Synchronisation de Feuille"
 
-msgid "Select a form and give your feed a name to start syncing form submissions with Google Sheets in real time."
-msgstr "Sélectionnez un formulaire et donnez un nom à votre flux pour commencer à synchroniser en temps réel les envois de formulaire avec Google Sheets."
+msgid ""
+"Select a form and give your feed a name to start syncing form submissions with "
+"Google Sheets in real time."
+msgstr ""
+"Sélectionnez un formulaire et donnez un nom à votre flux pour commencer à "
+"synchroniser les soumissions de formulaires avec Google Sheets en temps réel."
 
 msgid "Please fill out this field"
-msgstr "Veuillez renseigner ce champ"
+msgstr "Veuillez remplir ce champ"
 
 msgid "Select Form"
-msgstr "Sélectionner"
+msgstr "Sélectionner le formulaire"
 
 msgid "Actions"
-msgstr "Formulaires actifs"
+msgstr "Actions"
 
 msgid "Spreadsheet Connected"
-msgstr "GSheetConnector"
+msgstr "Tableur connecté"
 
 msgid "Status"
 msgstr "Statut"
 
 msgid "Enable or disable Google Sheet sync for this feed"
-msgstr "Activer ou désactiver la synchronisation avec Google Sheets pour ce flux"
+msgstr "Activer ou désactiver la synchronisation Google Sheet pour ce flux"
 
 msgid "Are you sure you want to delete this feed"
-msgstr "Êtes-vous sûr de vouloir supprimer ce flux"
+msgstr "Êtes-vous sûr de vouloir supprimer ce flux ?"
 
 msgid "Delete"
-msgstr "Supprimer le fil"
+msgstr "Supprimer"
 
 msgid "Google Sheets Integration for Forminator Forms"
-msgstr "GSheetConnector pour les formulaires Forminator"
+msgstr "Intégration Google Sheets pour Forminator Forms"
 
 msgid "Choose Google API Setting"
-msgstr "Choisissez les paramètres de l’API Google :"
+msgstr "Choisir le paramètre Google API"
 
 msgid "Existing Client / Secret Key (Auto Setup)"
-msgstr "Utiliser une clé client/secrète existante (configuration automatique de l’API Google)"
+msgstr "Clé Client / Secret existante (Configuration automatique)"
 
 msgid "Manual Client/Secret Key (Use Your Google API Configuration)"
-msgstr "Utiliser une clé client/secrète manuelle (utilisez la configuration de votre API Google) (mise à niveau vers PRO)"
+msgstr "Clé Client/Secret manuelle (Utilisez votre configuration API Google)"
 
 msgid "Service Account (Recommended)"
-msgstr "Compte de service (recommandé) (mise à niveau vers PRO)"
+msgstr "Compte de service (Recommandé)"
 
 msgid "Select how Forminator Forms should authenticate with Google Sheets."
-msgstr "Aucun formulaire Forminator n’est connecté à Google Sheets"
+msgstr ""
+"Sélectionnez comment Forminator Forms doit s'authentifier avec Google Sheets."
 
 msgid "Auto Setup"
 msgstr "Configuration automatique"
 
-msgid "Sign in with your Google account to connect Forminator Forms with Google Sheets. Once connected, your data syncs based on your settings. Learn more in the documentation"
-msgstr "Connectez-vous avec votre compte Google pour connecter Forminator Forms à Google Sheets. Une fois la connexion établie, vos données se synchronisent selon vos réglages. En savoir plus dans la documentation"
+msgid ""
+"Sign in with your Google account to connect Forminator Forms with Google Sheets. "
+"Once connected, your data syncs based on your settings. Learn more in the "
+"documentation"
+msgstr ""
+"Connectez-vous avec votre compte Google pour connecter Forminator Forms à Google "
+"Sheets. Une fois connecté, vos données se synchronisent en fonction de vos "
+"paramètres. En savoir plus dans la documentation."
 
 msgid "click here"
 msgstr "cliquez ici"
 
 msgid "Click on the <strong>Sign in with Google</strong> button."
-msgstr "Cliquez sur le bouton « Se connecter avec Google »."
+msgstr "Cliquez sur le bouton <strong>Se connecter avec Google</strong>."
 
 msgid "Log in using your Google account."
-msgstr "Se connecter avec votre compte Google."
+msgstr "Connectez-vous en utilisant votre compte Google."
 
 msgid "Select the Google account where your Sheets are stored."
-msgstr "Sélectionnez le compte Google où sont stockées vos feuilles."
+msgstr "Sélectionnez le compte Google où vos feuilles sont stockées."
 
 msgid "Grant access to:"
-msgstr "Accorder l’accès à :"
+msgstr "Accorder l'accès à :"
 
 msgid "Google Drive"
 msgstr "Google Drive"
 
-msgid "Google Sheets"
-msgstr "Google Sheets"
-
 msgid "Click <strong>Allow</strong> to finish authorization."
-msgstr "Cliquez sur <strong>Autoriser</strong> pour terminer l’autorisation."
+msgstr "Cliquez sur <strong>Autoriser</strong> pour terminer l'autorisation."
 
 msgid "Save the authentication code if prompted."
-msgstr "Enregistrez le code d’authentification si vous y êtes invité."
+msgstr "Enregistrez le code d'authentification si cela vous est demandé."
 
 msgid "This allows the plugin to securely sync your form data with Google Sheets."
-msgstr "Cela permettra à l’intégration d’accéder à votre Google Drive et Google Sheets."
+msgstr ""
+"Cela permet au plugin de synchroniser en toute sécurité vos données de formulaire "
+"avec Google Sheets."
 
-msgid "<p class=\"fw-400 text-dark\"><strong>Google Drive</strong> and <strong>Google Sheets</strong> permissions were not granted during authentication with Google.</p"
-msgstr "<p class=\"fw-400 text-dark\"><strong>Les autorisations <strong>Google Drive</strong> et <strong>Google Sheets</strong> n’ont pas été accordées lors de l’authentification avec Google.</p"
+msgid ""
+"<p class=\"fw-400 text-dark\"><strong>Google Drive</strong> and <strong>Google "
+"Sheets</strong> permissions were not granted during authentication with Google.</"
+"p>\n"
+"                                            <p class=\"fw-400 text-"
+"dark\"><strong>Refer to Step 4 in the Connection Guide shown alongside.</"
+"strong><br> Then, deactivate the connection and re-authorize it, ensuring both "
+"Google Drive and Google Sheets permissions are enabled.</p>"
+msgstr ""
+"<p class=\"fw-400 text-dark\"><strong>Google Drive</strong> et <strong>Google "
+"Sheets</strong> n'ont pas été autorisés lors de l'authentification avec Google.</"
+"p>\n"
+"                                            <p class=\"fw-400 text-"
+"dark\"><strong>Reportez-vous à l'étape 4 du guide de connexion affiché à côté.</"
+"strong><br> Ensuite, désactivez la connexion et réautorisez-la, en vous assurant "
+"que les autorisations de Google Drive et Google Sheets sont activées.</p>"
+
+msgid "Last connected with %s"
+msgstr "Dernière connexion avec %s"
 
 msgid "Connected Google Account"
-msgstr "Compte de messagerie connecté :"
+msgstr "Compte Google connecté"
 
-msgid "Authentication failed. Your Google access token may be expired or invalid. Please re-authenticate your account with the required permissions."
-msgstr "L’authentification a échoué. Votre jeton d’accès Google est peut-être expiré ou non valide. Veuillez réauthentifier votre compte avec les autorisations requises."
+msgid ""
+"Authentication failed. Your Google access token may be expired or invalid. Please "
+"re-authenticate your account with the required permissions."
+msgstr ""
+"Échec de l'authentification. Votre jeton d'accès Google peut être expiré ou "
+"invalide. Veuillez ré-authentifier votre compte avec les autorisations requises."
 
 msgid "Connect Your Google Account"
-msgstr "Compte de messagerie connecté :"
+msgstr "Connectez votre compte Google"
 
-msgid "Securely link your Google account to start syncing form entries automatically."
-msgstr "Associez votre compte Google en toute sécurité pour commencer à synchroniser automatiquement les entrées de formulaire."
+msgid ""
+"Securely link your Google account to start syncing form entries automatically."
+msgstr ""
+"Liez en toute sécurité votre compte Google pour commencer à synchroniser "
+"automatiquement les entrées de formulaire."
+
+msgid ""
+"Last connected with %s. Sign in with the same account so your existing sheets and "
+"feeds keep working."
+msgstr ""
+"Dernière connexion avec %s. Connectez-vous avec le même compte pour que vos "
+"feuilles et flux existants continuent de fonctionner."
 
 msgid "Sign in with Google"
-msgstr "Cliquez sur Se connecter avec Google"
+msgstr "Se connecter avec Google"
 
 msgid "Save Client Token"
-msgstr "Jeton client"
+msgstr "Enregistrer le jeton client"
 
-msgid "We do not store any of the data from your Google account on our servers, everything is processed & stored on your server. We take your privacy extremely seriously and ensure it is never misused. Learn more in the documentation"
-msgstr "Nous ne stockons aucune des données de votre compte Google sur nos serveurs, tout est traité et stocké sur votre serveur. Nous prenons votre vie privée très au sérieux et veillons à ce qu’elle ne soit jamais utilisée à mauvais escient."
+msgid ""
+"We do not store any of the data from your Google account on our servers, "
+"everything is processed & stored on your server. We take your privacy extremely "
+"seriously and ensure it is never misused. Learn more in the documentation"
+msgstr ""
+"Nous ne stockons aucune des données de votre compte Google sur nos serveurs, tout "
+"est traité et stocké sur votre serveur. Nous prenons votre vie privée très au "
+"sérieux et veillons à ce qu'elle ne soit jamais mal utilisée. En savoir plus dans "
+"la documentation"
 
 msgid "click here."
-msgstr "cliquez ici"
+msgstr "cliquez ici."
 
 msgid "Connection Status & Next Steps"
-msgstr "État de la connexion et étapes suivantes"
+msgstr "État de la connexion & Prochaines étapes"
 
-msgid "Your Google account has been successfully connected. You are now ready to sync your form submissions with Google Sheets securely and automatically."
-msgstr "Votre compte Google a été connecté avec succès. Vous êtes maintenant prêt à synchroniser vos envois de formulaires avec Google Sheets de manière sécurisée et automatique."
+msgid ""
+"Your Google account has been successfully connected. You are now ready to sync "
+"your form submissions with Google Sheets securely and automatically."
+msgstr ""
+"Votre compte Google a été connecté avec succès. Vous êtes maintenant prêt à "
+"synchroniser vos soumissions de formulaire avec Google Sheets en toute sécurité "
+"et automatiquement."
 
 msgid "Create New Feed"
-msgstr "Créer un nouveau"
+msgstr "Créer un nouveau flux"
 
 msgid "Select Google Spreadsheet"
-msgstr "Nom de la feuille de calcul Google"
+msgstr "Sélectionner la feuille de calcul Google"
 
 msgid "Add Labels in Sheet Headers Manually"
-msgstr "Ajouter manuellement des libellés dans les en-têtes de feuille"
+msgstr "Ajouter des étiquettes manuellement dans les en-têtes de feuille"
 
 msgid "Enable Fields to Sync"
-msgstr "Activer la synchronisation des champs"
+msgstr "Activer les champs à synchroniser"
 
 msgid "Customize the Headers Appearance"
-msgstr "Personnaliser l’apparence des en-têtes"
+msgstr "Personnaliser l'apparence des en-têtes"
 
 msgid "Use Sync Settings (Past Entries)"
-msgstr "Utiliser les réglages de synchronisation (entrées antérieures)"
+msgstr "Utiliser les paramètres de synchronisation (entrées passées)"
 
 msgid "Upgrade to unlock"
-msgstr "Passez à la version PRO"
+msgstr "Mettez à niveau pour déverrouiller"
 
 msgid "Connection Guide"
 msgstr "Guide de connexion"
@@ -1389,233 +2102,329 @@ msgstr "Guide de connexion"
 msgid "Step-by-Step"
 msgstr "Étape par étape"
 
-msgid "Follow these steps to connect your Google account and start syncing your form data with Google Sheets."
-msgstr "Suivez ces étapes pour connecter votre compte Google et commencer à synchroniser les données de votre formulaire avec Google Sheets."
+msgid ""
+"Follow these steps to connect your Google account and start syncing your form "
+"data with Google Sheets."
+msgstr ""
+"Suivez ces étapes pour connecter votre compte Google et commencer à synchroniser "
+"vos données de formulaire avec Google Sheets."
 
 msgid "Step-1 Connect Your Google Account"
-msgstr "Étape 1 : Connectez votre compte Google"
+msgstr "Étape-1 Connectez Votre Compte Google"
 
-msgid "Sign in with your Google account to start the automatic Google Sheets integration."
-msgstr "Connectez-vous avec votre compte Google pour lancer l’intégration automatique à Google Sheets."
+msgid ""
+"Sign in with your Google account to start the automatic Google Sheets integration."
+msgstr ""
+"Connectez-vous avec votre compte Google pour commencer l'intégration automatique "
+"de Google Sheets."
 
 msgid "Step-2 Choose Google Account"
-msgstr "Étape 2 : Choisir un compte Google"
+msgstr "Étape-2 Choisissez le Compte Google"
 
 msgid "Choose the Google account where your Sheets are stored."
-msgstr "Choisissez le compte Google où sont stockées vos feuilles de calcul."
+msgstr "Choisissez le compte Google où vos Sheets sont stockées."
 
 msgid "check our detailed guideline"
 msgstr "consultez notre guide détaillé"
 
 msgid "Step-3 Review Access Information"
-msgstr "Étape 3 : vérifier les informations d’accès"
+msgstr "Étape-3 Vérifiez les Informations d'Accès"
 
 msgid "Google will show what information the plugin can access."
-msgstr "Google affichera les informations auxquelles l’extension peut accéder."
+msgstr "Google affichera quelles informations le plugin peut accéder."
 
 msgid "Step-4 Grant Required Permissions"
-msgstr "Étape 4 — Accorder les permissions requises"
+msgstr "Étape-4 Accordez les Autorisations Requises"
 
 msgid "Allow required permissions for Google Sheets and Drive access."
-msgstr "Autorisez les autorisations requises pour l’accès à Google Sheets et à Drive."
+msgstr "Autorisez les autorisations requises pour l'accès à Google Sheets et Drive."
 
 msgid "Step-5 Save Authentication Code"
-msgstr "Enregistrer et authentifier"
+msgstr "Étape-5 Enregistrez le Code d'Authentification"
 
 msgid "Save the authentication code to complete the Google account connection."
-msgstr "Enregistrez le code d’authentification pour finaliser la connexion au compte Google."
+msgstr ""
+"Enregistrez le code d'authentification pour compléter la connexion au compte "
+"Google."
 
 msgid "Step-6 Integration Completed"
-msgstr "Intégration de l’étape 6 terminée"
+msgstr "Étape-6 Intégration Terminée"
 
 msgid "Your Google account is now successfully connected."
 msgstr "Votre compte Google est maintenant connecté avec succès."
 
 msgid "Manual Google Sheets Integration"
-msgstr "AVADAForms - Intégration de Google Sheet"
+msgstr "Intégration Manuelle de Google Sheets"
 
-msgid "Connect Forminator  Froms to Google Sheets using your own Google Cloud project"
-msgstr "Connectez Forminator  Froms à Google Sheets à l’aide de votre propre projet Google Cloud"
+msgid ""
+"Connect Forminator  Froms to Google Sheets using your own Google Cloud project.\n"
+"                            Ideal for advanced users who need full API control, "
+"custom OAuth setup,\n"
+"                            and independent credential management."
+msgstr ""
+"Connectez les formulaires Forminator à Google Sheets en utilisant votre propre "
+"projet Google Cloud.\n"
+"                            Idéal pour les utilisateurs avancés qui ont besoin "
+"d'un contrôle complet de l'API, d'une configuration OAuth personnalisée,\n"
+"                            et d'une gestion indépendante des identifiants."
 
 msgid "Custom API Credentials"
-msgstr "Identifiants d’API personnalisés"
+msgstr "Identifiants API personnalisés"
 
-msgid "Connect using your own Google Cloud Client ID and Client Secret for full authentication control."
-msgstr "Connectez-vous à l’aide de votre propre ID client Google Cloud et de votre secret client pour un contrôle complet de l’authentification."
+msgid ""
+"Connect using your own Google Cloud Client ID and Client Secret for full "
+"authentication control."
+msgstr ""
+"Connectez-vous en utilisant votre propre ID client et secret client Google Cloud "
+"pour un contrôle total de l'authentification."
 
 msgid "Secure Authentication"
-msgstr "Enregistrer et authentifier"
+msgstr "Authentification sécurisée"
 
-msgid "Authenticate directly with Google using a secure Authentication flow without third-party dependency."
-msgstr "Authentifiez-vous directement auprès de Google grâce à un flux d’authentification sécurisé, sans dépendance tierce."
+msgid ""
+"Authenticate directly with Google using a secure Authentication flow without "
+"third-party dependency."
+msgstr ""
+"Authentifiez-vous directement avec Google en utilisant un flux d'authentification "
+"sécurisé sans dépendance tierce."
 
 msgid "Advanced Configuration"
 msgstr "Configuration avancée"
 
-msgid "Set custom Redirect URIs, manage scopes, and configure API settings based on your project needs."
-msgstr "Définissez des URI de redirection personnalisées, gérez les étendues et configurez les réglages de l’API selon les besoins de votre projet."
+msgid ""
+"Set custom Redirect URIs, manage scopes, and configure API settings based on your "
+"project needs."
+msgstr ""
+"Définissez des URI de redirection personnalisées, gérez les portées et configurez "
+"les paramètres de l'API en fonction des besoins de votre projet."
 
 msgid "Priority Technical Support"
-msgstr "Assistance technique prioritaire"
+msgstr "Support technique prioritaire"
 
-msgid "Get fast assistance from our expert team for setup, troubleshooting, and optimization."
-msgstr "Obtenez une assistance rapide de notre équipe d’experts pour la configuration, le dépannage et l’optimisation."
+msgid ""
+"Get fast assistance from our expert team for setup, troubleshooting, and "
+"optimization."
+msgstr ""
+"Obtenez une assistance rapide de notre équipe d'experts pour la configuration, le "
+"dépannage et l'optimisation."
 
 msgid "View Pro Features"
 msgstr "Voir les fonctionnalités Pro"
 
 msgid "Service Account Google Sheets Integration"
-msgstr "AVADAForms - Intégration de Google Sheet"
+msgstr "Intégration de Google Sheets avec un compte de service"
 
-msgid "Securely connect Forminator  Froms to Google Sheets using a Google Cloud Service Account JSON key. Ideal for automated server-to-server syncing without requiring manual Google login."
-msgstr "Connectez en toute sécurité Forminator  Froms à Google Sheets à l’aide d’une clé JSON de compte de service Google Cloud. Idéal pour une synchronisation automatisée de serveur à serveur sans connexion Google manuelle."
+msgid ""
+"Securely connect Forminator  Froms to Google Sheets using a Google Cloud Service "
+"Account JSON key. Ideal for automated server-to-server syncing without requiring "
+"manual Google login."
+msgstr ""
+"Connectez en toute sécurité les formulaires Forminator à Google Sheets en "
+"utilisant une clé JSON de compte de service Google Cloud. Idéal pour une "
+"synchronisation automatique entre serveurs sans nécessiter de connexion manuelle "
+"à Google."
 
 msgid "Secure JSON Authentication"
-msgstr "Enregistrer et authentifier"
+msgstr "Authentification JSON sécurisée"
 
-msgid "Authenticate using a secure Google Cloud JSON key file for direct and encrypted communication with Google Sheets."
-msgstr "Authentifiez-vous à l’aide d’un fichier de clé JSON Google Cloud sécurisé pour une communication directe et chiffrée avec Google Sheets."
+msgid ""
+"Authenticate using a secure Google Cloud JSON key file for direct and encrypted "
+"communication with Google Sheets."
+msgstr ""
+"Authentifiez-vous en utilisant un fichier clé JSON Google Cloud sécurisé pour une "
+"communication directe et chiffrée avec Google Sheets."
 
 msgid "No Authentication Login Required"
-msgstr "Aucune authentification requise pour la connexion"
+msgstr "Aucune connexion d'authentification requise"
 
-msgid "Enable automatic background syncing without requiring Google account sign-in during setup."
-msgstr "Activer la synchronisation automatique en arrière-plan sans exiger la connexion à un compte Google lors de la configuration."
+msgid ""
+"Enable automatic background syncing without requiring Google account sign-in "
+"during setup."
+msgstr ""
+"Activez la synchronisation automatique en arrière-plan sans nécessiter de "
+"connexion au compte Google pendant la configuration."
 
 msgid "Direct Spreadsheet Access"
-msgstr "Créer une feuille de calcul"
+msgstr "Accès direct à la feuille de calcul"
 
-msgid "Share your Google Sheet with the service account email to enable automatic data transfer."
-msgstr "Partagez votre feuille Google Sheet avec l’adresse e-mail du compte de service pour activer le transfert automatique des données."
+msgid ""
+"Share your Google Sheet with the service account email to enable automatic data "
+"transfer."
+msgstr ""
+"Partagez votre Google Sheet avec l'email du compte de service pour activer le "
+"transfert automatique de données."
 
 msgid "Production-Ready & Reliable"
 msgstr "Prêt pour la production et fiable"
 
-msgid "Built for stable, uninterrupted syncing in professional and high-traffic environments."
-msgstr "Conçu pour une synchronisation stable et ininterrompue dans les environnements professionnels à fort trafic."
+msgid ""
+"Built for stable, uninterrupted syncing in professional and high-traffic "
+"environments."
+msgstr ""
+"Conçu pour une synchronisation stable et ininterrompue dans des environnements "
+"professionnels et à fort trafic."
 
 msgid "Deactivate Integration"
-msgstr "Intégration"
+msgstr "Désactiver l'intégration"
 
-msgid "Are you sure you want to deactivate Google Sheets integration"
-msgstr "Êtes-vous sûr de vouloir désactiver l’intégration Google Sheets "
+msgid ""
+"Are you sure you want to deactivate Google Sheets integration?\n"
+"            This will stop syncing your form entries."
+msgstr ""
+"Êtes-vous sûr de vouloir désactiver l'intégration de Google Sheets ?\n"
+"            Cela arrêtera la synchronisation de vos entrées de formulaire."
+
+msgid ""
+"Currently connected as %s. Note this account, you will need to sign in with it "
+"again."
+msgstr ""
+"Actuellement connecté en tant que %s. Notez ce compte, vous devrez vous "
+"reconnecter avec lui."
 
 msgid "Permission Not Allowed"
-msgstr "Autorisation non accordée"
+msgstr "Permission non autorisée"
 
 msgid "Unlock Role-Based Access Control"
-msgstr "Déverrouiller le contrôle d’accès basé sur les rôles"
+msgstr "Déverrouiller le contrôle d'accès basé sur les rôles"
 
 msgid "Advanced options are available in PRO"
-msgstr "Des options avancées sont disponibles dans la version Pro"
+msgstr "Des options avancées sont disponibles dans PRO"
 
 msgid "Allow specific WordPress roles"
 msgstr "Autoriser des rôles WordPress spécifiques"
 
 msgid "Enable/disable integration access"
-msgstr "Activer/désactiver l’accès à l’intégration"
+msgstr "Activer/désactiver l'accès à l'intégration"
 
 msgid "Control form feed visibility"
-msgstr "Contrôler la visibilité du flux de formulaire"
+msgstr "Contrôler la visibilité du formulaire"
 
 msgid "Restrict settings management"
-msgstr "Restreindre la gestion des réglages"
+msgstr "Restreindre la gestion des paramètres"
 
 msgid "Security Control"
 msgstr "Contrôle de sécurité"
 
 msgid "Prevent unauthorized changes"
-msgstr "Empêcher les modifications non autorisées"
+msgstr "Prévenir les modifications non autorisées"
 
 msgid "Secure Google Sheet credentials"
-msgstr "Sécuriser les identifiants Google Sheets"
+msgstr "Sécuriser les identifiants Google Sheet"
 
 msgid "Role-based configuration control"
-msgstr "Contrôle de la configuration basé sur les rôles"
+msgstr "Contrôle de configuration basé sur les rôles"
 
 msgid "Protect integration settings"
-msgstr "Protéger les réglages d’intégration"
+msgstr "Protéger les paramètres d'intégration"
 
 msgid "Management Benefits"
 msgstr "Avantages de gestion"
 
 msgid "Grant access to trusted editors"
-msgstr "Accorder l’accès aux éditeurs de confiance"
+msgstr "Accorder l'accès aux éditeurs de confiance"
 
 msgid "Hide settings from subscribers"
-msgstr "Masquer les réglages aux abonnés"
+msgstr "Masquer les paramètres des abonnés"
 
 msgid "Team-based permission structure"
-msgstr "Structure d’autorisations basée sur les équipes"
+msgstr "Structure de permission basée sur l'équipe"
 
 msgid "Improved dashboard security"
-msgstr "Sécurité du tableau de bord améliorée"
+msgstr "Sécurité améliorée du tableau de bord"
 
 msgid "Audit & Monitoring"
-msgstr "Audit et surveillance"
+msgstr "Audit & Surveillance"
 
 msgid "Track role-based changes"
-msgstr "Suivre les modifications basées sur les rôles"
+msgstr "Suivre les changements basés sur les rôles"
 
 msgid "Monitor integration access"
-msgstr "Surveiller l’accès à l’intégration"
+msgstr "Surveiller l'accès à l'intégration"
 
 msgid "Review permission updates"
-msgstr "Examiner les mises à jour des autorisations"
+msgstr "Réviser les mises à jour de permission"
 
 msgid "Maintain admin accountability"
-msgstr "Garantir la responsabilité des administrateurs"
+msgstr "Maintenir la responsabilité des administrateurs"
 
 msgid "Access Management"
 msgstr "Gestion des accès"
 
-msgid "Control which user roles are allowed to access and manage the Google Sheets integration for your forms."
-msgstr "Définissez quels rôles d’utilisateur sont autorisés à accéder à l’intégration Google Sheets et à la gérer pour vos formulaires."
+msgid ""
+"Control which user roles are allowed to access and manage the Google Sheets "
+"integration for your forms."
+msgstr ""
+"Contrôlez quels rôles d'utilisateur sont autorisés à accéder et à gérer "
+"l'intégration Google Sheets pour vos formulaires."
 
 msgid "Plugin Access Control"
-msgstr "Contrôle d’accès aux extensions"
+msgstr "Contrôle d'accès au plugin"
 
 msgid "Control who can access and manage the GSheetConnector plugin settings."
-msgstr "Contrôlez qui peut accéder aux réglages de l’extension GSheetConnector et les gérer."
+msgstr ""
+"Contrôlez qui peut accéder et gérer les paramètres du plugin GSheetConnector."
 
 msgid "Permission Guidelines"
-msgstr "Consignes d’autorisation"
+msgstr "Directives de permission"
 
-msgid "Control which user roles can access the GSheetConnector plugin. Grant access only to users you trust."
-msgstr "Contrôlez les rôles utilisateur autorisés à accéder à l’extension GSheetConnector. Accordez l’accès uniquement aux utilisateurs de confiance."
+msgid ""
+"Control which user roles can access the GSheetConnector plugin. Grant access only "
+"to users you trust."
+msgstr ""
+"Contrôlez quels rôles d'utilisateur peuvent accéder au plugin GSheetConnector. "
+"Accordez l'accès uniquement aux utilisateurs en qui vous avez confiance."
 
 msgid "Allow selected users to manage Google Sheets integration settings"
-msgstr "Autoriser les utilisateurs sélectionnés à gérer les réglages d’intégration de Google Sheets"
+msgstr ""
+"Autoriser les utilisateurs sélectionnés à gérer les paramètres d'intégration "
+"Google Sheets"
 
 msgid "Restrict access to sensitive features like feeds, logs, and configurations"
-msgstr "Restreindre l’accès aux fonctionnalités sensibles comme les flux, les journaux et les configurations"
+msgstr ""
+"Restreindre l'accès aux fonctionnalités sensibles comme les flux, les journaux et "
+"les configurations"
 
 msgid "Only enabled roles will see the plugin menu in the admin panel"
-msgstr "Seuls les rôles activés verront le menu de l’extension dans le panneau d’administration"
+msgstr ""
+"Seuls les rôles activés verront le menu du plugin dans le panneau d'administration"
 
 msgid "Recommended: Allow only Administrators and trusted Editors"
-msgstr "Recommandé : n’autoriser que les administrateurs et les éditeurs de confiance"
+msgstr ""
+"Recommandé : Autoriser uniquement les Administrateurs et les Éditeurs de confiance"
 
 msgid "You do not have permission to access this page."
-msgstr "Vous n’avez pas la permission d'accéder à cette page."
+msgstr "Vous n'avez pas la permission d'accéder à cette page."
 
 msgid "System Information"
-msgstr "Info système"
+msgstr "Informations système"
 
-msgid "View detailed information about your plugin, server, and WordPress setup for troubleshooting and support."
-msgstr "Consultez des informations détaillées sur votre extension, votre serveur et votre installation WordPress pour le dépannage et l’assistance."
+msgid ""
+"View detailed information about your plugin, server, and WordPress setup for "
+"troubleshooting and support."
+msgstr ""
+"Voir des informations détaillées sur votre plugin, votre serveur et votre "
+"configuration WordPress pour le dépannage et le support."
 
 msgid "Copy System Info"
-msgstr "Info système"
+msgstr "Copier les informations système"
+
+msgid "No one plugins Activated"
+msgstr "Aucun plugin activé"
+
+msgid "Inactive Plugins"
+msgstr "Plugins Inactifs"
+
+msgid "No inactive plugins found."
+msgstr "Aucun plugin inactif trouvé."
 
 msgid "Does not exist"
-msgstr "N’existe pas"
+msgstr "N'existe pas"
 
 msgid "Debug Log"
 msgstr "Journal de débogage"
 
 msgid "Copied successfully"
-msgstr "Flux ajouté avec succès."
+msgstr "Copié avec succès"
 
 msgid "Type"
 msgstr "Type"
@@ -1624,16 +2433,7 @@ msgid "File"
 msgstr "Fichier"
 
 msgid "No debug logs found"
-msgstr "Aucune erreur n’a été trouvée."
+msgstr "Aucun journal de débogage trouvé"
 
-msgid "https://www.gsheetconnector.com/forminator-forms-google-sheet-connector-pro"
-msgstr "https://www.gsheetconnector.com/forminator-forms-google-sheet-connector-pro"
-
-msgid "Send your Forminator Forms data to your Google Sheets spreadsheet."
-msgstr "Envoyez vos données Forminator Forms à votre feuille de calcul Google Sheets."
-
-msgid "GSheetConnector"
-msgstr "GSheetConnector"
-
-msgid "https://www.gsheetconnector.com/"
-msgstr "https://www.gsheetconnector.com/"
+msgid "display"
+msgstr "afficher"

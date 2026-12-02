@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.NoCaching
-function gsfrmnf_create_error_log_table()// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
+function gsfrmnf_create_error_log_table() // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
 {
     global $wpdb;
 
@@ -61,19 +61,19 @@ if (!class_exists('GSCFORMNTR_Free_Error_Logs')) {
 
             $table = $wpdb->prefix . 'gsformntr_error_logs';
 
-           $result = $wpdb->get_var(// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-                "SHOW TABLES LIKE '{$wpdb->esc_like( $table )}'"
-            );// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+            $result = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+                "SHOW TABLES LIKE '{$wpdb->esc_like($table)}'"
+            ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
-            if ( empty( $result ) ) {
+            if (empty($result)) {
                 return false;
             }
 
-              if (is_string($details)) {
+            if (is_string($details)) {
                 $decoded = json_decode($details, true);
 
                 if (json_last_error() === JSON_ERROR_NONE) {
-                    $details = $decoded; 
+                    $details = $decoded;
                 } else {
                     $details = ['raw_error' => $details];
                 }
@@ -136,16 +136,16 @@ if (!class_exists('GSCFORMNTR_Free_Error_Logs')) {
          */
         public static function get_request_context()
         {
-           
+
             return [
-                    'request_url'    => esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ),
-                    'request_method' => sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ),
-                    'status_code'    => http_response_code(),
-                    'remote_ip'      => sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ) ),
-                    'user_agent'     => sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ?? '' ) ),
-                    'referrer'       => esc_url_raw( wp_unslash( $_SERVER['HTTP_REFERER'] ?? '' ) ),
-                    'timestamp'      => current_time('mysql'),
-                ];
+                'request_url'    => esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'] ?? '')),
+                'request_method' => sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD'] ?? '')),
+                'status_code'    => http_response_code(),
+                'remote_ip'      => sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'] ?? '')),
+                'user_agent'     => sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'] ?? '')),
+                'referrer'       => esc_url_raw(wp_unslash($_SERVER['HTTP_REFERER'] ?? '')),
+                'timestamp'      => current_time('mysql'),
+            ];
         }
 
 
@@ -154,7 +154,7 @@ if (!class_exists('GSCFORMNTR_Free_Error_Logs')) {
         * ===================================================== */
         public static function formntr_log_from_debug($error)
         {
-            
+
             if (is_string($error)) {
                 $decoded = json_decode($error, true);
 
@@ -191,54 +191,54 @@ if (!class_exists('GSCFORMNTR_Free_Error_Logs')) {
         * ===================================================== */
         public function gsfrmnf_render_page_html()
         {
-           
-            global $wpdb;
-            $table = esc_sql( $wpdb->prefix . 'gsformntr_error_logs' );
 
-            if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) !== $table ) {
+            global $wpdb;
+            $table = esc_sql($wpdb->prefix . 'gsformntr_error_logs');
+
+            if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) {
                 echo '<div class="notice notice-error"><p>Log table not found.</p></div>';
                 return;
             }
 
             // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
             $logs = $wpdb->get_results(
-                "SELECT * FROM `{$table}` ORDER BY created_at DESC",// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                "SELECT * FROM `{$table}` ORDER BY created_at DESC", // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
                 ARRAY_A
             );
 
             // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-            $count_log = $wpdb->get_var( "SELECT COUNT(*) FROM `{$table}`" );
-            ?>
+            $count_log = $wpdb->get_var("SELECT COUNT(*) FROM `{$table}`");
+?>
             <div class="error-log-main shadow-box mt-40 p-30">
 
-                <div class="error-log-head flex-wrap gap-20">
+                <div class="error-log-head flex-wrap gap-20 mb-20">
                     <div>
-                        <div class="heading mt-0"><?php echo esc_html__("Error Log", 'gsheetconnector-forminator'); ?> </div>
+                        <div class="heading mt-0 mb-0"><?php echo esc_html__("Error Log", 'gsheetconnector-forminator'); ?> </div>
                         <p><?php echo esc_html__("Error logs are saved in the database. Please clear them regularly to avoid increasing the database size.", 'gsheetconnector-forminator'); ?></p>
                     </div>
-                    <?php if ( $count_log > 0 ) { ?> 
-                    <div class="errorlog-button-list">
+                    <?php if ($count_log > 0) { ?>
+                        <div class="errorlog-button-list">
 
-                        <div class="gsfrmnf-copy-logs-loading"> </div>
-                        <button type="button" id="gsfrmnf-clear-logs-btn" class="button btn-logs">
-                        <?php echo esc_html__("Clear Logs", 'gsheetconnector-forminator'); ?>
-                        </button>
+                            <div class="gsfrmnf-copy-logs-loading"> </div>
+                            <button type="button" id="gsfrmnf-clear-logs-btn" class="button btn-logs">
+                                <?php echo esc_html__("Clear Logs", 'gsheetconnector-forminator'); ?>
+                            </button>
 
-                        <a href="<?php echo esc_url(
-                                        wp_nonce_url(
-                                            admin_url('admin-post.php?action=gsfrmnf_download_logs'),
-                                            'gsc_download_logs_nonce'
-                                        )
-                                    ); ?>" class="button button-primary"><?php echo esc_html__("Download CSV", 'gsheetconnector-forminator'); ?></a>
+                            <a href="<?php echo esc_url(
+                                            wp_nonce_url(
+                                                admin_url('admin-post.php?action=gsfrmnf_download_logs'),
+                                                'gsc_download_logs_nonce'
+                                            )
+                                        ); ?>" class="button button-primary"><?php echo esc_html__("Download CSV", 'gsheetconnector-forminator'); ?></a>
 
-                        <button type="button" id="gsfrmnf-copy-logs" class="button btn-logs"><?php echo esc_html__("Copy Logs", 'gsheetconnector-forminator'); ?></button>
-                        <div class="gsc-copy-msg d-none"></div>
-                    </div>
+                            <button type="button" id="gsfrmnf-copy-logs" class="button btn-logs"><?php echo esc_html__("Copy Logs", 'gsheetconnector-forminator'); ?></button>
+                            <div class="gsc-copy-msg d-none"></div>
+                        </div>
                     <?php } ?>
-                </div> 
+                </div>
                 <!-- error head #end -->
-                <div class="debug-log-div">
-                    <table class="widefat striped gsfrmnf-error-log-table mt-30">
+                <div class="debug-log-div gsfrmnf-error-log-wrap">
+                    <table class="widefat striped gsfrmnf-error-log-table">
                         <thead>
                             <tr>
                                 <th><?php echo esc_html__("Date", 'gsheetconnector-forminator'); ?></th>
@@ -397,7 +397,7 @@ if (!class_exists('GSCFORMNTR_Free_Error_Logs')) {
                 wp_send_json_error();
             }
 
-            $log = $_POST['log'] ?? [];// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+            $log = $_POST['log'] ?? []; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
             if (is_string($log)) {
                 $decoded = json_decode($log, true);
@@ -431,10 +431,10 @@ if (!class_exists('GSCFORMNTR_Free_Error_Logs')) {
             check_admin_referer('gsc_download_logs_nonce');
 
             global $wpdb;
-            $table = esc_sql( $wpdb->prefix . 'gsformntr_error_logs' );
+            $table = esc_sql($wpdb->prefix . 'gsformntr_error_logs');
 
             // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-            $logs = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM `{$table}`" ), ARRAY_A );
+            $logs = $wpdb->get_results($wpdb->prepare("SELECT * FROM `{$table}`"), ARRAY_A);
 
             if (empty($logs)) {
                 wp_safe_redirect(wp_get_referer());

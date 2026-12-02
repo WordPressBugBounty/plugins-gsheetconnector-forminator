@@ -6,7 +6,7 @@
  * Description: Send your Forminator Forms data to your Google Sheets spreadsheet.
  * Author: GSheetConnector
  * Author URI: https://www.gsheetconnector.com/
- * Version: 2.0.1
+ * Version: 2.0.2
  * Text Domain: gsheetconnector-forminator
  * License: GPLv2
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -22,8 +22,8 @@ if (GS_FORMNTR_Init::gscfrmn_is_pugin_active('GS_FORMNTR_Init_PRO')) {
     return;
 }
 
-define('GS_FORMNTR_VERSION', '2.0.1');
-define('GS_FORMNTR_DB_VERSION', '2.0.1');
+define('GS_FORMNTR_VERSION', '2.0.2');
+define('GS_FORMNTR_DB_VERSION', '2.0.2');
 define('GS_FORMNTR_ROOT', dirname(__FILE__));
 define('GS_FORMNTR_URL', plugins_url('/', __FILE__));
 define('GS_FORMNTR_BASE_FILE', basename(dirname(__FILE__)) . '/gsheetconnector-forminator.php');
@@ -63,7 +63,7 @@ if (function_exists('is_plugin_active') && is_plugin_active('gsheetconnector-for
                     'is_org_compliant'    => true,
                     'menu'                => array(
                         'slug'           => 'gsheetconnector-for-forminator-forms',
-                        'first-path'     => 'admin.php?page=formntr-gsheet-config',
+                        'first-path' => (!is_multisite() ? 'admin.php?page=formntr-gsheet-config' : 'plugins.php'),
                         'account'        => false,
                         'support'        => false,
                     ),
@@ -112,10 +112,19 @@ if (function_exists('is_plugin_active') && is_plugin_active('gsheetconnector-for
 
 
 
+// Credential encryption (Existing Method)
+if (!class_exists('GS_FORMNTR_Credential_Crypto')) {
+    include(GS_FORMNTR_ROOT . '/includes/class-gs-formntr-credential-crypto.php');
+}
+
 // Include Utility Classes
 if (!class_exists('GS_FORMNTR_Free_Utility')) {
     include(GS_FORMNTR_ROOT . '/includes/class-gs-formntr-utility.php');
 }
+
+// One-time encryption of credentials saved by older versions.
+add_action('plugins_loaded', array('GS_FORMNTR_Free_Utility', 'maybe_migrate_credentials_encryption'));
+add_action('plugins_loaded', array('GS_FORMNTR_Free_Utility', 'maybe_migrate_api_creds_encryption'));
 
 // Feed storage abstraction (custom tables + legacy postmeta bridge)
 if (!class_exists('GS_FORMNTR_Feed_Store')) {
@@ -126,6 +135,24 @@ if (!class_exists('GS_FORMNTR_Feed_Store')) {
 include_once(GS_FORMNTR_ROOT . '/lib/google-sheets.php');
 if (!class_exists('GS_FORMNTR_Service')) {
     include_once(GS_FORMNTR_PATH . 'includes/class-gs-formntr-services.php');
+}
+
+// Remember the last connected Google account email (survives disconnects)
+GS_FORMNTR_Free_Utility::register_last_email_hooks();
+
+// GDPR notice, Privacy Policy notice and branding credit
+if (!class_exists('GS_FORMNTR_Privacy')) {
+    include_once(GS_FORMNTR_ROOT . '/includes/class-gs-formntr-privacy.php');
+}
+
+// Entries Dashboard (stat cards + charts)
+if (!class_exists('GS_FORMNTR_Entries_Analytics')) {
+    include_once(GS_FORMNTR_ROOT . '/includes/class-gs-formntr-entries-analytics.php');
+}
+
+// Global admin notices (authentication + review)
+if (!class_exists('GS_FORMNTR_Global_Notices')) {
+    include_once(GS_FORMNTR_ROOT . '/includes/class-gs-formntr-global-notices.php');
 }
 
 class GS_FORMNTR_Init
@@ -146,6 +173,9 @@ class GS_FORMNTR_Init
 
         //run on uninstall
         register_uninstall_hook(__FILE__, array('GS_FORMNTR_Init', 'gs_formntr_uninstall'));
+
+        // set up tables/options for sub-sites created after a network activation
+        add_action('wp_initialize_site', array($this, 'gs_formntr_on_new_site'), 20, 1);
 
         // validate is Forminator Form plugin exist
         add_action('admin_init', array($this, 'validate_parent_plugin_exists'));
@@ -328,7 +358,7 @@ class GS_FORMNTR_Init
     {
         $current_role = GS_FORMNTR_Free_Utility::instance()->get_current_user_role();
         if ($current_role === "administrator" || current_user_can('manage_shop_settings')) {
-            add_submenu_page('forminator', __('Google Sheet', 'gsheetconnector-forminator'), __('Google Sheet', 'gsheetconnector-forminator'), $current_role, 'formntr-gsheet-config', array($this, 'google_sheet_configuration'));
+            add_submenu_page('forminator', __('Google Sheet', 'gsheetconnector-forminator'), __('Google Sheets', 'gsheetconnector-forminator'), $current_role, 'formntr-gsheet-config', array($this, 'google_sheet_configuration'));
         }
     }
 
@@ -478,6 +508,17 @@ class GS_FORMNTR_Init
                 && ($_GET['page'] == 'formntr-gsheet-config'))
         ) {
             wp_enqueue_script('jquery-ui-sortable');
+
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only tab detection to choose which assets to load.
+            $gs_formntr_tab_now = isset($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : '';
+            if ('dashboard' === $gs_formntr_tab_now) {
+                // Chart.js + Entries Dashboard charts.
+                wp_enqueue_script('gs-formntr-chart-js', GS_FORMNTR_URL . 'assets/js/chart.umd.min.js', array(), '4.4.0', true);
+                wp_enqueue_script('gs-formntr-charts', GS_FORMNTR_URL . 'assets/js/gsfrmd-charts.js', array('gs-formntr-chart-js'), GS_FORMNTR_VERSION, true);
+            }
+            if ('gdpr_privacy' === $gs_formntr_tab_now) {
+                wp_enqueue_script('gs-formntr-gdpr', GS_FORMNTR_URL . 'assets/js/gsfrmd-gdpr.js', array('jquery'), GS_FORMNTR_VERSION, true);
+            }
             $gs_formntr_connector_js = GS_FORMNTR_ROOT . '/assets/js/gs-formntr-connector.js';
             wp_enqueue_script(
                 'gs-formntr-connector',
@@ -550,11 +591,11 @@ class GS_FORMNTR_Init
 
         $this->create_debug_log_table();
 
-        // Custom feed tables: run dbDelta only when the stored DB version is
-        // behind (or missing), not on every admin request.
-        $stored_db_version = is_array($plugin_options) && isset($plugin_options['db_version'])
-            ? $plugin_options['db_version']
-            : '0';
+        // Custom feed tables: run dbDelta only when THIS site's schema version is
+        // behind (or missing). The version is tracked per site (get_option), not in
+        // the network-wide gs_formntr_info site option, so on multisite every
+        // sub-site gets its tables after a plugin update.
+        $stored_db_version = get_option(GS_FORMNTR_Feed_Store::DB_VERSION_OPTION, '0');
         if (version_compare($stored_db_version, GS_FORMNTR_DB_VERSION, '<')) {
             GS_FORMNTR_Feed_Store::install();
         }
@@ -655,13 +696,10 @@ class GS_FORMNTR_Init
         // Fetch and save the API credentails.
         GS_FORMNTR_Free_Utility::instance()->save_api_credentials();
 
-        /**Create error log table  */
-        $this->create_debug_log_table();
+        // The error log table is per-site, so it is created in run_for_site().
 
-        /** Custom feed tables + one-time back-fill from postmeta */
-        wp_clear_scheduled_hook('gs_formntr_migrate_feeds_cron');
-        GS_FORMNTR_Feed_Store::install();
-        GS_FORMNTR_Feed_Store::migrate_all();
+        // The feed tables are per-site (blog prefix), so they are created and
+        // back-filled in run_for_site().
     }
 
     /**
@@ -696,6 +734,35 @@ class GS_FORMNTR_Init
         if (!get_option('gs_formntr_tab_roles_setting')) {
             update_option("gs_formntr_tab_roles_setting", array());
         }
+
+        /** Error log table (uses the current blog's prefix) */
+        $this->create_debug_log_table();
+
+        /** Custom feed tables (current blog's prefix) + one-time back-fill from postmeta */
+        wp_clear_scheduled_hook('gs_formntr_migrate_feeds_cron');
+        GS_FORMNTR_Feed_Store::install();
+        GS_FORMNTR_Feed_Store::migrate_all();
+    }
+
+    /**
+     * Set up a newly created sub-site when the plugin is network activated.
+     *
+     * @param WP_Site $new_site New site object.
+     * @since 2.0.2
+     */
+    public function gs_formntr_on_new_site($new_site)
+    {
+        if (!function_exists('is_plugin_active_for_network')) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        }
+
+        if (!is_plugin_active_for_network(GS_FORMNTR_BASE_NAME)) {
+            return;
+        }
+
+        switch_to_blog((int) $new_site->blog_id);
+        $this->run_for_site();
+        restore_current_blog();
     }
 
     /**
@@ -715,6 +782,13 @@ class GS_FORMNTR_Init
                 }
                 GS_FORMNTR_Feed_Store::uninstall();
                 delete_option('gs_formntr_pro_feeds_migrated');
+                delete_option(GS_FORMNTR_Feed_Store::DB_VERSION_OPTION);
+                delete_option('gs_formntr_privacy_settings');
+                delete_option(GS_FORMNTR_Free_Utility::LAST_EMAIL_OPTION);
+                delete_option('gsfrmng_notice_auth_time');
+                delete_option('gs_formntr_credentials_encrypted_v1');
+                delete_option('gs_formntr_api_creds_encrypted_v1');
+                delete_transient('gs_formntr_global_auth_state');
             }
         } catch (Exception $e) {
             GS_FORMNTR_Free_Utility::frmgs_debug_log('Something went wrong: ' . $e->getMessage());

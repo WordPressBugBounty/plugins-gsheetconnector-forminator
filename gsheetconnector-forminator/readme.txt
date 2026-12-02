@@ -6,7 +6,7 @@ Tags: forminator, forminator google sheet, forminator forms google sheet, google
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,11 @@ Enjoy!
 [FREE VERSIONS CAN BE DOWNLOADED FROM HERE](https://profiles.wordpress.org/westerndeal/#content-plugins)
 
 == Changelog ==
+
+= 2.0.2 (01-12-2026) =
+- Added: Multisite and multilingual support, dashboard pie chart, GDPR Privacy Policy content, "Freeze" column, global notifications, and last connected email ID.
+- Improved: Extensions tab UI and security by encrypting Google OAuth tokens and API credentials, with existing saved credentials automatically migrated to the encrypted format.
+- Fixed: Freemius activation URL configuration in the code array and error log creation issue on multisite installations.
 
 = 2.0.1 (09-10-2026) =
 - Updated: Updated Freemius integration code and related files.

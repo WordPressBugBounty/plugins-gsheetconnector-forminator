@@ -22,6 +22,8 @@ if ($active_tab == 'integration') {
     $active_tab_name = 'Settings';
 } elseif ($active_tab == 'system-status') {
     $active_tab_name = 'System Status';
+} elseif ($active_tab == 'gdpr_privacy') {
+    $active_tab_name = 'GDPR & Privacy Policy';
 } elseif ($active_tab == 'extensions') {
     $active_tab_name = 'Extensions';
 } elseif ($active_tab == 'dashboard') {
@@ -38,11 +40,19 @@ $gsfrm_manual_setting = 0; // phpcs:ignore WordPress.NamingConventions.PrefixAll
 $gsc_gsfrm_is_valid = get_option('gs_formntr_verify'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
 $is_authenticated = false; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+
 if ((!empty($authenticated) && $gsc_gsfrm_is_valid == 'valid' && $gsfrm_manual_setting == 0)) {
-    $selected_method = esc_html__('Existing', 'gsheetconnector-forminator'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-    $is_authenticated = true; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+    $formntr_google_sheet =  new FORMI_GSC_googlesheet();
+    $formntr_email_account = $formntr_google_sheet->gsheet_print_google_account_email();
+    if (!empty($formntr_email_account) && $gsc_gsfrm_is_valid == 'valid') {
+
+        $selected_method = esc_html__('Existing', 'gsheetconnector-forminator'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+        $is_authenticated = true; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+    } else {
+        $selected_method = 'Auth Required'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+    }
 } else {
-    $selected_method = esc_html__('Auth Required', 'gsheetconnector-forminator'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+    $selected_method = 'Auth Required'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 }
 
 
@@ -368,7 +378,7 @@ $has_notice = // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPr
     <div class="breadcrumb-wrapper pt-13 pb-13 text-uppercase fw-500 text-gray">
         <div class="container">
             <a href="<?php echo esc_html(admin_url('admin.php?page=formntr-gsheet-config&tab=dashboard')); ?>"
-                class="text-primary text-decoration-none"><?php echo esc_html(__('Google Sheet', 'gsheetconnector-forminator')); ?></a>
+                class="text-primary text-decoration-none"><?php echo esc_html(__('Google Sheets', 'gsheetconnector-forminator')); ?></a>
             <span>/</span>
             <span><?php echo esc_html($active_tab_name); ?></span>
         </div>
@@ -382,6 +392,7 @@ $has_notice = // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPr
         'google-sheet'     => esc_html(__('Form Feeds', 'gsheetconnector-forminator')),
         'general-settings' => esc_html(__('Settings', 'gsheetconnector-forminator')),
         'system-status'    => esc_html(__('System Status', 'gsheetconnector-forminator')),
+        'gdpr_privacy'     => esc_html(__('GDPR & Privacy Policy', 'gsheetconnector-forminator')),
         'extensions'       => esc_html(__('Extensions', 'gsheetconnector-forminator')),
     );
 
@@ -435,6 +446,10 @@ $has_notice = // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPr
             include(GS_FORMNTR_PATH . "includes/pages/gs-formntr-systeminfo.php");
             echo '</div></div>';
             break;
+        case 'gdpr_privacy':
+            include GS_FORMNTR_PATH . "includes/pages/gs-formntr-gdpr-privacy.php";
+            break;
+
         case 'extensions':
             include(GS_FORMNTR_PATH . "includes/pages/extensions/extensions.php");
             break;
@@ -454,8 +469,8 @@ $has_notice = // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPr
                 </div>
                 <!-- Right Content -->
                 <div class="common-section-gsc-promo-content">
-                    <div class="common-section-heading"><?php echo esc_html(__('Advanced Tools for Easy Spreadsheet Control','gsheetconnector-forminator')); ?></div>
-                    <p class="mb-0"><?php echo esc_html(__('Improve your sheet management with smart automation and flexible customization features.','gsheetconnector-forminator')); ?></p>
+                    <div class="common-section-heading"><?php echo esc_html(__('Advanced Tools for Easy Spreadsheet Control', 'gsheetconnector-forminator')); ?></div>
+                    <p class="mb-0"><?php echo esc_html(__('Improve your sheet management with smart automation and flexible customization features.', 'gsheetconnector-forminator')); ?></p>
                     <div class="d-flex gap-40">
                         <ul>
                             <li><?php echo esc_html__('Google Sheets API v4', 'gsheetconnector-forminator'); ?></li>

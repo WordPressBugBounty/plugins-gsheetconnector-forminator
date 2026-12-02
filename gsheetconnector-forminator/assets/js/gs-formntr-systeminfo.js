@@ -9,7 +9,7 @@
 function copySystemInfo() {
   const systemInfoContainer = document.querySelector(".info-container");
   const systemInfoElements = systemInfoContainer.querySelectorAll(
-    ".info-content h3, .info-content td"
+    ".info-content h3, .info-content td",
   );
   let systemInfoText = "";
   let currentRow = "";
@@ -89,6 +89,9 @@ jQuery(document).ready(function ($) {
   });
   $("#show-server-info-button").click(function () {
     $("#server-info-container").slideToggle();
+  });
+  $("#formntr-inplug-info-container").click(function () {
+    $("#formntr-show-server-info-button").slideToggle();
   });
   $("#show-database-info-button").click(function () {
     $("#database-info-container").slideToggle();
@@ -233,7 +236,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
-
 
 /** Copy debug log  */
 jQuery(document).ready(function ($) {

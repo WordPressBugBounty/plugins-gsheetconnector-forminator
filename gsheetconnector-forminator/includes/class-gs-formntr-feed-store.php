@@ -41,7 +41,8 @@ class GS_FORMNTR_Feed_Store
     const LEGACY_DETAILS_KEY = 'forminator_forms_feed_details';
     const LEGACY_STATUS_KEY  = 'frmntr_feed_status';
 
-    const MIGRATED_OPTION = 'gs_formntr_pro_feeds_migrated';
+    const MIGRATED_OPTION   = 'gs_formntr_pro_feeds_migrated';
+    const DB_VERSION_OPTION = 'gs_formntr_feed_db_version';
 
     /**
      * Fully-qualified feeds table name.
@@ -66,22 +67,50 @@ class GS_FORMNTR_Feed_Store
     }
 
     /**
-     * True when the custom tables exist. Positive result cached per request.
+     * True when the custom tables exist for the CURRENT blog. Positive result is
+     * cached per request, keyed by table prefix so switch_to_blog() on multisite
+     * never reuses another site's answer. A site whose tables are missing (e.g. a
+     * sub-site that was never visited after a network update) is installed lazily
+     * once per request.
      *
      * @since 2.1.0
      */
     public static function tables_ready()
     {
-        static $ready = false;
-        if ($ready) {
+        static $ready     = array();
+        static $attempted = array();
+
+        $table = self::table();
+        if (!empty($ready[$table])) {
             return true;
         }
+
+        $ready[$table] = self::table_exists($table);
+        if (!$ready[$table] && empty($attempted[$table])) {
+            $attempted[$table] = true;
+            self::install();
+            // Tables were just created, so any pre-existing postmeta feeds have
+            // not been copied yet (update path, no admin visit so far). Copy them
+            // now so front-end submissions do not run against an empty table.
+            // migrate_all() is self-guarded and never deletes the old rows.
+            self::migrate_all();
+            $ready[$table] = self::table_exists($table);
+        }
+        return $ready[$table];
+    }
+
+    /**
+     * Exact-name table lookup. `_` and `%` are LIKE wildcards, and multisite
+     * prefixes (wp_2_) contain underscores, so the name is escaped.
+     *
+     * @since 2.0.2
+     */
+    private static function table_exists($table)
+    {
         global $wpdb;
-        $table = self::table();
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off schema probe.
-        $found = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table));
-        $ready = ($found === $table);
-        return $ready;
+        $found = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($table)));
+        return $found === $table;
     }
 
     /**
@@ -128,6 +157,9 @@ class GS_FORMNTR_Feed_Store
                 KEY form_id (form_id)
             ) {$charset};"
         );
+
+        // Per-site (not site_option): every blog has its own tables on multisite.
+        update_option(self::DB_VERSION_OPTION, GS_FORMNTR_DB_VERSION, false);
     }
 
     /**

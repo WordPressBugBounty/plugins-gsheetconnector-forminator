@@ -29,6 +29,116 @@ class GS_FORMNTR_Free_Utility
     }
 
     /**
+     * Option holding the last connected Google account email. It survives
+     * disconnects so the user knows which account to sign in with again.
+     *
+     * @since 2.0.2
+     */
+    const LAST_EMAIL_OPTION = 'gs_formntr_last_connected_email';
+
+    /**
+     * Live email option kept in sync by the Google lib.
+     *
+     * @since 2.0.2
+     */
+    const LIVE_EMAIL_OPTION = 'frmingf_email_account';
+
+    /**
+     * Hooks the live email option so its value is remembered before it is cleared.
+     *
+     * @since 2.0.2
+     * @return void
+     */
+    public static function register_last_email_hooks()
+    {
+        add_filter('pre_update_option_' . self::LIVE_EMAIL_OPTION, array(__CLASS__, 'keep_email_on_update'), 10, 2);
+        add_action('delete_option', array(__CLASS__, 'keep_email_on_delete'));
+    }
+
+    /**
+     * @since 2.0.2
+     * @param mixed $value     New value.
+     * @param mixed $old_value Current value.
+     * @return mixed Unchanged new value.
+     */
+    public static function keep_email_on_update($value, $old_value)
+    {
+        self::remember_connected_email(is_string($value) && '' !== trim($value) ? $value : $old_value);
+
+        return $value;
+    }
+
+    /**
+     * @since 2.0.2
+     * @param string $option_name Option about to be deleted.
+     * @return void
+     */
+    public static function keep_email_on_delete($option_name)
+    {
+        if (self::LIVE_EMAIL_OPTION === $option_name) {
+            self::remember_connected_email(get_option(self::LIVE_EMAIL_OPTION));
+        }
+    }
+
+    /**
+     * @since 2.0.2
+     * @param mixed $email Email address.
+     * @return void
+     */
+    private static function remember_connected_email($email)
+    {
+        $email = is_string($email) ? sanitize_email($email) : '';
+
+        if ('' === $email) {
+            return;
+        }
+
+        if (get_option(self::LAST_EMAIL_OPTION) !== $email) {
+            update_option(self::LAST_EMAIL_OPTION, $email, false);
+        }
+    }
+
+    /**
+     * Email of the Google account connected, or the one last connected.
+     *
+     * @since 2.0.2
+     * @return string Email, or an empty string when none is known.
+     */
+    public static function get_connected_email()
+    {
+        $email = trim((string) get_option(self::LIVE_EMAIL_OPTION, ''));
+
+        if ('' === $email) {
+            $email = trim((string) get_option(self::LAST_EMAIL_OPTION, ''));
+        }
+
+        return $email;
+    }
+
+    /**
+     * Prints a line naming the connected Google account, if one is known.
+     *
+     * @since 2.0.2
+     * @param string $message Translated message with one %s for the email.
+     * @param string $class   Extra CSS classes.
+     * @return void
+     */
+    public static function render_connected_email($message, $class = '')
+    {
+        $email = self::get_connected_email();
+
+        if ('' === $email) {
+            return;
+        }
+
+        printf(
+            '<p class="gsfrmn-connected-email %1$s">%2$s</p>',
+            esc_attr($class),
+            wp_kses(sprintf($message, '<strong>' . esc_html($email) . '</strong>'), array('strong' => array()))
+        );
+    }
+
+    /**
      * Get the singleton instance of GS_FORMNTR_Free_Utility.
      *
      * Ensures only one instance of the utility class exists.
@@ -60,11 +170,13 @@ class GS_FORMNTR_Free_Utility
     if ( WP_DEBUG === true ) {
         if ( is_array( $message ) || is_object( $message ) ) {
         // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r, WordPress.PHP.DevelopmentFunctions.error_log_error_log -- intentional debug logger, gated behind WP_DEBUG; print_r() used with true (return, not echo) to serialize arrays/objects for logging.
-        error_log( print_r( $message, true ) );
-        } else {
-        // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log, WordPress.PHP.DevelopmentFunctions.error_log_error_log -- intentional debug logger, gated behind WP_DEBUG; logs plain string messages only.
-        error_log( $message );
-        }
+        $message = wp_json_encode($message);
+        } 
+
+         /*  Use your custom logger instead of error_log */
+         if (class_exists('GS_FORMNTR_Free_Utility')) {
+            GS_FORMNTR_Free_Utility::frmgs_debug_log($message);
+         }
     }
     }
 
@@ -124,6 +236,123 @@ class GS_FORMNTR_Free_Utility
     }
 
     /**
+     * Option holding the Auto Integration (Existing Method) API credentials.
+     * A site option on multisite, a regular option otherwise.
+     *
+     * @since 2.0.2
+     */
+    const CREDS_OPTION = 'forminatorgsc_api_creds';
+
+    /**
+     * One-time upgrade: encrypt the Existing Method token saved as plaintext by
+     * older versions. Reads stay safe either way, as decrypt() passes plaintext through.
+     *
+     * @since 2.0.2
+     * @return void
+     */
+    public static function maybe_migrate_credentials_encryption()
+    {
+        if (get_option('gs_formntr_credentials_encrypted_v1')) {
+            return;
+        }
+
+        $value = get_option('gs_formntr_token');
+
+        if (!empty($value) && is_string($value) && !GS_FORMNTR_Credential_Crypto::is_encrypted($value)) {
+            update_option('gs_formntr_token', GS_FORMNTR_Credential_Crypto::encrypt($value));
+        }
+
+        update_option('gs_formntr_credentials_encrypted_v1', 1);
+    }
+
+    /**
+     * One-time upgrade: encrypt plaintext values in the API credentials.
+     *
+     * @since 2.0.2
+     * @return void
+     */
+    public static function maybe_migrate_api_creds_encryption()
+    {
+        if (get_option('gs_formntr_api_creds_encrypted_v1')) {
+            return;
+        }
+
+        $creds = is_multisite()
+            ? get_site_option(self::CREDS_OPTION)
+            : get_option(self::CREDS_OPTION);
+
+        if (is_array($creds)) {
+            $encrypted = self::encrypt_credentials($creds);
+
+            if ($encrypted !== $creds) {
+                if (is_multisite()) {
+                    update_site_option(self::CREDS_OPTION, $encrypted);
+                } else {
+                    update_option(self::CREDS_OPTION, $encrypted);
+                }
+            }
+        }
+
+        update_option('gs_formntr_api_creds_encrypted_v1', 1);
+    }
+
+    /**
+     * Returns the decrypted API credentials, or false when none are stored.
+     *
+     * @since 2.0.2
+     * @return array|false Credential set, or false when the option is unset.
+     */
+    public static function get_api_credentials()
+    {
+        $creds = is_multisite()
+            ? get_site_option(self::CREDS_OPTION)
+            : get_option(self::CREDS_OPTION);
+
+        if (!is_array($creds)) {
+            return false;
+        }
+
+        // Plaintext from older versions is returned unchanged by decrypt().
+        return self::decrypt_credentials($creds);
+    }
+
+    /**
+     * Decrypts every string value of a credential set.
+     *
+     * @since 2.0.2
+     * @param array $creds Stored credential set.
+     * @return array
+     */
+    private static function decrypt_credentials($creds)
+    {
+        foreach ($creds as $creds_key => $creds_value) {
+            if (is_string($creds_value) && '' !== $creds_value) {
+                $creds[$creds_key] = GS_FORMNTR_Credential_Crypto::decrypt($creds_value);
+            }
+        }
+
+        return $creds;
+    }
+
+    /**
+     * Encrypts every string value of a credential set for storage.
+     *
+     * @since 2.0.2
+     * @param array $creds Plain credential set.
+     * @return array
+     */
+    private static function encrypt_credentials($creds)
+    {
+        foreach ($creds as $creds_key => $creds_value) {
+            if (is_string($creds_value) && '' !== $creds_value && !GS_FORMNTR_Credential_Crypto::is_encrypted($creds_value)) {
+                $creds[$creds_key] = GS_FORMNTR_Credential_Crypto::encrypt($creds_value);
+            }
+        }
+
+        return $creds;
+    }
+
+    /**
      * Fetch and save Auto Integration API credentials
      *
      * @since 1.0.15
@@ -160,12 +389,22 @@ class GS_FORMNTR_Free_Utility
 
             if (isset($decoded_response->api_creds) && (!empty($decoded_response->api_creds))) {
                 $api_creds = wp_parse_args($decoded_response->api_creds);
+
+                // Already current - skip the write. Every encryption uses a new IV,
+                // so saving again would change the stored value on each admin load.
+                if (self::get_api_credentials() == $api_creds) {
+                    return;
+                }
+
+                // Store each credential value encrypted.
+                $api_creds = self::encrypt_credentials($api_creds);
+
                 if (is_multisite()) {
                     // If it's a multisite, update the site option (network-wide)
-                    update_site_option('forminatorgsc_api_creds', $api_creds);
+                    update_site_option(self::CREDS_OPTION, $api_creds);
                 } else {
                     // If it's not a multisite, update the regular option
-                    update_option('forminatorgsc_api_creds', $api_creds);
+                    update_option(self::CREDS_OPTION, $api_creds);
                 }
             }
         }

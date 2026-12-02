@@ -5,8 +5,8 @@ if (!defined('ABSPATH')) {
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
 /* Prevent Subscribers from seeing sensitive info */
-if ( ! current_user_can( 'manage_options' ) ) {
-    wp_die( esc_html__( 'You do not have permission to access this page.', 'gsheetconnector-forminator' ) );
+if (! current_user_can('manage_options')) {
+    wp_die(esc_html__('You do not have permission to access this page.', 'gsheetconnector-forminator'));
 }
 
 $formtr_gs_tools_service = new GS_FORMNTR_Init();
@@ -70,11 +70,11 @@ $formtr_gs_tools_service = new GS_FORMNTR_Init();
 
 
 
-    if (!empty($api_token_auto) ) {
+    if (!empty($api_token_auto)) {
         $google_sheet_auto = new FORMI_GSC_googlesheet();
         $email_account_auto = $google_sheet_auto->gsheet_print_google_account_email();
         $connected_email = !empty($email_account_auto) ? esc_html($email_account_auto) : 'Not Auth';
-    }  else {
+    } else {
         $connected_email = 'Not Connected';
     }
 
@@ -267,18 +267,22 @@ $formtr_gs_tools_service = new GS_FORMNTR_Init();
     <?php
     /*  Get a list of other plugins you want to check compatibility with*/
     $other_plugins = array(
-        'plugin-folder/plugin-file.php', /*  Replace with the actual plugin slug */
+        'plugin-folder/plugin-file.php', /* Replace with the actual plugin slug */
         /*  Add more plugins as needed. */
     );
 
     /*  Network Active Plugins. */
     if (is_multisite()) {
+        $network_active_count = 0;
         $network_active_plugins = get_site_option('active_sitewide_plugins', array());
+        $network_active_count   = is_array($network_active_plugins) ? count($network_active_plugins) : 0;
+
         if (!empty($network_active_plugins)) {
     ?>
             <div class="mb-20 mt-20">
                 <button id="formntr-show-netplug-info-button" class="info-button">
-                    Network Active plugins <span class="dashicons dashicons-arrow-down"></span>
+                    Network Active plugins ( <?php echo $network_active_count; ?> )<span class="dashicons dashicons-arrow-down"></span><?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Count is an integer. 
+                                                                                                                                        ?>
                 </button>
             </div>
 
@@ -353,6 +357,59 @@ $formtr_gs_tools_service = new GS_FORMNTR_Init();
                 </tr>
             <?php } ?>
 
+            <?php if ($total_active_plugins == 0) {
+                echo esc_html__('No one plugins Activated', 'gsheetconnector-forminator');
+            } ?>
+
+        </table>
+    </div>
+
+    <!-- ===== Inactive Plugins ===== -->
+    <?php
+    if (!function_exists('get_plugins')) {
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+    }
+
+    $inactive_plugins = array();
+
+    foreach (get_plugins() as $plugin_file => $plugin_info) {
+        if (is_plugin_active($plugin_file) || (is_multisite() && is_plugin_active_for_network($plugin_file))) {
+            continue;
+        }
+        $inactive_plugins[$plugin_file] = array(
+            'name'    => $plugin_info['Name'],
+            'version' => $plugin_info['Version'],
+        );
+    }
+
+    uasort(
+        $inactive_plugins,
+        function ($a, $b) {
+            return strcasecmp($a['name'], $b['name']);
+        }
+    );
+    ?>
+    <div class="mb-20 mt-20">
+        <button id="formntr-show-inplug-info-button" class="info-button">
+            <?php esc_html_e('Inactive Plugins',  'gsheetconnector-forminator'); ?>
+            (<?php echo esc_html(count($inactive_plugins)); ?>)
+            <span class="dashicons dashicons-arrow-down"></span>
+        </button>
+    </div>
+    <div id="formntr-inplug-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30 d-none">
+        <table>
+            <?php if (empty($inactive_plugins)) : ?>
+                <tr>
+                    <td><?php esc_html_e('No inactive plugins found.',  'gsheetconnector-forminator'); ?></td>
+                </tr>
+            <?php else : ?>
+                <?php foreach ($inactive_plugins as $plugin_info) : ?>
+                    <tr>
+                        <td><?php echo esc_html($plugin_info['name']); ?></td>
+                        <td class="fw-600 common-badge-table info-name-blue"><?php echo esc_html($plugin_info['version']); ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php endif; ?>
         </table>
     </div>
     <?php
@@ -708,7 +765,7 @@ $formtr_gs_tools_service = new GS_FORMNTR_Init();
             /*  Define the paths */
             $fonts_dir = WP_CONTENT_DIR . '/fonts';
             if (function_exists('wp_get_font_dir')) {
-                $fonts_dir = wp_get_font_dir()['basedir'];// phpcs:ignore PluginCheck.CodeAnalysis.Constants.NewConstant, WordPress.WP.AlternativeFunctions
+                $fonts_dir = wp_get_font_dir()['basedir']; // phpcs:ignore PluginCheck.CodeAnalysis.Constants.NewConstant, WordPress.WP.AlternativeFunctions
             }
 
             $paths = array(
@@ -754,7 +811,7 @@ $formtr_gs_tools_service = new GS_FORMNTR_Init();
             <div class="system-error">
                 <div class="error-container">
 
-                    <div class="error-log-head flex-wrap gap-20">
+                    <div class="error-log-head flex-wrap gap-20 mb-20">
 
                         <div class="heading mt-0 mb-0">
                             <?php esc_html_e('Debug Log', 'gsheetconnector-forminator'); ?>
@@ -762,28 +819,30 @@ $formtr_gs_tools_service = new GS_FORMNTR_Init();
                         </div>
 
                         <?php if (file_exists($debug_log_file) && filesize($debug_log_file) > 0) { ?>
-                            <div class="errorlog-button-list">
-                                <div class="loading-sign-setting"></div>
-                                <button type="button"
-                                    class="button btn-logs formntr-clear-debug-logs">
-                                    <?php esc_html_e('Clear Logs', 'gsheetconnector-forminator'); ?>
-                                </button>
+                            <?php if (! $has_logs) : ?>
+                                <div class="errorlog-button-list">
+                                    <div class="loading-sign-setting"></div>
+                                    <button type="button"
+                                        class="button btn-logs formntr-clear-debug-logs">
+                                        <?php esc_html_e('Clear Logs', 'gsheetconnector-forminator'); ?>
+                                    </button>
 
-                                <button type="button"
-                                    class="button button-primary"
-                                    id="formntr-download-csv">
-                                    <?php esc_html_e('Download CSV', 'gsheetconnector-forminator'); ?>
-                                </button>
+                                    <button type="button"
+                                        class="button button-primary"
+                                        id="formntr-download-csv">
+                                        <?php esc_html_e('Download CSV', 'gsheetconnector-forminator'); ?>
+                                    </button>
 
-                                <button type="button"
-                                    class="button btn-logs"
-                                    id="formntr-copy-logs">
-                                    <?php esc_html_e('Copy Logs', 'gsheetconnector-forminator'); ?>
-                                </button>
+                                    <button type="button"
+                                        class="button btn-logs"
+                                        id="formntr-copy-logs">
+                                        <?php esc_html_e('Copy Logs', 'gsheetconnector-forminator'); ?>
+                                    </button>
 
-                                <div class="gsc-copy-msg d-none"></div>
+                                    <div class="gsc-copy-msg d-none"></div>
 
-                            </div>
+                                </div>
+                            <?php endif; ?>
                         <?php } ?>
 
                     </div>
@@ -806,7 +865,7 @@ $formtr_gs_tools_service = new GS_FORMNTR_Init();
                 $log_lines = array_slice(array_reverse($log_lines), 0, 100);
                 ?>
                 <div style="max-height:500px; overflow:auto;">
-                    <table class="widefat striped mt-30">
+                    <table class="widefat striped">
                         <thead>
                             <tr>
                                 <th><?php echo esc_html__('Date', 'gsheetconnector-forminator'); ?></th>

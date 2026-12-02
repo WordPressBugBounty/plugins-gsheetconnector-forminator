@@ -829,55 +829,6 @@ jQuery(document).on("click", "#gsfrm-pro-dismiss-header-notice", function () {
   });
 });
 
-jQuery(document).ready(function ($) {
-  function formntrLoadFeedPage(page) {
-    var data = {
-      action: "formntr_paginate_feed_list",
-      paged: page,
-      security: $("#formntr-ajax-nonce-pagination").val(),
-    };
-
-    $("#formntr-feed-table-body").html(
-      '<tr class="formntr-feed-loading-row">' +
-        '<td colspan="3">' +
-        '<span class="formntr-loader"></span>' +
-        '<span class="formntr-loader-text">Loading feeds...</span>' +
-        "</td>" +
-        "</tr>",
-    );
-
-    if ($("#formntr-ajax-nonce-pagination").val()) {
-      $.post(ajaxurl, data, function (res) {
-        if (res.success) {
-          $("#formntr-feed-table-body").html(res.data.rows_html);
-          $("#formntr-pagination-wrap").html(res.data.pagination_html);
-          $("#formntr-feed-table").attr("data-page", page);
-
-          // Hide the table header when no feed is connected (empty state).
-          var dividbNoFeeds =
-            $("#formntr-feed-table-body").find(".formntr-feed-empty").length >
-            0;
-          $("#formntr-feed-table thead").toggle(!dividbNoFeeds);
-        } else {
-          $("#formntr-feed-table-body").html(
-            "<tr><td colspan='3'>" +
-              (res.data && res.data.error
-                ? res.data.error
-                : "Error loading feeds") +
-              "</td></tr>",
-          );
-        }
-      });
-    }
-  }
-
-  formntrLoadFeedPage(1);
-
-  $(document).on("click", ".formntr-page-link", function () {
-    var page = $(this).data("page");
-    formntrLoadFeedPage(page);
-  });
-});
 
 /** Notification slider  */
 /** notificatin slider arrow button will hide when slider is 1 or 0 */
@@ -1256,6 +1207,18 @@ jQuery(document).on("click", "#gsfrmnf-clear-logs-btn", function (e) {
     success: function (response) {
       if (response && response.success) {
         jQuery(".gsfrmnf-copy-logs-loading").removeClass("loading");
+
+        var msgDiv = jQuery('<div class="gsc-copy-msg">Logs cleared</div>');
+
+        $btn.after(msgDiv); // or: $btn.parent().append(msgDiv);
+
+        setTimeout(function () {
+          msgDiv.fadeOut(300, function () {
+            jQuery(this).remove();
+            location.reload(); // reload after the message has finished
+          });
+        }, 3000);
+
         location.reload();
       }
     },
@@ -1505,6 +1468,10 @@ jQuery(document).ready(function ($) {
   accordionToggle(
     "#formntr-show-acplug-info-button",
     "#formntr-acplug-info-container",
+  );
+  accordionToggle(
+    "#formntr-show-inplug-info-button",
+    "#formntr-inplug-info-container",
   );
   accordionToggle(
     "#formntr-show-server-info-button",
@@ -1914,7 +1881,7 @@ jQuery(document).ready(function ($) {
         } else {
           alert(
             (response && response.data && response.data.message) ||
-            "Unable to update feed name.",
+              "Unable to update feed name.",
           );
         }
       })
@@ -1929,8 +1896,6 @@ jQuery(document).ready(function ($) {
   });
 });
 
-
-
 /** Popup for delete feed  */
 jQuery(document).on("click", ".formntr-pro-delete-feed-btn", function (e) {
   e.preventDefault();
@@ -1944,7 +1909,6 @@ jQuery(".formntr-delete-popup-cancel").on("click", function (e) {
   const feedId = jQuery(this).data("feed-id");
   jQuery("#formntr-confirm-delete-popup-" + feedId).addClass("d-none");
 });
-
 
 /** Delete feed  */
 jQuery(document).on("click", ".formntr-delete-popup-confirm", function (e) {
@@ -1975,7 +1939,6 @@ jQuery(document).on("click", ".formntr-delete-popup-confirm", function (e) {
     },
   });
 });
-
 
 /** Enable / disable a feed */
 jQuery(document).on("change", ".feed-status-toggle", function () {
@@ -2024,4 +1987,12 @@ jQuery(document).on("change", ".feed-status-toggle", function () {
       $toggle.prop("disabled", false);
       $spinner.removeClass("loading");
     });
+});
+
+/** Recommandation list is empty then header will not display */
+jQuery(".gsheetconnector-addons-list").each(function () {
+  if (jQuery(this).html().trim().length === 0) {
+    jQuery(this).addClass("blank_div");
+    jQuery(this).prev("div").hide();
+  }
 });

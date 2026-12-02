@@ -142,96 +142,9 @@ if (!defined('ABSPATH')) {
 
             <?php
             $all_plugins = get_plugins();
-
-       
-
             $active_theme = wp_get_theme();
+
             $plugins = [
-                'contact-form-7/wp-contact-form-7.php' => [
-                    'connector' => 'cf7-google-sheets-connector/google-sheet-connector.php',
-                    'connector-pro' => 'cf7-google-sheets-connector-pro/google-sheet-connector-pro.php',
-
-                    'name' => __('CF7 Google Sheet Connector', 'gsheetconnector-forminator'),
-
-                    'link' => 'https://www.gsheetconnector.com/cf7-google-sheet-connector-pro',
-                    'img' => esc_url(GS_FORMNTR_URL) . '/assets/img/pro-cf7-gsc.webp',
-
-                    'text' => __('Easily connect Contact Form 7 to Google Sheets and automatically sync form submissions in real-time. Every entry is instantly added to your selected spreadsheet, helping you manage leads, inquiries, and customer data efficiently without manual export.', 'gsheetconnector-forminator'),
-
-                    'pro_plugin_active' => 'cf7-google-sheets-connector-pro/google-sheet-connector-pro.php',
-                    'url' => 'https://wordpress.org/plugins/cf7-google-sheets-connector/',
-
-                    'button' => __('Install', 'gsheetconnector-forminator'),
-                    'badge'  => __('PRO', 'gsheetconnector-forminator'),
-
-                    'freeLink' => 'https://wordpress.org/plugins/cf7-google-sheets-connector/',
-                    'downloadLink' => 'https://downloads.wordpress.org/plugin/cf7-google-sheets-connector.zip',
-                    'buyLink' => 'https://www.gsheetconnector.com/cf7-google-sheet-connector-pro',
-                    'mainPlugin' => 'contact-form-7/wp-contact-form-7.php',
-                    'theme' => 'contact-form-7',
-                    'docs' => 'https://www.gsheetconnector.com/docs/cf7-gsheetconnector',
-                    'demo' => 'https://demo.gsheetconnector.com/cf7-google-sheet-connector-pro'
-                ],
-                'wpforms/wpforms.php' => [
-                    'connector' => 'gsheetconnector-wpforms/gsheetconnector-wpforms.php',
-                    'connector-pro' => 'gsheetconnector-wpforms-pro/gsheetconnector-wpforms-pro.php',
-                    'name' => __('WPForms Google Sheet Connector', 'gsheetconnector-forminator'),
-                    'link' => 'https://www.gsheetconnector.com/wpforms-google-sheet-connector-pro',
-                    'img' => esc_url(GS_FORMNTR_URL) . '/assets/img/pro-wpf-gsc.webp',
-                    'text' => __('Integrate WPForms with Google Sheets and send form entries directly to your spreadsheet automatically. Track leads, manage customer data, and streamline reporting with seamless Google Sheets integration and real-time sync.', 'gsheetconnector-forminator'),
-                    'pro_plugin_active' => 'gsheetconnector-wpforms-pro/gsheetconnector-wpforms-pro.php',
-                    'url' => 'https://wordpress.org/plugins/gsheetconnector-wpforms/',
-                    'button' => __('Install', 'gsheetconnector-forminator'),
-                    'badge' => __('PRO', 'gsheetconnector-forminator'),
-                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-wpforms/',
-                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-wpforms.zip',
-                    'buyLink' => 'https://www.gsheetconnector.com/wpforms-google-sheet-connector-pro',
-                    'mainPlugin' => ['wpforms/wpforms.php', 'wpforms-lite/wpforms.php'],
-                    'theme' => 'wpforms',
-                    'docs' => 'https://www.gsheetconnector.com/docs/gsheetconnnector-for-wpforms',
-                    'demo' => 'https://demo.gsheetconnector.com/wpforms-google-sheet-connector-pro'
-                ],
-
-                'gravityforms/gravityforms.php' => [
-                    'connector' => 'gsheetconnector-gravity-forms/gsheetconnector-gravityforms.php',
-                    'connector-pro' => 'gsheetconnector-gravityforms-pro/gsheetconnector-gravityforms-pro.php',
-                    'name' => __('Gravity Forms Google Sheet Connector', 'gsheetconnector-forminator'),
-                    'link' => 'https://www.gsheetconnector.com/gravity-forms-google-sheet-connector',
-                    'img' => esc_url(GS_FORMNTR_URL) . '/assets/img/pro-gravity-gsc.webp',
-                    'text' => __('Connect Gravity Forms to Google Sheets and automatically push form submissions to your spreadsheet. Simplify data management, improve workflow automation, and keep all entries organized in one secure location.', 'gsheetconnector-forminator'),
-                    'pro_plugin_active' => 'gsheetconnector-gravityforms-pro/gsheetconnector-gravityforms-pro.php',
-                    'url' => 'https://wordpress.org/plugins/gsheetconnector-gravity-forms/',
-                    'button' => __('Install', 'gsheetconnector-forminator'),
-                    'badge' => __('PRO', 'gsheetconnector-forminator'),
-                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-gravity-forms/',
-                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-gravity-forms.zip',
-                    'buyLink' => 'https://www.gsheetconnector.com/gravity-forms-google-sheet-connector',
-                    'mainPlugin' => 'gravityforms/gravityforms.php',
-                    'theme' => 'gravityforms',
-                    'docs' => 'https://www.gsheetconnector.com/docs/gravity-forms-gsheetconnector',
-                    'demo' => 'https://demo.gsheetconnector.com/gravityforms-google-sheet-connector-pro'
-                ],
-
-                'ninja-forms/ninja-forms.php' => [
-                    'connector' => 'gsheetconnector-ninja-forms/gsheetconnector-ninjaforms.php',
-                    'connector-pro' => 'gsheetconnector-ninja-forms-pro/gsheetconnector-ninjaform-pro.php',
-                    'name' => __('Ninja Forms Google Sheet Connector', 'gsheetconnector-forminator'),
-                    'link' => 'https://www.gsheetconnector.com/ninja-forms-google-sheet-connector-pro',
-                    'img' => esc_url(GS_FORMNTR_URL) . '/assets/img/pro-ninjaf-gsc.webp',
-                    'text' => __('Automatically sync Ninja Forms submissions to Google Sheets with one-click integration. Capture leads, monitor responses, and manage data efficiently with instant spreadsheet updates and easy reporting.', 'gsheetconnector-forminator'),
-                    'pro_plugin_active' => 'gsheetconnector-ninja-forms-pro/gsheetconnector-ninjaforms-pro.php',
-                    'url' => 'https://wordpress.org/plugins/gsheetconnector-ninjaforms/',
-                    'button' => __('Install', 'gsheetconnector-forminator'),
-                    'badge' => __('PRO', 'gsheetconnector-forminator'),
-                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-ninja-forms/',
-                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-ninja-forms.zip',
-                    'buyLink' => 'https://www.gsheetconnector.com/ninja-forms-google-sheet-connector',
-                    'mainPlugin' => 'ninja-forms/ninja-forms.php',
-                    'theme' => 'ninja-forms',
-                    'docs' => 'https://gsheetconnector.com/docs/ninja-forms-gsheetconnector',
-                    'demo' => 'https://demo.gsheetconnector.com/ninjaforms-google-sheet-connector-pro'
-                ],
-
                 'forminator/forminator.php' => [
                     'connector' => 'gsheetconnector-forminator/gsheetconnector-forminator.php',
                     'connector-pro' => 'gsheetconnector-forminator-pro/gsheetconnector-forminator-pro.php',
@@ -251,26 +164,25 @@ if (!defined('ABSPATH')) {
                     'docs' => 'https://www.gsheetconnector.com/docs/forminator-forms-gsheetconnector',
                     'demo' => 'https://demo.gsheetconnector.com/forminator-google-sheet-connector'
                 ],
-                'formidable/formidable.php' => [
-                    'connector' => 'gsheetconnector-formidable-forms/gsheetconnector-formidable-forms.php',
-                    'connector-pro' => 'gsheetconnector-formidable-forms-pro/gsheetconnector-formidable-forms-pro.php',
-                    'name' => __('Formidable Forms Google Sheet Connector', 'gsheetconnector-forminator'),
-                    'link' => 'https://wordpress.org/plugins/gsheetconnector-formidable-forms/',
-                    'img' => esc_url(GS_FORMNTR_URL) . '/assets/img/formidable-addon.webp',
-                    'text' => __('Automatically sync Formidable Forms entries to Google Sheets. Manage leads, track submissions, and simplify data reporting with real-time integration.', 'gsheetconnector-forminator'),
-                    'pro_plugin_active' => 'gsheetconnector-forminator-pro/gsheetconnector-forminator-pro.php',
-                    'url' => 'https://wordpress.org/plugins/gsheetconnector-formidable-forms/',
+                'gravityforms/gravityforms.php' => [
+                    'connector' => 'gsheetconnector-gravityforms/gsheetconnector-gravityforms.php',
+                    'connector-pro' => 'gsheetconnector-gravityforms-pro/gsheetconnector-gravityforms-pro.php',
+                    'name' => __('Gravity Forms Google Sheet Connector', 'gsheetconnector-forminator'),
+                    'link' => 'https://www.gsheetconnector.com/gravity-forms-google-sheet-connector',
+                    'img' => esc_url(GS_FORMNTR_URL) . '/assets/img/pro-gravity-gsc.webp',
+                    'text' => __('Connect Gravity Forms to Google Sheets and automatically push form submissions to your spreadsheet. Simplify data management, improve workflow automation, and keep all entries organized in one secure location.', 'gsheetconnector-forminator'),
+                    'pro_plugin_active' => 'gsheetconnector-gravityforms-pro/gsheetconnector-gravityforms-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-gravity-forms/',
                     'button' => __('Install', 'gsheetconnector-forminator'),
-                    'badge' => __('Free', 'gsheetconnector-forminator'),
-                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-formidable-forms/',
-                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-formidable-forms.zip',
-                    'buyLink' => 'https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro',
-                    'mainPlugin' => 'formidable/formidable.php',
-                    'theme' => 'formidable',
-                    'docs' => 'https://www.gsheetconnector.com/docs/formidable-forms-gsheetconnector',
-                    'demo' => 'https://demo.gsheetconnector.com/formidable-forms-google-sheet-connector'
+                    'badge' => __('PRO', 'gsheetconnector-forminator'),
+                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-gravity-forms/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-gravity-forms.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/gravity-forms-google-sheet-connector',
+                    'mainPlugin' => 'gravityforms/gravityforms.php',
+                    'theme' => 'gravityforms',
+                    'docs' => 'https://www.gsheetconnector.com/docs/gravity-forms-gsheetconnector',
+                    'demo' => 'https://demo.gsheetconnector.com/gravityforms-google-sheet-connector-pro'
                 ],
-
                 'fluentform/fluentform.php' => [
                     'connector' => 'gsheetconnector-for-fluentform/gsheetconnector-for-fluentform.php',
                     'connector-pro' => 'gsheetconnector-for-fluentform-pro/gsheetconnector-for-fluentform-pro.php',
@@ -283,14 +195,89 @@ if (!defined('ABSPATH')) {
                     'button' => __('Install', 'gsheetconnector-forminator'),
                     'badge' => __('Free', 'gsheetconnector-forminator'),
                     'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-for-fluentform/',
-                    'downloadLink' => '"https://downloads.wordpress.org/plugin/gsheetconnector-for-fluentform.1.1.1.zip"',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-for-fluentform.zip',
                     'buyLink' => 'https://www.gsheetconnector.com/fluent-forms-google-sheet-connector-pro',
-                    'mainPlugin' => 'fluentform/fluentform.php',
+                    'mainPlugin' => ['fluentform/fluentform.php', 'fluentformpro/fluentformpro.php'],
                     'theme' => '',
                     'docs' => 'https://www.gsheetconnector.com/docs/fluent-forms-gsheetconnector',
                     'demo' => 'https://demo.gsheetconnector.com/fluent-gsheet-connector'
                 ],
-
+                'contact-form-7/wp-contact-form-7.php' => [
+                    'connector' => 'cf7-google-sheets-connector/google-sheet-connector.php',
+                    'connector-pro' => 'cf7-google-sheets-connector-pro/google-sheet-connector-pro.php',
+                    'name' => __('CF7 Google Sheet Connector', 'gsheetconnector-forminator'),
+                    'link' => 'https://www.gsheetconnector.com/cf7-google-sheet-connector-pro',
+                    'img' => esc_url(GS_FORMNTR_URL) . '/assets/img/pro-cf7-gsc.webp',
+                    'text' => __('Easily connect Contact Form 7 to Google Sheets and automatically sync form submissions in real-time. Every entry is instantly added to your selected spreadsheet, helping you manage leads, inquiries, and customer data efficiently without manual export.', 'gsheetconnector-forminator'),
+                    'pro_plugin_active' => 'cf7-google-sheets-connector-pro/google-sheet-connector-pro.php',
+                    'url' => 'https://wordpress.org/plugins/cf7-google-sheets-connector/',
+                    'button' => __('Install', 'gsheetconnector-forminator'),
+                    'badge'  => __('PRO', 'gsheetconnector-forminator'),
+                    'freeLink' => 'https://wordpress.org/plugins/cf7-google-sheets-connector/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/cf7-google-sheets-connector.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/cf7-google-sheet-connector-pro',
+                    'mainPlugin' => 'contact-form-7/wp-contact-form-7.php',
+                    'theme' => 'contact-form-7',
+                    'docs' => 'https://www.gsheetconnector.com/docs/cf7-gsheetconnector',
+                    'demo' => 'https://demo.gsheetconnector.com/cf7-google-sheet-connector-pro'
+                ],
+                'wpforms-lite/wpforms.php' => [
+                    'connector' => 'gsheetconnector-wpforms/gsheetconnector-wpforms.php',
+                    'connector-pro' => 'gsheetconnector-wpforms-pro/gsheetconnector-wpforms-pro.php',
+                    'name' => __('WPForms Google Sheet Connector', 'gsheetconnector-forminator'),
+                    'link' => 'https://www.gsheetconnector.com/wpforms-google-sheet-connector-pro',
+                    'img' => esc_url(GS_FORMNTR_URL) . '/assets/img/pro-wpf-gsc.webp',
+                    'text' => __('Integrate WPForms with Google Sheets and send form entries directly to your spreadsheet automatically. Track leads, manage customer data, and streamline reporting with seamless Google Sheets integration and real-time sync.', 'gsheetconnector-forminator'),
+                    'pro_plugin_active' => 'gsheetconnector-wpforms-pro/gsheetconnector-wpforms-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-wpforms/',
+                    'button' => __('Install', 'gsheetconnector-forminator'),
+                    'badge' => __('PRO', 'gsheetconnector-forminator'),
+                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-wpforms/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-wpforms.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/wpforms-google-sheet-connector-pro',
+                    'mainPlugin' => ['wpforms-lite/wpforms.php', 'wpforms/wpforms.php'],
+                    'theme' => 'wpforms',
+                    'docs' => 'https://www.gsheetconnector.com/docs/gsheetconnnector-for-wpforms',
+                    'demo' => 'https://demo.gsheetconnector.com/wpforms-google-sheet-connector-pro'
+                ],
+                'ninja-forms/ninja-forms.php' => [
+                    'connector' => 'gsheetconnector-ninja-forms/gsheetconnector-ninjaforms.php',
+                    'connector-pro' => 'gsheetconnector-ninja-forms-pro/gsheetconnector-ninja-forms-pro.php',
+                    'name' => __('Ninja Forms Google Sheet Connector', 'gsheetconnector-forminator'),
+                    'link' => 'https://www.gsheetconnector.com/ninja-forms-google-sheet-connector-pro',
+                    'img' => esc_url(GS_FORMNTR_URL) . '/assets/img/pro-ninjaf-gsc.webp',
+                    'text' => __('Automatically sync Ninja Forms submissions to Google Sheets with one-click integration. Capture leads, monitor responses, and manage data efficiently with instant spreadsheet updates and easy reporting.', 'gsheetconnector-forminator'),
+                    'pro_plugin_active' => 'gsheetconnector-ninja-forms-pro/gsheetconnector-ninja-forms-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-ninjaforms/',
+                    'button' => __('Install', 'gsheetconnector-forminator'),
+                    'badge' => __('PRO', 'gsheetconnector-forminator'),
+                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-ninja-forms/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-ninja-forms.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/ninja-forms-google-sheet-connector',
+                    'mainPlugin' => 'ninja-forms/ninja-forms.php',
+                    'theme' => 'ninja-forms',
+                    'docs' => 'https://gsheetconnector.com/docs/ninja-forms-gsheetconnector',
+                    'demo' => 'https://demo.gsheetconnector.com/ninjaforms-google-sheet-connector-pro'
+                ],
+                'formidable/formidable.php' => [
+                    'connector' => 'gsheetconnector-formidable-forms/gsheetconnector-formidable-forms.php',
+                    'connector-pro' => 'gsheetconnector-formidable-forms-pro/gsheetconnector-formidable-forms-pro.php',
+                    'name' => __('Formidable Forms Google Sheet Connector', 'gsheetconnector-forminator'),
+                    'link' => 'https://wordpress.org/plugins/gsheetconnector-formidable-forms/',
+                    'img' => esc_url(GS_FORMNTR_URL) . '/assets/img/formidable-addon.webp',
+                    'text' => __('Automatically sync Formidable Forms entries to Google Sheets. Manage leads, track submissions, and simplify data reporting with real-time integration.', 'gsheetconnector-forminator'),
+                    'pro_plugin_active' => 'gsheetconnector-formidable-forms-pro/gsheetconnector-formidable-forms-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-formidable-forms/',
+                    'button' => __('Install', 'gsheetconnector-forminator'),
+                    'badge' => __('Free', 'gsheetconnector-forminator'),
+                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-formidable-forms/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-formidable-forms.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/formidable-forms-google-sheet-connector-pro',
+                  'mainPlugin' => ['formidable/formidable.php', 'formidable-pro/formidable-pro.php'],
+                    'theme' => 'formidable',
+                    'docs' => 'https://www.gsheetconnector.com/docs/formidable-forms-gsheetconnector',
+                    'demo' => 'https://demo.gsheetconnector.com/formidable-forms-google-sheet-connector'
+                ],
                 'pro-elements/pro-elements.php' => [
                     'connector' => 'gsheetconnector-for-elementor-forms/gsheetconnector-for-elementor-forms.php',
                     'connector-pro' => 'gsheetconnector-for-elementor-forms-pro/gsheetconnector-for-elementor-forms-pro.php',
@@ -311,65 +298,64 @@ if (!defined('ABSPATH')) {
                     'demo' => 'https://demo.gsheetconnector.com/elementor-forms-gsheetconnector-pro'
                 ],
                 'avada/avada.php' => [
-                    'connector' => 'avada-forms-google-sheet-connector-pro/avada-forms-google-sheet-connector-pro.php',
-                    'connector-pro' => 'avada-forms-google-sheet-connector-pro/avada-forms-google-sheet-connector-pro.php',
+                    'connector' => '',
+                    'connector-pro' => 'avada-gsheetconnector-pro/avada-gsheetconnector-pro.php',
                     'name' => __('Avada Forms Google Sheet Connector', 'gsheetconnector-forminator'),
                     'link' => 'https://www.gsheetconnector.com/avada-forms-google-sheet-connector-pro',
                     'img' => esc_url(GS_FORMNTR_URL) . '/assets/img/pro-avada-gsc.webp',
                     'text' => __('Connect Avada Forms to Google Sheets and automatically transfer form entries to your spreadsheet. Streamline lead management, automate data collection, and improve business reporting with seamless integration.', 'gsheetconnector-forminator'),
-                    'pro_plugin_active' => 'avada-forms-google-sheet-connector-pro/avada-forms-google-sheet-connector-pro.php',
+                    'pro_plugin_active' => 'avada-gsheetconnector-pro/avada-gsheetconnector-pro.php',
                     'url' => '',
-                    'button' => __('Install', 'gsheetconnector-forminator'),
+                    'button' => __('Get Pro', 'gsheetconnector-forminator'),
                     'badge' => __('Available PRO Version', 'gsheetconnector-forminator'),
                     'freeLink' => '',
                     'downloadLink' => '',
                     'buyLink' => 'https://www.gsheetconnector.com/avada-forms-google-sheet-connector-pro',
-                    'mainPlugin' => 'avada',
+                    'mainPlugin' => ['fusion-core/fusion-core.php', 'fusion-builder/fusion-builder.php'],
                     'theme' => 'Avada',
                     'docs' => 'https://www.gsheetconnector.com/docs/avada-forms-gsheetconnector',
                     'demo' => 'https://demo.gsheetconnector.com/avadaforms-google-sheet-connector-pro'
                 ],
 
                 'divi/divi.php' => [
-                    'connector' => 'divi-forms-db-google-sheet-connector-pro/divi-forms-db-google-sheet-connector-pro.php',
-                    'connector-pro' => 'divi-forms-db-google-sheet-connector-pro/divi-forms-db-google-sheet-connector-pro.php',
+                    'connector' => '',
+                    'connector-pro' => 'divi-db-gsheetconnector-pro/divi-db-gsheetconnector-pro.php',
                     'name' => __('Divi Forms Google Sheet Connector', 'gsheetconnector-forminator'),
                     'link' => 'https://www.gsheetconnector.com/divi-forms-db-google-sheet-connector-pro',
                     'img' => esc_url(GS_FORMNTR_URL) . '/assets/img/pro-divi-gsc.webp',
                     'text' => __('Integrate Divi Forms with Google Sheets and automatically sync submissions in real-time. Store customer data securely, track inquiries efficiently, and eliminate manual spreadsheet updates.', 'gsheetconnector-forminator'),
-                    'pro_plugin_active' => 'divi-forms-db-google-sheet-connector-pro/divi-forms-db-google-sheet-connector-pro.php',
+                    'pro_plugin_active' => 'divi-db-gsheetconnector-pro/divi-db-gsheetconnector-pro.php',
                     'url' => '',
-                    'button' => __('Install', 'gsheetconnector-forminator'),
+                    'button' => __('Get Pro', 'gsheetconnector-forminator'),
                     'badge' => __('Available PRO Version', 'gsheetconnector-forminator'),
                     'freeLink' => '',
                     'downloadLink' => '',
                     'buyLink' => 'https://www.gsheetconnector.com/divi-forms-db-google-sheet-connector-pro',
-                    'mainPlugin' => 'Divi',
+                    'mainPlugin' => '',
                     'theme' => 'Divi',
                     'docs' => 'https://www.gsheetconnector.com/docs/divi-forms-google-sheet-connector',
                     'demo' => 'https://demo.gsheetconnector.com/divi-forms-gsheetconnector-pro'
                 ],
 
-                'gsheetconnector-for-wp-core/gsheetconnector-for-wp-core.php' => [
-                    'connector' => 'gsheetconnector-easy-digital-downloads/gsheetconnector-easy-digital-downloads.php',
-                    'connector-pro' => 'gsheetconnector-easy-digital-downloads-pro/gsheetconnector-easy-digital-downloads-pro.php',
+                'gsheetconnector-for-core-lite/gsheetconnector-for-core-lite.php' => [
+                    'connector' => 'gsheetconnector-for-core-lite/gsheetconnector-for-core-lite.php',
+                    'connector-pro' => 'gsheetconnector-for-core-pro/gsheetconnector-for-core-pro.php',
                     'name' => __('WP Core Google Sheet Connector', 'gsheetconnector-forminator'),
                     'link' => 'https://www.gsheetconnector.com/gsheetconnector-for-wp-core',
                     'img' => esc_url(GS_FORMNTR_URL) . '/assets/img/gsc-wp-core.webp',
                     'text' => __('Automatically send WordPress core data (like comments or custom submissions) to Google Sheets. Simplify website data tracking, automate record keeping, and centralize important information in one organized spreadsheet.', 'gsheetconnector-forminator'),
-                    'pro_plugin_active' => 'gsheetconnector-easy-digital-downloads-pro/gsheetconnector-easy-digital-downloads-pro.php',
-                    'url' => 'https://wordpress.org/plugins/gsheetconnector-easy-digital-downloads/',
-                    'button' => __('Install', 'gsheetconnector-forminator'),
+                    'pro_plugin_active' => 'gsheetconnector-for-core-pro/gsheetconnector-for-core-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-for-core-lite/',
+                    'button' => (''),
                     'badge' => __('PRO', 'gsheetconnector-forminator'),
-                    'freeLink' => '',
-                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-easy-digital-downloads.zip',
+                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-for-core-lite/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-for-core-lite.zip',
                     'buyLink' => 'https://www.gsheetconnector.com/gsheetconnector-for-wp-core',
-                    'mainPlugin' => 'gsheetconnector-for-wp-core',
+                    'mainPlugin' => ['gsheetconnector-for-core-lite/gsheetconnector-for-core-lite.php', 'forminator/forminator.php'],
                     'theme' => 'gsheetconnector-for-wp-core',
                     'docs' => 'https://www.gsheetconnector.com/docs/gsheetconnector-for-wp-core',
                     'demo' => ''
                 ],
-
                 'woocommerce/woocommerce.php' => [
                     'connector' => 'wc-gsheetconnector/wc-gsheetconnector.php',
                     'connector-pro' => 'wc-gsheetconnector-pro/wc-gsheetconnector-pro.php',
@@ -389,7 +375,6 @@ if (!defined('ABSPATH')) {
                     'docs' => 'https://www.gsheetconnector.com/docs/woocommerce-gsheetconnector',
                     'demo' => 'https://woogsheets.gsheetconnector.com'
                 ],
-
                 'easy-digital-downloads/easy-digital-downloads.php' => [
                     'connector' => 'gsheetconnector-easy-digital-downloads/gsheetconnector-easy-digital-downloads.php',
                     'connector-pro' => 'gsheetconnector-easy-digital-downloads-pro/gsheetconnector-easy-digital-downloads-pro.php',
@@ -409,6 +394,26 @@ if (!defined('ABSPATH')) {
                     'docs' => 'https://www.gsheetconnector.com/docs/edd-gsheetconnector',
                     'demo' => 'https://demo.gsheetconnector.com/easydigitaldownloads-google-sheet-connector-pro'
                 ],
+                'jetformbuilder/jet-form-builder.php' => [
+                    'connector' => 'gsheetconnector-for-jetform/gsheetconnector-for-jetform.php',
+                    'connector-pro' => 'gsheetconnector-for-jetform-pro/gsheetconnector-for-jetform-pro.php',
+                    'name' => __('Jetform Google Sheet Connector', 'gsheetconnector-forminator'),
+                    'link' => 'https://www.gsheetconnector.com/jetformbuilder-google-sheet-connector-pro',
+                    'img' => esc_url(GS_FORMNTR_URL) . '/assets/img/gsc-pro-jet-form-f.webp',
+                    'text' => __('Automatically send JetFormBuilder form submissions to Google Sheets. Sync form entries, manage submitted data, and organize your form responses with smooth Google Sheets integration.', 'gsheetconnector-forminator'),
+                    'pro_plugin_active' => 'gsheetconnector-for-jetform-pro/gsheetconnector-for-jetform-pro.php',
+                    'url' => 'https://wordpress.org/plugins/gsheetconnector-for-jetform/',
+                    'button' => __('Install', 'gsheetconnector-forminator'),
+                    'badge' => __('PRO', 'gsheetconnector-forminator'),
+                    'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-for-jetform/',
+                    'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-for-jetform.zip',
+                    'buyLink' => 'https://www.gsheetconnector.com/jetformbuilder-google-sheet-connector-pro',
+                    'mainPlugin' => 'jetformbuilder/jet-form-builder.php',
+                    'theme' => 'jetformbuilder',
+                    'docs' => 'https://www.gsheetconnector.com/docs/jetformbuilder-google-sheet-connector',
+                    'demo' => 'https://demo.gsheetconnector.com/jetformbuilder-google-sheet-connector-pro/'
+                ],
+
             ];
             ?>
             <div class="gsc-market-header">
@@ -503,12 +508,14 @@ if (!defined('ABSPATH')) {
                                                 class="addon-link btn btn-default link-hover-white">
                                                 <?php esc_attr_e('View Docs', 'gsheetconnector-forminator'); ?>
                                             </a>
-                                            <a href="javascript:void(0);"
-                                                class="btn deactivate-btn frmntr-deactivate-plugin"
-                                                data-download="<?php echo esc_attr($details['connector-pro']); ?>"
-                                                data-plugin="<?php echo esc_attr($details['connector-pro']); ?>">
-                                                <?php esc_html_e('Deactivate', 'gsheetconnector-forminator'); ?>
-                                            </a>
+                                            <?php if (!is_multisite()) { ?>
+                                                <a href="javascript:void(0);"
+                                                    class="btn deactivate-btn frmntr-deactivate-plugin"
+                                                    data-download="<?php echo esc_attr($details['connector-pro']); ?>"
+                                                    data-plugin="<?php echo esc_attr($details['connector-pro']); ?>">
+                                                    <?php esc_html_e('Deactivate', 'gsheetconnector-forminator'); ?>
+                                                </a>
+                                            <?php } ?>
                                             <span class="loading-sign-deactive mt-25"></span>
                                         </div>
                                     </div>
@@ -557,12 +564,14 @@ if (!defined('ABSPATH')) {
 
                                         </a>
 
-                                        <a href="javascript:void(0);"
-                                            class="btn deactivate-btn frmntr-deactivate-plugin"
-                                            data-download="<?php echo esc_attr($details['connector']); ?>"
-                                            data-plugin="<?php echo esc_attr($details['connector']); ?>">
-                                            <?php esc_html_e('Deactivate', 'gsheetconnector-forminator'); ?>
-                                        </a>
+                                        <?php if (!is_multisite()) { ?>
+                                            <a href="javascript:void(0);"
+                                                class="btn deactivate-btn frmntr-deactivate-plugin"
+                                                data-download="<?php echo esc_attr($details['connector']); ?>"
+                                                data-plugin="<?php echo esc_attr($details['connector']); ?>">
+                                                <?php esc_html_e('Deactivate', 'gsheetconnector-forminator'); ?>
+                                            </a>
+                                        <?php } ?>
                                         <span class="loading-sign-deactive mt-25"></span>
                                     </div>
                                 </div>
@@ -586,12 +595,16 @@ if (!defined('ABSPATH')) {
             </div>
             <div class="gsheetconnector-addons-list gsc-ext-grid">
                 <?php foreach ($plugins as $plugin => $data):
+                    // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
                     $is_main_active = false;
-
+                    // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound    
                     if (!empty($data['mainPlugin'])) {
+                        // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
                         $main_plugins = is_array($data['mainPlugin']) ? $data['mainPlugin'] : [$data['mainPlugin']];
+
                         foreach ($main_plugins as $main_plugin) {
                             if (is_plugin_active($main_plugin)) {
+                                // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
                                 $is_main_active = true;
                                 break;
                             }
@@ -604,10 +617,23 @@ if (!defined('ABSPATH')) {
                     $is_pro_active     = !empty($data['pro_plugin_active']) && is_plugin_active($data['pro_plugin_active']);
                     $is_free_installed = !empty($data['connector']) && isset($all_plugins[$data['connector']]);
                     $is_free_active    = !empty($data['connector']) && is_plugin_active($data['connector']);
+                    if ($is_pro_active) {
+                        continue;
+                    }
                     if (!$is_theme_match) {
-                        if (!$is_main_active)                        continue;
-                        if ($is_pro_active)                          continue;
-                        if ($is_free_active && !$is_pro_installed)   continue;
+                        if (!$is_main_active) continue;
+                        if ($is_free_active && !$is_pro_installed) continue;
+
+                        // Hide card when the Install button would be empty
+                        $will_show_install_btn = !$is_pro_installed
+                            && !($is_free_installed && !$is_free_active);
+
+                        if (
+                            $will_show_install_btn
+                            && trim((string) ($data['button'] ?? '')) === ''
+                        ) {
+                            continue;
+                        }
                     }
                 ?>
                     <?php if ($is_theme_match): ?>
@@ -684,29 +710,37 @@ if (!defined('ABSPATH')) {
                                                 <?php esc_html_e('View Docs', 'gsheetconnector-forminator'); ?>
                                             </a>
                                             <?php if ($is_pro_installed && !$is_pro_active): ?>
-                                                <button class="frmntr-activate-plugin-btn btn activate button-pro"
-                                                    data-plugin="<?php echo esc_attr($data['pro_plugin_active']); ?>">
-                                                    <?php esc_html_e('Activate', 'gsheetconnector-forminator'); ?>
-                                                </button>
+                                                <?php if (!is_multisite()) { ?>
+                                                    <button class="frmntr-activate-plugin-btn btn activate button-pro"
+                                                        data-plugin="<?php echo esc_attr($data['pro_plugin_active']); ?>">
+                                                        <?php esc_html_e('Activate', 'gsheetconnector-forminator'); ?>
+                                                    </button>
+                                                <?php } ?>
                                                 <span class="loading-sign-active mt-25"></span>
                                             <?php elseif ($is_free_installed && !$is_free_active): ?>
-                                                <button class="frmntr-activate-plugin-btn btn activate button-free"
-                                                    data-plugin="<?php echo esc_attr($data['connector']); ?>">
-                                                    <?php esc_html_e('Activate', 'gsheetconnector-forminator'); ?>
-                                                </button>
+                                                <?php if (!is_multisite()) { ?>
+                                                    <button class="frmntr-activate-plugin-btn btn activate button-free"
+                                                        data-plugin="<?php echo esc_attr($data['connector']); ?>">
+                                                        <?php esc_html_e('Activate', 'gsheetconnector-forminator'); ?>
+                                                    </button>
+                                                <?php } ?>
                                                 <span class="loading-sign-active mt-25"></span>
                                             <?php else: ?>
-                                                <button class="frmntr-install-plugin-btn btn btn-default"
-                                                    data-download="<?php echo esc_url($data['downloadLink']); ?>"
-                                                    data-plugin="<?php echo esc_attr($plugin); ?>">
-                                                    <?php echo esc_html($data['button']); ?>
-                                                </button>
+                                                <?php if (!is_multisite()) { ?>
+                                                    <button class="frmntr-install-plugin-btn btn btn-default"
+                                                        data-download="<?php echo esc_url($data['downloadLink']); ?>"
+                                                        data-plugin="<?php echo esc_attr($plugin); ?>">
+                                                        <?php echo esc_html($data['button']); ?>
+                                                    </button>
+                                                <?php } ?>
                                                 <span class="loading-sign-install mt-25"></span>
-                                                <button class="frmntr-activate-plugin-btn btn activate button-free"
-                                                    data-plugin="<?php echo esc_attr($data['connector']); ?>"
-                                                    style="display:none;">
-                                                    <?php esc_html_e('Activate', 'gsheetconnector-forminator'); ?>
-                                                </button>
+                                                <?php if (!is_multisite()) { ?>
+                                                    <button class="frmntr-activate-plugin-btn btn activate button-free"
+                                                        data-plugin="<?php echo esc_attr($data['connector']); ?>"
+                                                        style="display:none;">
+                                                        <?php esc_html_e('Activate', 'gsheetconnector-forminator'); ?>
+                                                    </button>
+                                                <?php } ?>
                                                 <span class="loading-sign-active mt-25"></span>
                                             <?php endif; ?>
                                         </div>

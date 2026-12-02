@@ -46,9 +46,6 @@ class GS_Formntr_Processes
         /** Hide pro bar  */
         add_action('wp_ajax_dismiss_frmntr_pro_notice', array($this, 'dismiss_frmntr_pro_notice'));
 
-        /** For getting details connected sheet  */
-        add_action('wp_ajax_formntr_paginate_feed_list', array($this, 'formntr_paginate_feed_list'));
-
         /** Disable Notication Bar */
         add_action('wp_ajax_formntr_dismiss_notice', array($this, 'formntr_dismiss_notice'));
 
@@ -287,134 +284,7 @@ class GS_Formntr_Processes
         wp_send_json_success();
     }
 
-    /**
-     * AJAX function - fetch a paginated list of connected form feeds
-     * @since 1.0.15
-     */
-
-    public function formntr_paginate_feed_list()
-    {
-
-        check_ajax_referer('formntr-ajax-nonce-pagination', 'security');
-        $formntr_paged    = isset($_POST['paged']) ? absint($_POST['paged']) : 1;
-        $formntr_per_page = 3;
-
-        $formntr_feed_sheet_list = GS_FORMNTR_Feed_Store::all();
-
-        $formntr_result = $this->wpformntrreedb_render_feed_page($formntr_feed_sheet_list, $formntr_paged, $formntr_per_page);
-
-        wp_send_json_success($formntr_result);
-    }
-
-    /**
-     * Build the HTML for a single page of the feed list table plus its pagination links
-     *
-     * @since 1.0.15
-     * @param array $formntr_feed_sheet_list Raw feed rows fetched from postmeta/posts.
-     * @param int   $formntr_paged           Current page number being rendered.
-     * @param int   $formntr_per_page        Number of feed rows to show per page.
-     * @return array {
-     *     @type string $rows_html       Rendered table rows for the current page.
-     *     @type string $pagination_html Rendered pagination links.
-     * }
-     */
-
-    function wpformntrreedb_render_feed_page($formntr_feed_sheet_list, $formntr_paged, $formntr_per_page)
-    {
-        $formntr_all_feeds = array();
-
-
-        foreach ($formntr_feed_sheet_list as $value) {
-
-            $gsSettings = is_array($value['data']) ? $value['data'] : array();
-
-            $formntr_all_feeds[] = array(
-                'form_id'    => $value['form_id'],
-                'feed_id'    => $value['id'],
-                'form_title' => get_the_title($value['form_id']),
-                'feed_name'  => isset($value['feed_name']) ? $value['feed_name'] : '',
-                'sheet_name' => isset($gsSettings['sheet_name']) ? $gsSettings['sheet_name'] : '',
-                'sheet_id'   => isset($gsSettings['sheet_id']) ? $gsSettings['sheet_id'] : '',
-                'tab_id'     => isset($gsSettings['tab_id']) ? $gsSettings['tab_id'] : '',
-                'tab_name'   => isset($gsSettings['tab_name']) ? $gsSettings['tab_name'] : '',
-            );
-        }
-			
-			
-
-        $formntr_total_rows  = count($formntr_all_feeds);
-        $formntr_total_pages = (int) ceil($formntr_total_rows / $formntr_per_page);
-        $formntr_paged       = max(1, min($formntr_paged, max(1, $formntr_total_pages)));
-        $formntr_offset      = ($formntr_paged - 1) * $formntr_per_page;
-
-        $formntr_list_paged = array_slice($formntr_all_feeds, $formntr_offset, $formntr_per_page);
-
-
-        ob_start();
-        if (!empty($formntr_list_paged)) {
-            foreach ($formntr_list_paged as $feed) {
-?>
-                <tr>
-                    <td><?php echo esc_html($feed['form_title']); ?></td>
-                    <td>
-
-
-                        <a href="<?php echo esc_url(admin_url('admin.php?page=formntr-gsheet-config&tab=google-sheet&form_id=' . urlencode($feed['form_id']) . '&feed_id=' . urlencode($feed['feed_id']))); ?>" target="_blank">
-                            <?php echo esc_html($feed['feed_name']); ?>
-                        </a>
-                    </td>
-                    <td>
-                        <?php if (!empty($feed['sheet_id'])) { ?>
-                            <a href="<?php echo esc_url('https://docs.google.com/spreadsheets/d/' . rawurlencode($feed['sheet_id']) . '/edit#gid=' . rawurlencode($feed['tab_id'])); ?>" target="_blank">
-                                <?php echo esc_html($feed['sheet_name']); ?><?php echo !empty($feed['tab_name']) ? ' — ' . esc_html($feed['tab_name']) : ''; ?>
-                            </a>
-                        <?php } else { ?>
-                            <span class="gscdf-not-connected"><?php echo esc_html__('Not connected', 'gsheetconnector-forminator'); ?></span>
-                        <?php } ?>
-                    </td>
-                </tr>
-            <?php
-            }
-        } else {
-            ?>
-            <tr>
-                <td colspan="3" class="formntr-feed-empty-cell">
-                    <div class="formntr-feed-empty text-center">
-                        <div class="heading">
-                            <?php echo esc_html__('No Form Feeds Created Yet', 'gsheetconnector-forminator'); ?>
-                        </div>
-                        <p> <?php echo esc_html__('Connect your form to Google Sheets to automatically sync submissions in real time. Create a feed to start sending data to your spreadsheet.', 'gsheetconnector-forminator'); ?></p>
-                        <a class="btn btn-primary link-hover-white formntr-create-feed-btn"
-                            href="<?php echo esc_url(admin_url('admin.php?page=forminator-cform')); ?>" target="_blank">
-                            <?php echo esc_html__('Create Feed', 'gsheetconnector-forminator'); ?>
-                        </a>
-                    </div>
-                </td>
-            </tr>
-            <?php
-        }
-        $formntr_rows_html = ob_get_clean();
-
-        ob_start();
-        if ($formntr_total_pages > 1) {
-            for ($i = 1; $i <= $formntr_total_pages; $i++) {
-            ?>
-                <a href="javascript:void(0);"
-                    class="text-decoration-none formntr-page-link <?php echo ($i === $formntr_paged) ? 'active' : ''; ?>"
-                    data-page="<?php echo esc_attr($i); ?>">
-                    <?php echo esc_html($i); ?>
-                </a>
-<?php
-            }
-        }
-        $formntr_pagination_html = ob_get_clean();
-
-        return [
-            'rows_html'       => $formntr_rows_html,
-            'pagination_html' => $formntr_pagination_html,
-        ];
-    }
-
+   
 
     /**
      * AJAX function - Permanently dismiss a notification bar 

@@ -13,7 +13,12 @@ $entry_type = 'forminator_custom_form'; // Assuming the entry type is forminator
 $sql_month_start_date = gmdate('Y-m-d', strtotime('-30 days')); // Calculate the date 30 days ago
 
 // Count total entries from last 30 days.
-$total_entries_from_last_month = count(Forminator_Form_Entry_Model::get_newer_entry_ids($entry_type, $sql_month_start_date));
+// get_newer_entry_ids() is deprecated since Forminator 1.58.3 in favour of count_newer_entries().
+if (method_exists('Forminator_Form_Entry_Model', 'count_newer_entries')) {
+    $total_entries_from_last_month = Forminator_Form_Entry_Model::count_newer_entries($entry_type, $sql_month_start_date);
+} else {
+    $total_entries_from_last_month = count(Forminator_Form_Entry_Model::get_newer_entry_ids($entry_type, $sql_month_start_date));
+}
 
 $most_entry = Forminator_Form_Entry_Model::get_most_entry($entry_type);
 

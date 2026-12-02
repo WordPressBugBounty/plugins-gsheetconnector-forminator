@@ -7,22 +7,22 @@ if (! defined('ABSPATH')) {
 $formntr_auth_method           = get_option('gs_formntr_manual_setting'); // NEW
 $formntr_authenticated         = get_option('gs_formntr_token'); // Auto
 $formntr_per                   = get_option('gs_formntr_verify');
-$formntr_per_msg               = __('invalid', 'gsheetconnector-forminator');
+$formntr_per_msg               = 'invalid';
 $formntr_show_setting          = 0;
 $formntr_selected_method       = '';
 $formntr_email_account         = '';
 
-if ($formntr_per !== $formntr_per_msg) {
+if (!empty($formntr_authenticated) && 'valid' === $formntr_per) {
     $formntr_google_sheet =  new FORMI_GSC_googlesheet();
     $formntr_email_account = $formntr_google_sheet->gsheet_print_google_account_email();
     if (!empty($formntr_email_account) && $formntr_per == 'valid') {
-        $formntr_selected_method = esc_html__('Use Existing Client/Secret Key (Auto Google API Configuration)', 'gsheetconnector-forminator');
+        $formntr_selected_method = esc_html__('Existing Client/Secret Key (Auto Google API Configuration)', 'gsheetconnector-forminator');
         $formntr_is_authenticated = true;
     } else {
-        $formntr_selected_method = esc_html__('Auth Required', 'gsheetconnector-forminator');
+        $formntr_selected_method = 'Auth Required';
     }
 } else {
-    $formntr_selected_method = esc_html__('Auth Required', 'gsheetconnector-forminator');
+    $formntr_selected_method = 'Auth Required';
 }
 ?>
 <div class="wrap w-100 m-0">
@@ -91,21 +91,71 @@ if ($formntr_per !== $formntr_per_msg) {
                                                     <th><?php echo esc_html__('Sheet Name', 'gsheetconnector-forminator'); ?></th>
                                                 </tr>
                                             </thead>
-                                            <tbody id="formntr-feed-table-body">
-                                                <tr class="formntr-feed-loading-row">
-                                                    <td colspan="3">
-                                                        <span class="formntr-loader"></span>
-                                                        <span class="formntr-loader-text"><?php echo esc_html__('Loading feeds...', 'gsheetconnector-forminator'); ?></span>
-                                                    </td>
-                                                </tr>
+                                            <?php
+                                            $formntr_connector_service = new GS_FORMNTR_Service();
+                                            $formntr_forms_list        = $formntr_connector_service->get_forms_connected_to_sheet();
+                                            ?>
+                                            <tbody>
+                                                <?php if (!empty($formntr_forms_list)) : ?>
+                                                    <?php
+                                                    foreach ($formntr_forms_list as $formntr_item) :
+                                                        $formntr_feed_data = is_array($formntr_item->data) ? $formntr_item->data : array();
+
+                                                        $formntr_form_id   = isset($formntr_item->form_id) ? (int) $formntr_item->form_id : 0;
+                                                        $formntr_form_name = isset($formntr_item->form_title) ? $formntr_item->form_title : '';
+                                                        $formntr_feed_id   = !empty($formntr_item->feed_id) ? (int) $formntr_item->feed_id : 0;
+                                                        $formntr_feed_name = isset($formntr_item->feed_name) ? $formntr_item->feed_name : '';
+
+                                                        $formntr_sheet_id   = isset($formntr_feed_data['sheet_id']) ? $formntr_feed_data['sheet_id'] : '';
+                                                        $formntr_tab_id     = isset($formntr_feed_data['tab_id']) ? $formntr_feed_data['tab_id'] : '';
+                                                        $formntr_sheet_name = isset($formntr_feed_data['sheet_name']) ? $formntr_feed_data['sheet_name'] : '';
+                                                        $formntr_tab_name   = isset($formntr_feed_data['tab_name']) ? $formntr_feed_data['tab_name'] : '';
+
+                                                        if ('' !== $formntr_sheet_name && '' !== $formntr_tab_name) {
+                                                            $formntr_sheet_tab_name = $formntr_sheet_name . ' — ' . $formntr_tab_name;
+                                                        } else {
+                                                            $formntr_sheet_tab_name = __('Sheet URL', 'gsheetconnector-forminator');
+                                                        }
+
+                                                        $formntr_feed_url = add_query_arg(
+                                                            array(
+                                                                'page'    => 'formntr-gsheet-config',
+                                                                'tab'     => 'google-sheet',
+                                                                'form_id' => $formntr_form_id,
+                                                                'feed_id' => $formntr_feed_id,
+                                                            ),
+                                                            admin_url('admin.php')
+                                                        );
+                                                    ?>
+                                                        <tr>
+                                                            <td><?php echo esc_html($formntr_form_name); ?></td>
+                                                            <td>
+                                                                <a href="<?php echo esc_url($formntr_feed_url); ?>" target="_blank" rel="noopener noreferrer">
+                                                                    <?php echo esc_html($formntr_feed_name); ?>
+                                                                </a>
+                                                            </td>
+                                                            <td>
+                                                                <?php if ('' !== $formntr_sheet_id && '' !== $formntr_tab_id) : ?>
+                                                                    <a href="<?php echo esc_url('https://docs.google.com/spreadsheets/d/' . rawurlencode($formntr_sheet_id) . '/edit#gid=' . rawurlencode($formntr_tab_id)); ?>" target="_blank" rel="noopener noreferrer">
+                                                                        <?php echo esc_html($formntr_sheet_tab_name); ?>
+                                                                    </a>
+                                                                <?php else : ?>
+                                                                    <?php esc_html_e('Not connected', 'gsheetconnector-forminator'); ?>
+                                                                <?php endif; ?>
+                                                            </td>
+                                                        </tr>
+                                                    <?php endforeach; ?>
+                                                <?php else : ?>
+                                                    <tr>
+                                                        <td colspan="3" class="text-center">
+                                                            <?php esc_html_e('No Forminator Forms are connected with Google Sheets', 'gsheetconnector-forminator'); ?>
+                                                        </td>
+                                                    </tr>
+                                                <?php endif; ?>
+
                                             </tbody>
                                         </table>
 
-                                        <div class="formntr-pagination d-flex justify-center gap-10 pb-10" id="formntr-pagination-wrap">
-                                            <!-- page links injected via AJAX -->
-                                        </div>
-
-                                        <input type="hidden" id="formntr-ajax-nonce-pagination" value="<?php echo esc_attr(wp_create_nonce('formntr-ajax-nonce-pagination')); ?>" />
                                     </div>
                                 <?php } else {
 
@@ -115,6 +165,7 @@ if ($formntr_per !== $formntr_per_msg) {
                                     $let_connect_url = esc_html(admin_url('admin.php?page=formntr-gsheet-config&tab=integration'));
 
                                 ?>
+
                                     <a class="btn btn-primary link-hover-white text-decoration-none" href="<?php echo esc_html($let_connect_url); ?>">
                                         <?php echo esc_html__("Let's Connect", 'gsheetconnector-forminator'); ?>
                                     </a>
@@ -354,6 +405,12 @@ if ($formntr_per !== $formntr_per_msg) {
             </div>
 
 
+            <?php
+            // Entries Dashboard: stat cards + charts.
+            if (class_exists('GS_FORMNTR_Entries_Analytics')) {
+                GS_FORMNTR_Entries_Analytics::render_entries_dashboard();
+            }
+            ?>
             <!---Start PRO FEATURE--->
             <div class="pro-container mt-30 welcome-wrapper">
                 <span class="pro-badge"><?php echo esc_html(__('Amazing Key Features', 'gsheetconnector-forminator')); ?></span>
