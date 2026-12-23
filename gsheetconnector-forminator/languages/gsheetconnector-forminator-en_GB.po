@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector for Forminator Forms\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 17:58+0530\n"
-"PO-Revision-Date: 2026-11-27 21:26+0530\n"
+"POT-Creation-Date: 2026-12-22 22:57+0530\n"
+"PO-Revision-Date: 2026-12-22 23:14+0530\n"
 "Last-Translator: POForge <noreply@poforge.com>\n"
 "Language-Team: en_GB <noreply@poforge.com>\n"
 "Language: en_GB\n"
@@ -12,6 +12,92 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.9\n"
+
+msgid "Not allowed."
+msgstr "Not allowed."
+
+msgid "The form for this feed could not be found."
+msgstr "The form for this feed could not be found."
+
+msgid "Your fields do not match this form. Missing on the selected form: %s"
+msgstr "Your fields do not match this form. Missing on the selected form: %s"
+
+msgid "Select Forminator Form"
+msgstr "Select Forminator Form"
+
+msgid "Match each form field with the key your webhook expects."
+msgstr "Match each form field with the key your webhook expects."
+
+msgid "Send Forminator form data to external services with webhooks."
+msgstr "Send Forminator form data to external services with webhooks."
+
+msgid "Upload a GSheetConnector for Forminator Forms feed file to import."
+msgstr "Upload a GSheetConnector for Forminator Forms feed file to import."
+
+msgid "Select the form to import this feed into."
+msgstr "Select the form to import this feed into."
+
+msgid "Feed list pages"
+msgstr "Feed list pages"
+
+msgid "Unable to import feed. Please try again."
+msgstr "Unable to import feed. Please try again."
+
+msgid "Unable to export feed. Please try again."
+msgstr "Unable to export feed. Please try again."
+
+msgid "Configure webhook feeds to send your Forminator submissions"
+msgstr "Configure webhook feeds to send your Forminator submissions"
+
+msgid ""
+"Create a webhook by entering a webhook name and selecting the Forminator form you "
+"want to connect."
+msgstr ""
+"Create a webhook by entering a webhook name and selecting the Forminator form you "
+"want to connect."
+
+msgid "Forminator Form"
+msgstr "Forminator Form"
+
+msgid "No webhooks found."
+msgstr "No webhooks found."
+
+msgid ""
+"The free version includes one webhook feed. Upgrade to Pro to connect more forms "
+"and send entries to multiple integrations services."
+msgstr ""
+"The free version includes one webhook feed. Upgrade to Pro to connect more forms "
+"and send entries to multiple integrations services."
+
+msgid "Street Address"
+msgstr "Street Address"
+
+msgid "Address Line"
+msgstr "Address Line"
+
+msgid "City"
+msgstr "City"
+
+msgid "State"
+msgstr "State"
+
+msgid "ZIP / Postal Code"
+msgstr "ZIP / Postal Code"
+
+msgid "Prefix"
+msgstr "Prefix"
+
+msgid "First Name"
+msgstr "First Name"
+
+msgid "Middle Name"
+msgstr "Middle Name"
+
+msgid "Last Name"
+msgstr "Last Name"
+
+msgid "Please enter a Webhook name and select a Forminator form."
+msgstr "Please enter a Webhook name and select a Forminator form."
 
 msgid "Hey %1$s"
 msgstr "Hey %1$s"
@@ -77,8 +163,8 @@ msgstr "Total Entries"
 msgid "New Today"
 msgstr "New Today"
 
-msgid "Entries Dashboard"
-msgstr "Entries Dashboard"
+msgid "Submissions Dashboard"
+msgstr "Submissions Dashboard"
 
 msgid "Form"
 msgstr "Form"
@@ -89,11 +175,11 @@ msgstr "All Forms (%s)"
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
 
-msgid "Entries Over Time (Last %d Days)"
-msgstr "Entries Over Time (Last %d Days)"
+msgid "Submissions Over Time (Last %d Days)"
+msgstr "Submissions Over Time (Last %d Days)"
 
-msgid "Entries by Form"
-msgstr "Entries by Form"
+msgid "Submissions by Form"
+msgstr "Submissions by Form"
 
 msgid "View All Entries"
 msgstr "View All Entries"
@@ -314,22 +400,6 @@ msgstr "Unable to load form preview."
 msgid "Select"
 msgstr "Select"
 
-msgid "Not connected"
-msgstr "Not connected"
-
-msgid "No Form Feeds Created Yet"
-msgstr "No Form Feeds Created Yet"
-
-msgid ""
-"Connect your form to Google Sheets to automatically sync submissions in real time. "
-"Create a feed to start sending data to your spreadsheet."
-msgstr ""
-"Connect your form to Google Sheets to automatically sync submissions in real time. "
-"Create a feed to start sending data to your spreadsheet."
-
-msgid "Create Feed"
-msgstr "Create Feed"
-
 msgid "Error log table not found."
 msgstr "Error log table not found."
 
@@ -344,9 +414,6 @@ msgstr "A feed with this name already exists for this form."
 
 msgid "Feed added successfully."
 msgstr "Feed added successfully."
-
-msgid "Something went wrong. Please try again."
-msgstr "Something went wrong. Please try again."
 
 msgid "Invalid security token"
 msgstr "Invalid security token"
@@ -375,6 +442,11 @@ msgstr "Feed deleted successfully"
 msgid "You do not have permission to change feed status."
 msgstr "You do not have permission to change feed status."
 
+msgid ""
+"This feed is not connected to a Google Sheet. Connect it before enabling sync."
+msgstr ""
+"This feed is not connected to a Google Sheet. Connect it before enabling sync."
+
 msgid "Failed to update feed status"
 msgstr "Failed to update feed status"
 
@@ -389,6 +461,18 @@ msgstr "Forminator Data Settings saved successfully."
 
 msgid "Feed name already exists in the list, Please enter unique name of feed."
 msgstr "Feed name already exists in the list, Please enter unique name of feed."
+
+msgid "Invalid security token."
+msgstr "Invalid security token."
+
+msgid "%d feed imported."
+msgstr "%d feed imported."
+
+msgid "%d feed skipped."
+msgstr "%d feed skipped."
+
+msgid "The import file is invalid or could not be uploaded."
+msgstr "The import file is invalid or could not be uploaded."
 
 msgid "There's something wrong with your code..."
 msgstr "There's something wrong with your code..."
@@ -447,9 +531,6 @@ msgstr "Reset"
 
 msgid "Use Existing Client/Secret Key (Auto Google API Configuration)"
 msgstr "Use Existing Client/Secret Key (Auto Google API Configuration)"
-
-msgid "invalid"
-msgstr "invalid"
 
 msgid "Not Connected"
 msgstr "Not Connected"
@@ -608,14 +689,8 @@ msgstr ""
 "Automatically configure your Google Sheets and start synchronising form "
 "submissions in real time."
 
-msgid "Sheet Name"
-msgstr "Sheet Name"
-
 msgid "Create New"
 msgstr "Create New"
-
-msgid "Sheet Tab Name"
-msgstr "Sheet Tab Name"
 
 msgid "Fetch Sheets"
 msgstr "Fetch Sheets"
@@ -1197,9 +1272,6 @@ msgstr "Plugin activated successfully"
 msgid "Existing"
 msgstr "Existing"
 
-msgid "Auth Required"
-msgstr "Auth Required"
-
 msgid ""
 "You`re using GSheetConnector for Forminator Forms. To unlock more features "
 "consider "
@@ -1475,8 +1547,14 @@ msgstr "Save Settings"
 msgid "Forminator Forms Connected with Google Sheets."
 msgstr "Forminator Forms Connected with Google Sheets."
 
+msgid "Sheet Name"
+msgstr "Sheet Name"
+
 msgid "Sheet URL"
 msgstr "Sheet URL"
+
+msgid "Not connected"
+msgstr "Not connected"
 
 msgid "No Forminator Forms are connected with Google Sheets"
 msgstr "No Forminator Forms are connected with Google Sheets"
@@ -1497,9 +1575,6 @@ msgstr ""
 "Google Sheets in real time. It supports WooCommerce, Easy Digital Downloads, and "
 "popular form plugins such as Forminator, Gravity Forms, Elementor Forms, along "
 "with 10+ additional WordPress integrations for efficient data management."
-
-msgid "Loading feeds..."
-msgstr "Loading feeds..."
 
 msgid "Let's Connect"
 msgstr "Let's Connect"
@@ -1645,6 +1720,132 @@ msgstr "Flexible"
 msgid "Custom mapping"
 msgstr "Custom mapping"
 
+msgid "The requested webhook could not be found."
+msgstr "The requested webhook could not be found."
+
+msgid "The form for this webhook could not be loaded."
+msgstr "The form for this webhook could not be loaded."
+
+msgid "Form Field"
+msgstr "Form Field"
+
+msgid "Select a field"
+msgstr "Select a field"
+
+msgid "Webhook Key"
+msgstr "Webhook Key"
+
+msgid "Something went wrong. Please try again."
+msgstr "Something went wrong. Please try again."
+
+msgid "Back to List"
+msgstr "Back to List"
+
+msgid "Edit Webhook Feed"
+msgstr "Edit Webhook Feed"
+
+msgid "Choose a form and set where its entries are sent."
+msgstr "Choose a form and set where its entries are sent."
+
+msgid "Documentation"
+msgstr "Documentation"
+
+msgid "Enter the webhook name and URL to enable this webhook."
+msgstr "Enter the webhook name and URL to enable this webhook."
+
+msgid "Enable Webhook Feed"
+msgstr "Enable Webhook Feed"
+
+msgid "Turn on to send form data to the webhook URL."
+msgstr "Turn on to send form data to the webhook URL."
+
+msgid "Webhook Name"
+msgstr "Webhook Name"
+
+msgid "Enter webhook name"
+msgstr "Enter webhook name"
+
+msgid "Please fill out this field"
+msgstr "Please fill out this field"
+
+msgid "Webhook URL"
+msgstr "Webhook URL"
+
+msgid "Method"
+msgstr "Method"
+
+msgid "Form Field Mapping"
+msgstr "Form Field Mapping"
+
+msgid "Maps to"
+msgstr "Maps to"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "JSON"
+msgstr "JSON"
+
+msgid "WordWrap"
+msgstr "WordWrap"
+
+msgid "Webhook Notes"
+msgstr "Webhook Notes"
+
+msgid "Keep your webhook URL private."
+msgstr "Keep your webhook URL private."
+
+msgid "The webhook URL must start with https://"
+msgstr "The webhook URL must start with https://"
+
+msgid "Select a form before mapping its fields."
+msgstr "Select a form before mapping its fields."
+
+msgid "Each webhook key should be unique."
+msgstr "Each webhook key should be unique."
+
+msgid ""
+"Turn on Enable Webhook, or entries will not be sent. Make sure the Webhook URL is "
+"not blank, otherwise you can not turn it on."
+msgstr ""
+"Turn on Enable Webhook, or entries will not be sent. Make sure the Webhook URL is "
+"not blank, otherwise you cannot turn it on."
+
+msgid "JSON:"
+msgstr "JSON:"
+
+msgid ""
+"Sends the entry as structured data in JSON format. Use it for automation tools and "
+"CRM platforms. Do not use WordWrap with these, because the data will be sent blank."
+msgstr ""
+"Sends the entry as structured data in JSON format. Use it for automation tools and "
+"CRM platforms. Do not use WordWrap with these, because the data will be sent blank."
+
+msgid "WordWrap:"
+msgstr "WordWrap:"
+
+msgid ""
+"Breaks long text into shorter lines, so it is easier to read. Use it for text "
+"messages in messaging platforms."
+msgstr ""
+"Breaks long text into shorter lines, so it is easier to read. Use it for text "
+"messages in messaging platforms."
+
+msgid "To Test:"
+msgstr "To Test:"
+
+msgid "Paste a URL from %s, then submit the form."
+msgstr "Paste a URL from %s, then submit the form."
+
+msgid "Sending..."
+msgstr "Sending..."
+
+msgid "Send Test Data"
+msgstr "Send Test Data"
+
+msgid "Saving..."
+msgstr "Saving..."
+
 msgid ""
 "Manage the notices displayed on your connected forms and your website’s Privacy "
 "Policy page. Customize the messages to explain how submitted information may be "
@@ -1749,6 +1950,9 @@ msgstr "Role Permissions"
 msgid "Version Control"
 msgstr "Version Control"
 
+msgid "Webhooks"
+msgstr "Webhooks"
+
 msgid "Plugin Preferences"
 msgstr "Plugin Preferences"
 
@@ -1845,6 +2049,21 @@ msgstr "+ Add Form Feed"
 msgid "- Close Form Feed"
 msgstr "- Close Form Feed"
 
+msgid "Import"
+msgstr "Import"
+
+msgid "Import Feed"
+msgstr "Import Feed"
+
+msgid "Select Form"
+msgstr "Select Form"
+
+msgid "Upload JSON File"
+msgstr "Upload JSON File"
+
+msgid "Click to select your .json file"
+msgstr "Click to select your .json file"
+
 msgid "Create Sheet Sync Feeds"
 msgstr "Create Sheet Sync Feeds"
 
@@ -1855,12 +2074,6 @@ msgstr ""
 "Select a form and give your feed a name to start synchronising form submissions "
 "with Google Sheets in real time."
 
-msgid "Please fill out this field"
-msgstr "Please fill out this field"
-
-msgid "Select Form"
-msgstr "Select Form"
-
 msgid "Actions"
 msgstr "Actions"
 
@@ -1870,6 +2083,9 @@ msgstr "Spreadsheet Connected"
 msgid "Status"
 msgstr "Status"
 
+msgid "Export Feed"
+msgstr "Export Feed"
+
 msgid "Enable or disable Google Sheet sync for this feed"
 msgstr "Enable or disable Google Sheet sync for this feed"
 
@@ -1878,6 +2094,24 @@ msgstr "Are you sure you want to delete this feed?"
 
 msgid "Delete"
 msgstr "Delete"
+
+msgid "&laquo; Previous"
+msgstr "&laquo; Previous"
+
+msgid "Next &raquo;"
+msgstr "Next &raquo;"
+
+msgid "Google Sheet Connection Required"
+msgstr "Google Sheet Connection Required"
+
+msgid "Connect this feed to a Google Sheet before changing its status to enabled."
+msgstr "Connect this feed to a Google Sheet before changing its status to enabled."
+
+msgid "Close"
+msgstr "Close"
+
+msgid "Connect Feed"
+msgstr "Connect Feed"
 
 msgid "Google Sheets Integration for Forminator Forms"
 msgstr "Google Sheets Integration for Forminator Forms"
@@ -2357,5 +2591,123 @@ msgstr "File"
 msgid "No debug logs found"
 msgstr "No debug logs found"
 
+msgid "Webhook Feed deleted successfully."
+msgstr "Webhook Feed deleted successfully."
+
+msgid "Webhooks Integrations"
+msgstr "Webhooks Integrations"
+
+msgid "+ Add Webhook Feed"
+msgstr "+ Add Webhook Feed"
+
+msgid "- Close"
+msgstr "- Close"
+
+msgid "Enter Webhook Name"
+msgstr "Enter Webhook Name"
+
+msgid "Please select this field"
+msgstr "Please select this field"
+
+msgid "URL not set"
+msgstr "URL not set"
+
+msgid "Set the webhook URL to enable this webhook."
+msgstr "Set the webhook URL to enable this webhook."
+
+msgid "Edit"
+msgstr "Edit"
+
+msgid "%d webhook"
+msgstr "%d webhook"
+
+msgid "Unlock multiple webhook feeds"
+msgstr "Unlock multiple webhook feeds"
+
+msgid "Delete Webhook Feed"
+msgstr "Delete Webhook Feed"
+
+msgid "Are you sure you want to delete this webhook Feed?"
+msgstr "Are you sure you want to delete this webhook Feed?"
+
+msgid "Country"
+msgstr "Country"
+
+msgid "You do not have permission to manage webhooks."
+msgstr "You do not have permission to manage webhooks."
+
+msgid "Webhook feed not found."
+msgstr "Webhook feed not found."
+
+msgid "Invalid webhook ID."
+msgstr "Invalid webhook ID."
+
+msgid "The selected form could not be loaded."
+msgstr "The selected form could not be loaded."
+
+msgid "Webhook Feed name and URL are required."
+msgstr "Webhook Feed name and URL are required."
+
+msgid "Enter a valid public HTTPS URL."
+msgstr "Enter a valid public HTTPS URL."
+
+msgid "Choose a supported webhook format."
+msgstr "Choose a supported webhook format."
+
+msgid "Invalid field mapping data."
+msgstr "Invalid field mapping data."
+
+msgid "Choose a form field and enter a webhook key for each mapping."
+msgstr "Choose a form field and enter a webhook key for each mapping."
+
+msgid "Each webhook key must be unique."
+msgstr "Each webhook key must be unique."
+
+msgid "Each form field can only be mapped once."
+msgstr "Each form field can only be mapped once."
+
+msgid "Add at least one form field mapping."
+msgstr "Add at least one form field mapping."
+
+msgid "The selected form does not exist."
+msgstr "The selected form does not exist."
+
+msgid ""
+"The free version supports only one webhook feed. Upgrade to the Pro version to "
+"create multiple webhook feeds."
+msgstr ""
+"The free version supports only one webhook feed. Upgrade to the Pro version to "
+"create multiple webhook feeds."
+
+msgid "Webhook feed saved successfully."
+msgstr "Webhook feed saved successfully."
+
+msgid "Webhook Feed updated successfully."
+msgstr "Webhook Feed updated successfully."
+
+msgid "Turn on Enable Webhook Feed to send test data."
+msgstr "Turn on Enable Webhook Feed to send test data."
+
+msgid "Sample value for %s"
+msgstr "Sample value for %s"
+
+msgid "Test data sent successfully."
+msgstr "Test data sent successfully."
+
+msgid "Set the webhook URL before enabling this webhook."
+msgstr "Set the webhook URL before enabling this webhook."
+
+msgid "The webhook URL returned HTTP status %d."
+msgstr "The webhook URL returned HTTP status %d."
+
 msgid "display"
 msgstr "display"
+
+msgid "https://www.gsheetconnector.com/forminator-forms-google-sheet-connector-pro"
+msgstr "https://www.gsheetconnector.com/forminator-forms-google-sheet-connector-pro"
+
+msgid "Send your Forminator Forms data to your Google Sheets spreadsheet."
+msgstr "Send your Forminator Forms data to your Google Sheets spreadsheet."
+
+msgid "https://www.gsheetconnector.com/"
+msgstr "https://www.gsheetconnector.com/"

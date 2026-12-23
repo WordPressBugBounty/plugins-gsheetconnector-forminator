@@ -264,9 +264,6 @@ jQuery(document).ready(function (jQuery) {
             error: function () {
                 loaderSpan.removeClass("loading");
 
-                jQuery(".popup-actions-active-msg").text(
-                    "Something went wrong. Please try again.",
-                );
 
                 jQuery("#frmntr-confirm-active-popup").removeClass("d-none");
 
@@ -334,9 +331,7 @@ jQuery(document).ready(function (jQuery) {
             error: function () {
                 loaderSpan.removeClass("loading");
 
-                jQuery(".popup-actions-active-msg").text(
-                    "Something went wrong. Please try again.",
-                );
+               
 
                 jQuery("#frmntr-confirm-active-popup").removeClass("d-none");
 

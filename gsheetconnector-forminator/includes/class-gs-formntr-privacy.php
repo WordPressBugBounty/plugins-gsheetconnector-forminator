@@ -43,9 +43,9 @@ class GS_FORMNTR_Privacy
 	public static function defaults()
 	{
 		return array(
-			'privacy'  => array('enabled' => 1, 'text' => '', 'page_id' => 0),
-			'gdpr'     => array('enabled' => 1, 'text' => '', 'page_id' => 0),
-			'branding' => array('enabled' => 1, 'display' => 'visible', 'nofollow' => 1),
+			'privacy'  => array('enabled' => 0, 'text' => '', 'page_id' => 0),
+			'gdpr'     => array('enabled' => 0, 'text' => '', 'page_id' => 0),
+			'branding' => array('enabled' => 0, 'display' => 'visible', 'nofollow' => 1),
 		);
 	}
 

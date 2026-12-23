@@ -204,7 +204,7 @@ html {
 }
 .gsfrm-free .btn {
   box-shadow: none;
-  color: #fff !important;
+  color: #fff;
   text-decoration: none;
   text-shadow: none;
   display: inline-block;
@@ -1053,24 +1053,6 @@ html {
 @keyframes gsfrmn-spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@media (max-width: 1024px) {
-  .gsfrm-free .gsfrmn-chart-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 900px) {
-  .gsfrm-free .gsfrmn-stat-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 560px) {
-  .gsfrm-free .gsfrmn-stat-grid {
-    grid-template-columns: 1fr;
   }
 }
 

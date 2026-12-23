@@ -265,6 +265,52 @@ class GS_FORMNTR_Feed_Store
     }
 
     /**
+     * Fetch one page of feeds, lowest feed ID first.
+     *
+     * @since 2.1.0
+     * @param int $limit  Number of feeds to return.
+     * @param int $offset Number of feeds to skip.
+     * @return array[] Normalised feed rows (each with 'data').
+     */
+    public static function get_page($limit, $offset = 0)
+    {
+        if (!self::tables_ready()) {
+            return array();
+        }
+
+        $limit  = max(1, (int) $limit);
+        $offset = max(0, (int) $offset);
+
+        global $wpdb;
+        $table = self::table();
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- bounded custom table read; values are bound via %d and $table is $wpdb->prefix plus a hard-coded literal.
+        $rows = $wpdb->get_results(
+            $wpdb->prepare("SELECT * FROM {$table} ORDER BY id ASC LIMIT %d OFFSET %d", $limit, $offset),
+            ARRAY_A
+        );
+
+        return self::attach_data(array_map(array(__CLASS__, 'normalise_row'), (array) $rows));
+    }
+
+    /**
+     * Count all feeds on the site.
+     *
+     * @since 2.1.0
+     * @return int
+     */
+    public static function count_all()
+    {
+        if (!self::tables_ready()) {
+            return 0;
+        }
+
+        global $wpdb;
+        $table = self::table();
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- count from the custom table; $table is $wpdb->prefix plus a hard-coded literal.
+        return (int) $wpdb->get_var("SELECT COUNT(*) FROM {$table}");
+    }
+
+    /**
      * The decoded feed_data array for one feed id.
      *
      * @since 2.1.0
@@ -287,7 +333,44 @@ class GS_FORMNTR_Feed_Store
             return array();
         }
         $data = json_decode($json, true);
-        return is_array($data) ? $data : array();
+        return is_array($data) ? self::normalise_data($data) : array();
+    }
+
+    /**
+     * Normalize Pro feed sheet settings to the Free plugin's flat data keys.
+     *
+     * @since 2.0.3
+     * @param array $data Feed data.
+     * @return array
+     */
+    public static function normalise_data(array $data)
+    {
+        $settings = array();
+        foreach (array('gs_settings', 'pro_settings') as $settings_key) {
+            if (isset($data[$settings_key]) && is_array($data[$settings_key])) {
+                $settings = array_merge($settings, $data[$settings_key]);
+            }
+        }
+
+        $key_map = array(
+            'sheet-id'       => 'sheet_id',
+            'tab-id'         => 'tab_id',
+            'sheet-name'     => 'sheet_name',
+            'sheet-tab-name' => 'tab_name',
+        );
+        foreach ($key_map as $source_key => $target_key) {
+            if (!isset($data[$target_key]) || !is_scalar($data[$target_key]) || '' === trim((string) $data[$target_key])) {
+                foreach (array($data, $settings) as $source) {
+                    if (isset($source[$source_key]) && is_scalar($source[$source_key]) && '' !== trim((string) $source[$source_key])) {
+                        $data[$target_key] = $source[$source_key];
+                        break;
+                    }
+                }
+            }
+        }
+
+        unset($data['gs_settings'], $data['pro_settings']);
+        return $data;
     }
 
     /**
@@ -394,7 +477,7 @@ class GS_FORMNTR_Feed_Store
         $id         = (int) $feed['id'];
         $now        = current_time('mysql');
         $meta_table = self::meta_table();
-        $json       = wp_json_encode(array_merge(self::get_data($id), $data));
+        $json       = wp_json_encode(self::normalise_data(array_merge(self::get_data($id), $data)));
 
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- existence check before upsert; value bound via %d, $meta_table is $wpdb->prefix + a hard-coded literal (identifiers cannot use prepare()).
         $exists = $wpdb->get_var(
@@ -521,7 +604,7 @@ class GS_FORMNTR_Feed_Store
         $map = array();
         foreach ((array) $rows as $r) {
             $decoded = json_decode($r['feed_data'], true);
-            $map[(int) $r['feed_id']] = is_array($decoded) ? $decoded : array();
+            $map[(int) $r['feed_id']] = is_array($decoded) ? self::normalise_data($decoded) : array();
         }
 
         foreach ($feeds as &$feed) {

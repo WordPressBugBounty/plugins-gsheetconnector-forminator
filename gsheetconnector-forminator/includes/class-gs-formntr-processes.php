@@ -284,7 +284,7 @@ class GS_Formntr_Processes
         wp_send_json_success();
     }
 
-   
+
 
     /**
      * AJAX function - Permanently dismiss a notification bar 
@@ -447,7 +447,7 @@ class GS_Formntr_Processes
             wp_send_json_success(__('Feed added successfully.', 'gsheetconnector-forminator'));
         } catch (Exception $e) {
             GS_FORMNTR_Free_Utility::frmgs_debug_log($e->getMessage());
-            wp_send_json_error(__('Something went wrong. Please try again.', 'gsheetconnector-forminator'));
+            // wp_send_json_error(__('Something went wrong. Please try again.', 'gsheetconnector-forminator'));
         }
     }
 
@@ -579,9 +579,19 @@ class GS_Formntr_Processes
             ));
         }
 
-        if (! GS_FORMNTR_Feed_Store::get($feed_id)) {
+        $feed = GS_FORMNTR_Feed_Store::get($feed_id);
+        if (! $feed) {
             wp_send_json_error(array(
                 'message' => __('Feed not found', 'gsheetconnector-forminator')
+            ));
+        }
+
+        $feed_data = isset($feed['data']) && is_array($feed['data']) ? $feed['data'] : array();
+        $sheet_id = isset($feed_data['sheet_id']) ? trim((string) $feed_data['sheet_id']) : '';
+        $tab_id   = isset($feed_data['tab_id']) ? trim((string) $feed_data['tab_id']) : '';
+        if (1 === $status && ('' === $sheet_id || '' === $tab_id)) {
+            wp_send_json_error(array(
+                'message' => __('This feed is not connected to a Google Sheet. Connect it before enabling sync.', 'gsheetconnector-forminator')
             ));
         }
 

@@ -176,6 +176,13 @@ class GS_FORMNTR_Global_Notices
             GS_FORMNTR_VERSION
         );
 
+        wp_enqueue_style(
+            'gs-formntr-responsive',
+            GS_FORMNTR_URL . 'assets/css/responsive.css',
+            array(),
+            GS_FORMNTR_VERSION
+        );
+
         wp_enqueue_script(
             'gsfrmng-global-notices',
             GS_FORMNTR_URL . 'assets/js/gsfrmng-notices.js',

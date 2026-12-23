@@ -4,9 +4,9 @@ Donate link: https://www.paypal.me/WesternDeal
 Author URL: https://www.gsheetconnector.com/
 Tags: forminator, forminator google sheet, forminator forms google sheet, google sheet forminator, wordpress google sheet
 Requires at least: 5.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,13 @@ Enjoy!
 [FREE VERSIONS CAN BE DOWNLOADED FROM HERE](https://profiles.wordpress.org/westerndeal/#content-plugins)
 
 == Changelog ==
+
+
+= 2.0.3 (23-12-2026) =
+- Added: Feed import/export functionality.
+- Added: Pagination to the Connected Feeds table.
+- Added: Feed status control. If no sheet is connected, the toggle remains off, and a popup message is displayed.
+- Added: Webhook functionality to send form submissions to Make, Slack, and Zapier.
 
 = 2.0.2 (01-12-2026) =
 - Added: Multisite and multilingual support, dashboard pie chart, GDPR Privacy Policy content, "Freeze" column, global notifications, and last connected email ID.

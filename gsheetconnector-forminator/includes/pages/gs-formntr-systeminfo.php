@@ -44,7 +44,7 @@ $formtr_gs_tools_service = new GS_FORMNTR_Init();
     $theme_data = wp_get_theme();
     $theme_name_version = $theme_data->get('Name') . ' ' . $theme_data->get('Version');
     $parent_theme = $theme_data->get('Template');
-
+    $has_logs = '';
     if (!empty($parent_theme)) {
         $parent_theme_data = wp_get_theme($parent_theme);
         $parent_theme_name_version = $parent_theme_data->get('Name') . ' ' . $parent_theme_data->get('Version');

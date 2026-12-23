@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector for Forminator Forms\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 17:58+0530\n"
-"PO-Revision-Date: 2026-11-27 21:25+0530\n"
+"POT-Creation-Date: 2026-12-22 22:57+0530\n"
+"PO-Revision-Date: 2026-12-22 23:13+0530\n"
 "Last-Translator: POForge <noreply@poforge.com>\n"
 "Language-Team: ar <noreply@poforge.com>\n"
 "Language: ar\n"
@@ -13,6 +13,61 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && "
 "n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 "X-Generator: Poedit 3.9\n"
+
+msgid "Select Forminator Form"
+msgstr "اختر نموذج Forminator"
+
+msgid "Send Forminator form data to external services with webhooks."
+msgstr "أرسل بيانات نموذج Forminator إلى خدمات خارجية باستخدام webhooks."
+
+msgid "Upload a GSheetConnector for Forminator Forms feed file to import."
+msgstr "قم بتحميل ملف GSheetConnector لنموذج Forminator لاستيراده."
+
+msgid "Feed list pages"
+msgstr "صفحات قائمة الموجز"
+
+msgid "Configure webhook feeds to send your Forminator submissions"
+msgstr "قم بتكوين تغذيات webhook لإرسال تقديمات Forminator الخاصة بك"
+
+msgid ""
+"Create a webhook by entering a webhook name and selecting the Forminator form you "
+"want to connect."
+msgstr ""
+"أنشئ webhook من خلال إدخال اسم webhook واختيار نموذج Forminator الذي تريد الاتصال "
+"به."
+
+msgid "Forminator Form"
+msgstr "نموذج Forminator"
+
+msgid "Street Address"
+msgstr "عنوان الشارع"
+
+msgid "Address Line"
+msgstr "خط العنوان"
+
+msgid "City"
+msgstr "المدينة"
+
+msgid "State"
+msgstr "الولاية"
+
+msgid "ZIP / Postal Code"
+msgstr "الرمز البريدي / الرمز البريدي"
+
+msgid "Prefix"
+msgstr "البادئة"
+
+msgid "First Name"
+msgstr "الاسم الأول"
+
+msgid "Middle Name"
+msgstr "الاسم الأوسط"
+
+msgid "Last Name"
+msgstr "الاسم الأخير"
+
+msgid "Please enter a Webhook name and select a Forminator form."
+msgstr "يرجى إدخال اسم Webhook واختيار نموذج Forminator."
 
 msgid "Hey %1$s"
 msgstr "مرحبًا %1$s"
@@ -76,8 +131,8 @@ msgstr "إجمالي الإدخالات"
 msgid "New Today"
 msgstr "جديد اليوم"
 
-msgid "Entries Dashboard"
-msgstr "لوحة تحكم المدخلات"
+msgid "Submissions Dashboard"
+msgstr "لوحة تحكم التقديمات"
 
 msgid "Form"
 msgstr "نموذج"
@@ -88,11 +143,11 @@ msgstr "جميع النماذج (%s)"
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
 
-msgid "Entries Over Time (Last %d Days)"
-msgstr "المدخلات على مر الزمن (آخر %d يوم)"
+msgid "Submissions Over Time (Last %d Days)"
+msgstr "التقديمات على مدار الوقت (آخر %d يومًا)"
 
-msgid "Entries by Form"
-msgstr "الإدخالات حسب النموذج"
+msgid "Submissions by Form"
+msgstr "التقديمات حسب النموذج"
 
 msgid "View All Entries"
 msgstr "عرض جميع المدخلات"
@@ -305,22 +360,6 @@ msgstr "تعذر تحميل معاينة النموذج."
 msgid "Select"
 msgstr "اختر"
 
-msgid "Not connected"
-msgstr "غير متصل"
-
-msgid "No Form Feeds Created Yet"
-msgstr "لم يتم إنشاء أي موجزات نموذج بعد"
-
-msgid ""
-"Connect your form to Google Sheets to automatically sync submissions in real "
-"time. Create a feed to start sending data to your spreadsheet."
-msgstr ""
-"اربط النموذج الخاص بك بـ Google Sheets لمزامنة عمليات الإرسال تلقائيًا في الوقت "
-"الفعلي. أنشئ موجزًا لبدء إرسال البيانات إلى جدول البيانات الخاص بك."
-
-msgid "Create Feed"
-msgstr "إنشاء Feed"
-
 msgid "Error log table not found."
 msgstr "لم يتم العثور على جدول سجل الأخطاء."
 
@@ -335,9 +374,6 @@ msgstr "توجد تغذية بهذا الاسم بالفعل لهذا النمو
 
 msgid "Feed added successfully."
 msgstr "تمت إضافة التغذية بنجاح."
-
-msgid "Something went wrong. Please try again."
-msgstr "حدث خطأ ما. يُرجى المحاولة مرة أخرى."
 
 msgid "Invalid security token"
 msgstr "رمز الأمان غير صالح"
@@ -366,6 +402,10 @@ msgstr "تم حذف التغذية بنجاح"
 msgid "You do not have permission to change feed status."
 msgstr "ليس لديك إذن لتغيير حالة التغذية."
 
+msgid ""
+"This feed is not connected to a Google Sheet. Connect it before enabling sync."
+msgstr "هذه التغذية ليست متصلة بجدول بيانات Google. اتصل بها قبل تمكين المزامنة."
+
 msgid "Failed to update feed status"
 msgstr "فشل تحديث حالة التغذية"
 
@@ -380,6 +420,27 @@ msgstr "تم حفظ إعدادات بيانات Forminator بنجاح."
 
 msgid "Feed name already exists in the list, Please enter unique name of feed."
 msgstr "اسم الفيد موجود بالفعل في القائمة، يرجى إدخال اسم فريد للفيد."
+
+msgid "Not allowed."
+msgstr "غير مسموح."
+
+msgid "The form for this feed could not be found."
+msgstr "تعذر العثور على النموذج الخاص بتغذية."
+
+msgid "Invalid security token."
+msgstr "رمز الأمان غير صالح."
+
+msgid "%d feed imported."
+msgstr "%d البيانات المستوردة."
+
+msgid "%d feed skipped."
+msgstr "تم تخطي %d تغذية."
+
+msgid "The import file is invalid or could not be uploaded."
+msgstr "ملف الاستيراد غير صالح أو لم يمكن تحميله."
+
+msgid "Your fields do not match this form. Missing on the selected form: %s"
+msgstr "لا تتطابق حقولك مع هذا النموذج. مفقود في النموذج المحدد: %s"
 
 msgid "There's something wrong with your code..."
 msgstr "هناك خطأ ما في كودك..."
@@ -438,9 +499,6 @@ msgstr "إعادة تعيين"
 
 msgid "Use Existing Client/Secret Key (Auto Google API Configuration)"
 msgstr "استخدم مفتاح العميل/المفتاح السري الحالي (تكوين Google API تلقائي)"
-
-msgid "invalid"
-msgstr "غير صالح"
 
 msgid "Not Connected"
 msgstr "غير متصل"
@@ -598,14 +656,8 @@ msgstr ""
 "قم بتكوين جداول Google الخاصة بك تلقائيًا وابدأ في مزامنة تقديمات النموذج في الوقت "
 "الحقيقي."
 
-msgid "Sheet Name"
-msgstr "اسم الورقة"
-
 msgid "Create New"
 msgstr "إنشاء جديد"
-
-msgid "Sheet Tab Name"
-msgstr "اسم علامة الورقة"
 
 msgid "Fetch Sheets"
 msgstr "جلب الأوراق"
@@ -1182,9 +1234,6 @@ msgstr "تم تفعيل الإضافة بنجاح"
 msgid "Existing"
 msgstr "موجود"
 
-msgid "Auth Required"
-msgstr "المصادقة مطلوبة"
-
 msgid ""
 "You`re using GSheetConnector for Forminator Forms. To unlock more features "
 "consider "
@@ -1454,8 +1503,14 @@ msgstr "حفظ الإعدادات"
 msgid "Forminator Forms Connected with Google Sheets."
 msgstr "تم توصيل Forminator Forms مع Google Sheets."
 
+msgid "Sheet Name"
+msgstr "اسم الورقة"
+
 msgid "Sheet URL"
 msgstr "رابط الورقة"
+
+msgid "Not connected"
+msgstr "غير متصل"
 
 msgid "No Forminator Forms are connected with Google Sheets"
 msgstr "لا توجد نماذج Forminator متصلة بـ Google Sheets"
@@ -1476,9 +1531,6 @@ msgstr ""
 "في الوقت الحقيقي. يدعم WooCommerce و Easy Digital Downloads وملحقات النماذج "
 "الشائعة مثل Forminator و Gravity Forms و Elementor Forms، بالإضافة إلى 10+ "
 "تكاملات ووردبريس إضافية لإدارة البيانات بكفاءة."
-
-msgid "Loading feeds..."
-msgstr "جارٍ تحميل feeds..."
 
 msgid "Let's Connect"
 msgstr "دعنا نتواصل"
@@ -1623,6 +1675,136 @@ msgstr "مرن"
 msgid "Custom mapping"
 msgstr "تخطيط مخصص"
 
+msgid "The requested webhook could not be found."
+msgstr "لم يتم العثور على Webhook المطلوب."
+
+msgid "The form for this webhook could not be loaded."
+msgstr "لم يتمكن من تحميل النموذج لهذا webhook."
+
+msgid "Form Field"
+msgstr "حقل النموذج"
+
+msgid "Select a field"
+msgstr "اختر حقلًا"
+
+msgid "Webhook Key"
+msgstr "مفتاح Webhook"
+
+msgid "Something went wrong. Please try again."
+msgstr "حدث خطأ ما. يُرجى المحاولة مرة أخرى."
+
+msgid "Back to List"
+msgstr "العودة إلى القائمة"
+
+msgid "Edit Webhook Feed"
+msgstr "تحرير بيانات Webhook"
+
+msgid "Choose a form and set where its entries are sent."
+msgstr "اختر نموذجًا وحدد أين تُرسل إدخالاته."
+
+msgid "Documentation"
+msgstr "الوثائق"
+
+msgid "Enter the webhook name and URL to enable this webhook."
+msgstr "أدخل اسم Webhook وعنوان URL لتفعيل هذا webhook."
+
+msgid "Enable Webhook Feed"
+msgstr "تفعيل بيانات Webhook"
+
+msgid "Turn on to send form data to the webhook URL."
+msgstr "قم بالتفعيل لإرسال بيانات النموذج إلى عنوان URL الخاص بـ webhook."
+
+msgid "Webhook Name"
+msgstr "اسم Webhook"
+
+msgid "Enter webhook name"
+msgstr "أدخل اسم webhook"
+
+msgid "Please fill out this field"
+msgstr "يرجى ملء هذا الحقل"
+
+msgid "Webhook URL"
+msgstr "عنوان URL لـ Webhook"
+
+msgid "Method"
+msgstr "طريقة"
+
+msgid "Form Field Mapping"
+msgstr "تعيين حقول النموذج"
+
+msgid "Match each form field with the key your webhook expects."
+msgstr "قم بمطابقة كل حقل من حقول النموذج مع المفتاح الذي يتوقعه الويب هوك."
+
+msgid "Maps to"
+msgstr "يماثل"
+
+msgid "Format"
+msgstr "تنسيق"
+
+msgid "JSON"
+msgstr "JSON"
+
+msgid "WordWrap"
+msgstr "WordWrap"
+
+msgid "Webhook Notes"
+msgstr "ملاحظات Webhook"
+
+msgid "Keep your webhook URL private."
+msgstr "احفظ عنوان URL الخاص بـ Webhook خاصتك."
+
+msgid "The webhook URL must start with https://"
+msgstr "يجب أن يبدأ عنوان URL لـ Webhook بـ https://"
+
+msgid "Select a form before mapping its fields."
+msgstr "اختر نموذجًا قبل تعيين حقوله."
+
+msgid "Each webhook key should be unique."
+msgstr "يجب أن يكون كل مفتاح Webhook فريدًا."
+
+msgid ""
+"Turn on Enable Webhook, or entries will not be sent. Make sure the Webhook URL is "
+"not blank, otherwise you can not turn it on."
+msgstr ""
+"قم بتفعيل Enable Webhook، أو لن يتم إرسال الإدخالات. تأكد من أن عنوان URL لـ "
+"Webhook ليس فارغًا، وإلا لن تتمكن من تفعيله."
+
+msgid "JSON:"
+msgstr "JSON:"
+
+msgid ""
+"Sends the entry as structured data in JSON format. Use it for automation tools "
+"and CRM platforms. Do not use WordWrap with these, because the data will be sent "
+"blank."
+msgstr ""
+"يرسل الإدخال كبيانات منظمة بتنسيق JSON. استخدمها لأدوات الأتمتة ومنصات CRM. لا "
+"تستخدم WordWrap مع هذه، لأن البيانات ستُرسل فارغة."
+
+msgid "WordWrap:"
+msgstr "WordWrap:"
+
+msgid ""
+"Breaks long text into shorter lines, so it is easier to read. Use it for text "
+"messages in messaging platforms."
+msgstr ""
+"يقوم بتقسيم النص الطويل إلى أسطر أقصر، مما يجعله أسهل في القراءة. استخدمه لرسائل "
+"النص في منصات المراسلة."
+
+msgid "To Test:"
+msgstr "للاختبار:"
+
+msgid "Paste a URL from %s, then submit the form."
+msgstr "الصق عنوان URL من %s، ثم قدم النموذج."
+
+msgid "Sending..."
+msgstr "يتم الإرسال..."
+
+msgid "Send Test Data"
+msgstr "إرسال بيانات اختبار"
+
+msgid "Saving..."
+msgstr "جاري الحفظ..."
+
 msgid ""
 "Manage the notices displayed on your connected forms and your website’s Privacy "
 "Policy page. Customize the messages to explain how submitted information may be "
@@ -1720,6 +1902,9 @@ msgstr "أذونات الدور"
 msgid "Version Control"
 msgstr "تحكم في الإصدار"
 
+msgid "Webhooks"
+msgstr "Webhooks"
+
 msgid "Plugin Preferences"
 msgstr "تفضيلات الإضافة"
 
@@ -1815,6 +2000,24 @@ msgstr "+ إضافة تغذية نموذج"
 msgid "- Close Form Feed"
 msgstr "- إغلاق ربط النموذج"
 
+msgid "Import"
+msgstr "استيراد"
+
+msgid "Import Feed"
+msgstr "استيراد البيانات"
+
+msgid "Select Form"
+msgstr "اختر النموذج"
+
+msgid "Select the form to import this feed into."
+msgstr "اختر النموذج لاستيراد هذه التغذية إليه."
+
+msgid "Upload JSON File"
+msgstr "تحميل ملف JSON"
+
+msgid "Click to select your .json file"
+msgstr "انقر لتحديد ملف .json الخاص بك"
+
 msgid "Create Sheet Sync Feeds"
 msgstr "إنشاء Sheet Sync Feeds"
 
@@ -1825,12 +2028,6 @@ msgstr ""
 "اختر نموذجًا وأعطِ تغذيتك اسمًا لبدء مزامنة إرسال النماذج مع Google Sheets في الوقت "
 "الفعلي."
 
-msgid "Please fill out this field"
-msgstr "يرجى ملء هذا الحقل"
-
-msgid "Select Form"
-msgstr "اختر النموذج"
-
 msgid "Actions"
 msgstr "الإجراءات"
 
@@ -1840,6 +2037,9 @@ msgstr "تم الاتصال بـ Spreadsheet"
 msgid "Status"
 msgstr "الحالة"
 
+msgid "Export Feed"
+msgstr "تصدير البيانات"
+
 msgid "Enable or disable Google Sheet sync for this feed"
 msgstr "تمكين أو تعطيل مزامنة Google Sheet لهذه التغذية"
 
@@ -1848,6 +2048,30 @@ msgstr "هل أنت متأكد أنك تريد حذف هذه التغذية"
 
 msgid "Delete"
 msgstr "حذف"
+
+msgid "&laquo; Previous"
+msgstr "&laquo; السابق"
+
+msgid "Next &raquo;"
+msgstr "التالي &raquo;"
+
+msgid "Google Sheet Connection Required"
+msgstr "مطلوب اتصال Google Sheet"
+
+msgid "Connect this feed to a Google Sheet before changing its status to enabled."
+msgstr "قم بتوصيل هذه التغذية بجدول Google Sheets قبل تغيير حالتها إلى مفعل."
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Connect Feed"
+msgstr "توصيل التغذية"
+
+msgid "Unable to import feed. Please try again."
+msgstr "تعذر استيراد التغذية. يرجى المحاولة مرة أخرى."
+
+msgid "Unable to export feed. Please try again."
+msgstr "تعذر تصدير التغذية. يرجى المحاولة مرة أخرى."
 
 msgid "Google Sheets Integration for Forminator Forms"
 msgstr "تكامل Google Sheets مع Forminator Forms"
@@ -2315,5 +2539,133 @@ msgstr "ملف"
 msgid "No debug logs found"
 msgstr "لم يتم العثور على سجلات تصحيح الأخطاء"
 
+msgid "Webhook Feed deleted successfully."
+msgstr "تم حذف تغذية الويب هوك بنجاح."
+
+msgid "Webhooks Integrations"
+msgstr "تكاملات Webhooks"
+
+msgid "+ Add Webhook Feed"
+msgstr "+ أضف تغذية ويب هوك"
+
+msgid "- Close"
+msgstr "- أغلق"
+
+msgid "Enter Webhook Name"
+msgstr "أدخل اسم Webhook"
+
+msgid "Please select this field"
+msgstr "يرجى اختيار هذا الحقل"
+
+msgid "No webhooks found."
+msgstr "لم يتم العثور على webhooks."
+
+msgid "URL not set"
+msgstr "لم يتم تعيين عنوان URL"
+
+msgid "Set the webhook URL to enable this webhook."
+msgstr "قم بتعيين عنوان URL لـ Webhook لتفعيل هذا webhook."
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "%d webhook"
+msgstr "%d webhook"
+
+msgid "Unlock multiple webhook feeds"
+msgstr "افتح عدة تغذيات ويب هوك"
+
+msgid ""
+"The free version includes one webhook feed. Upgrade to Pro to connect more forms "
+"and send entries to multiple integrations services."
+msgstr ""
+"الإصدار المجاني يتضمن تغذية Webhook واحدة. ترقية إلى Pro لتوصيل المزيد من النماذج "
+"وإرسال الإدخالات إلى خدمات تكامل متعددة."
+
+msgid "Delete Webhook Feed"
+msgstr "احذف تغذية ويب هوك"
+
+msgid "Are you sure you want to delete this webhook Feed?"
+msgstr "هل أنت متأكد أنك تريد حذف هذه التغذية للويب هوك؟"
+
+msgid "Country"
+msgstr "البلد"
+
+msgid "You do not have permission to manage webhooks."
+msgstr "ليس لديك إذن لإدارة webhooks."
+
+msgid "Webhook feed not found."
+msgstr "لم يتم العثور على تغذية Webhook."
+
+msgid "Invalid webhook ID."
+msgstr "معرف Webhook غير صالح."
+
+msgid "The selected form could not be loaded."
+msgstr "لم يتم تحميل النموذج المحدد."
+
+msgid "Webhook Feed name and URL are required."
+msgstr "اسم تغذية الويب هوك ورابطها مطلوبان."
+
+msgid "Enter a valid public HTTPS URL."
+msgstr "أدخل عنوان URL عام صالح باستخدام HTTPS."
+
+msgid "Choose a supported webhook format."
+msgstr "اختر تنسيق Webhook مدعوم."
+
+msgid "Invalid field mapping data."
+msgstr "بيانات تعيين الحقول غير صالحة."
+
+msgid "Choose a form field and enter a webhook key for each mapping."
+msgstr "اختر حقل نموذج وأدخل مفتاح Webhook لكل تعيين."
+
+msgid "Each webhook key must be unique."
+msgstr "يجب أن يكون كل مفتاح Webhook فريدًا."
+
+msgid "Each form field can only be mapped once."
+msgstr "يمكن تعيين كل حقل نموذج مرة واحدة فقط."
+
+msgid "Add at least one form field mapping."
+msgstr "أضف على الأقل تعيين حقل نموذج واحد."
+
+msgid "The selected form does not exist."
+msgstr "النموذج المحدد غير موجود."
+
+msgid ""
+"The free version supports only one webhook feed. Upgrade to the Pro version to "
+"create multiple webhook feeds."
+msgstr ""
+"الإصدار المجاني يدعم تغذية ويب هوك واحدة فقط. قم بالترقية إلى النسخة الاحترافية "
+"لإنشاء عدة تغذيات ويب هوك."
+
+msgid "Webhook feed saved successfully."
+msgstr "تم حفظ بيانات webhook بنجاح."
+
+msgid "Webhook Feed updated successfully."
+msgstr "تم تحديث تغذية الويب هوك بنجاح."
+
+msgid "Turn on Enable Webhook Feed to send test data."
+msgstr "قم بتفعيل خيار Enable Webhook Feed لإرسال بيانات الاختبار."
+
+msgid "Sample value for %s"
+msgstr "قيمة عينة لـ %s"
+
+msgid "Test data sent successfully."
+msgstr "تم إرسال بيانات الاختبار بنجاح."
+
+msgid "Set the webhook URL before enabling this webhook."
+msgstr "حدد عنوان URL لـ Webhook قبل تفعيل هذا webhook."
+
+msgid "The webhook URL returned HTTP status %d."
+msgstr "عنوان URL لـ Webhook أعاد حالة HTTP %d."
+
 msgid "display"
 msgstr "عرض"
+
+msgid "https://www.gsheetconnector.com/forminator-forms-google-sheet-connector-pro"
+msgstr "https://www.gsheetconnector.com/forminator-forms-google-sheet-connector-pro"
+
+msgid "Send your Forminator Forms data to your Google Sheets spreadsheet."
+msgstr "أرسل بيانات Forminator Forms الخاصة بك إلى ورقة Google Sheets."
+
+msgid "https://www.gsheetconnector.com/"
+msgstr "https://www.gsheetconnector.com/"

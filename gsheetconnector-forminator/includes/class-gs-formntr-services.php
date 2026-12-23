@@ -47,6 +47,15 @@ class GS_FORMNTR_Service
 
         // add feed name
         add_action('admin_init', array($this, 'add_form_feed_name'), 10, 3);
+
+        // Export feed: normal request, because the response is a file download.
+        add_action('admin_post_gsfrmn_import_feed', array($this, 'forminator_feed_import'));
+
+        // Import feed: normal HTML form submit (page reloads after upload).
+        add_action('wp_ajax_gsfrmn_import_feed', array($this, 'forminator_feed_import'));
+
+        // Import feed: AJAX call (no page reload, returns a JSON response).
+        add_action('admin_post_gsfrmn_export_feed', array($this, 'forminator_feed_export'));
     }
 
     /**
@@ -745,6 +754,319 @@ class GS_FORMNTR_Service
                 echo esc_html($plugin_error, 'gsheetconnector-forminator');
             }
         }
+    }
+    /**
+     * EXport feed settings from an dwonload file.
+     *
+     * Verifies the nonce and the user's capability before doing anything.
+     */
+    public function forminator_feed_export()
+    {
+        if (!current_user_can('manage_options')) {
+            wp_die(esc_html__('Not allowed.', 'gsheetconnector-forminator'), '', array('response' => 403));
+        }
+        check_admin_referer('gsfrmn_export_feed');
+
+        $feed_id = isset($_GET['feed_id']) ? absint($_GET['feed_id']) : 0;
+        $feed    = $feed_id ? GS_FORMNTR_Feed_Store::get($feed_id) : null;
+        if (!$feed) {
+            wp_die(esc_html('Feed not found. ID: ' . $feed_id), '', array('response' => 404));
+        }
+
+        $form = Forminator_API::get_form($feed['form_id']);
+        if (empty($form) || is_wp_error($form)) {
+            wp_die(esc_html__('The form for this feed could not be found.', 'gsheetconnector-forminator'), '', array('response' => 404));
+        }
+
+        $feed_data   = GS_FORMNTR_Feed_Store::get_data($feed['id']);
+        $form_slugs  = $this->gsfrmn_form_field_labels($feed['form_id']);
+        $form_fields = array();
+
+        if (is_array($feed_data) && !empty($feed_data['sheet_header']) && is_array($feed_data['sheet_header'])) {
+            foreach ($feed_data['sheet_header'] as $key => $enabled) {
+                if ($enabled && in_array($this->gsfrmn_slug($key), $form_slugs, true)) {
+                    $form_fields[] = $key; // only real form fields
+                }
+            }
+        }
+
+        $out = array(
+            'plugin' => 'gsheetconnector-forminator',
+            'feeds'  => array(array(
+                'form_id'     => (int) $feed['form_id'],
+                'form_name'   => sanitize_text_field(get_the_title($feed['form_id'])),
+                'feed_name'   => $feed['feed_name'],
+                'status'      => (int) $feed['status'],
+                'form_fields' => $form_fields,
+                'contains_postdata_field' => $this->gsfrmn_form_has_postdata($form),
+                'data'        => $feed_data,
+            )),
+        );
+        while (ob_get_level()) {
+            ob_end_clean();
+        }
+        nocache_headers();
+        header('Content-Type: application/json; charset=utf-8');
+        header('Content-Disposition: attachment; filename="gsheet-feed-' . sanitize_file_name($feed['feed_name']) . '.json"');
+        echo wp_json_encode($out, JSON_PRETTY_PRINT);
+        exit;
+    }
+    /**
+     * Import feed settings from an uploaded file.
+     *
+     * Handles both the admin_post and AJAX requests.
+     * Verifies the nonce and the user's capability before doing anything.
+     */
+    public function forminator_feed_import()
+    {
+        $is_ajax = wp_doing_ajax();
+
+        if (!current_user_can('manage_options')) {
+            if ($is_ajax) {
+                wp_send_json_error(__('Not allowed.', 'gsheetconnector-forminator'), 403);
+            }
+            wp_die(esc_html__('Not allowed.', 'gsheetconnector-forminator'), '', array('response' => 403));
+        }
+        if ($is_ajax) {
+            if (!check_ajax_referer('gsfrmn_import_feed', '_wpnonce', false)) {
+                wp_send_json_error(__('Invalid security token.', 'gsheetconnector-forminator'), 403);
+            }
+        } else {
+            check_admin_referer('gsfrmn_import_feed');
+        }
+
+        $imported = 0;
+        $skipped  = 0;
+        $mismatch = array();
+        $type_mismatch = false;
+        $type_info_missing = false;
+        $form_mismatch = false;
+        $source_form_info_missing = false;
+        $form_id  = isset($_POST['gsfrmn_target_form']) ? absint($_POST['gsfrmn_target_form']) : 0;
+        $form     = $form_id ? Forminator_API::get_form($form_id) : null;
+
+        if (
+            $form && !is_wp_error($form)
+            && !empty($_FILES['gsfrmn_import_file']['tmp_name'])
+            && is_uploaded_file($_FILES['gsfrmn_import_file']['tmp_name'])
+        ) {
+            $file        = json_decode(file_get_contents($_FILES['gsfrmn_import_file']['tmp_name']), true); // phpcs:ignore
+            $form_labels = $this->gsfrmn_form_field_labels($form_id);
+            $target_has_postdata = $this->gsfrmn_form_has_postdata($form);
+
+            if (is_array($file) && !empty($file['feeds']) && is_array($file['feeds'])) {
+                foreach ($file['feeds'] as $f) {
+                    if (!is_array($f)) {
+                        $skipped++;
+                        continue;
+                    }
+
+                    $name = isset($f['feed_name']) ? sanitize_text_field($f['feed_name']) : '';
+                    if ($name === '') {
+                        $skipped++;
+                        continue;
+                    }
+
+                    $source_form_name = isset($f['form_name']) ? sanitize_text_field($f['form_name']) : '';
+                    $target_form_name = sanitize_text_field(get_the_title($form_id));
+                    // Older exports only carry form_id: resolve its title on this site as a fallback.
+                    if ($source_form_name === '' && !empty($f['form_id'])) {
+                        $source_form_name = sanitize_text_field(get_the_title(absint($f['form_id'])));
+                    }
+                    if ($source_form_name === '') {
+                        $source_form_info_missing = true;
+                        $skipped++;
+                        continue;
+                    }
+
+                    if (strcasecmp(trim($source_form_name), trim($target_form_name)) !== 0) {
+                        $form_mismatch = true;
+                        $skipped++;
+                        continue;
+                    }
+
+                    if (!array_key_exists('contains_postdata_field', $f) || !is_bool($f['contains_postdata_field'])) {
+                        $type_info_missing = true;
+                        $skipped++;
+                        continue;
+                    }
+
+                    if ($f['contains_postdata_field'] !== $target_has_postdata) {
+                        $type_mismatch = true;
+                        $skipped++;
+                        continue;
+                    }
+
+                    // the feed's fields must exist on the selected form
+                    $missing = $this->gsfrmn_missing_fields(isset($f['form_fields']) ? $f['form_fields'] : array(), $form_labels);
+                    if (!empty($missing)) {
+                        $mismatch = array_unique(array_merge($mismatch, $missing));
+                        $skipped++;
+                        continue;
+                    }
+
+                    $base = $name;
+                    $n    = 1;
+                    while (GS_FORMNTR_Feed_Store::name_exists($form_id, $name)) {
+                        $name = $base . ' (' . ++$n . ')';
+                    }
+
+                    $new_id = GS_FORMNTR_Feed_Store::create($form_id, $name);
+                    if (!$new_id) {
+                        $skipped++;
+                        continue;
+                    }
+                    if (!empty($f['data']) && is_array($f['data'])) {
+                        GS_FORMNTR_Feed_Store::save_data($new_id, $f['data']);
+                    }
+                    GS_FORMNTR_Feed_Store::set_status($new_id, !empty($f['status']));
+                    $imported++;
+                }
+            } else {
+                $skipped++;
+            }
+        } else {
+            $skipped++;
+        }
+
+        $args = array(
+            'page'            => 'formntr-gsheet-config',
+            'tab'             => 'google-sheet',
+            'gsfrmn_imported' => $imported,
+            'gsfrmn_skipped'  => $skipped,
+        );
+        if (!empty($mismatch)) {
+            $args['gsfrmn_mismatch'] = rawurlencode(implode(', ', $mismatch));
+        }
+        if ($type_mismatch) {
+            $args['gsfrmn_type_mismatch'] = 1;
+        }
+        if ($type_info_missing) {
+            $args['gsfrmn_type_info_missing'] = 1;
+        }
+        if ($form_mismatch) {
+            $args['gsfrmn_form_mismatch'] = 1;
+        }
+        if ($source_form_info_missing) {
+            $args['gsfrmn_source_form_info_missing'] = 1;
+        }
+
+        if ($is_ajax) {
+            if ($imported > 0) {
+                $message = sprintf(
+                    _n('%d feed imported.', '%d feeds imported.', $imported, 'gsheetconnector-forminator'),
+                    $imported
+                );
+                if ($skipped > 0) {
+                    $message .= ' ' . sprintf(
+                        _n('%d feed skipped.', '%d feeds skipped.', $skipped, 'gsheetconnector-forminator'),
+                        $skipped
+                    );
+                }
+                wp_send_json_success($message);
+            }
+
+            if ($form_mismatch) {
+                wp_send_json_error(__('The import file is invalid or could not be uploaded.', 'gsheetconnector-forminator'));
+            }
+            if ($source_form_info_missing) {
+                wp_send_json_error(__('The import file is invalid or could not be uploaded.', 'gsheetconnector-forminator'));
+            }
+            if ($type_mismatch) {
+                wp_send_json_error(__('The import file is invalid or could not be uploaded.', 'gsheetconnector-forminator'));
+            }
+            if ($type_info_missing) {
+                wp_send_json_error(__('The import file is invalid or could not be uploaded.', 'gsheetconnector-forminator'));
+            }
+            if (!empty($mismatch)) {
+                wp_send_json_error(sprintf(
+                    /* translators: %s: list of missing field names */
+                    __('Your fields do not match this form. Missing on the selected form: %s', 'gsheetconnector-forminator'),
+                    implode(', ', $mismatch)
+                ));
+            }
+
+            wp_send_json_error(__('The import file is invalid or could not be uploaded.', 'gsheetconnector-forminator'));
+        }
+
+        wp_safe_redirect(add_query_arg($args, admin_url('admin.php')));
+        exit;
+    }
+
+    /**
+     * Check if the form contains a Post Data field.
+     *
+     * @param object $form Form object that contains the fields.
+     * @return bool True if a "postdata" field exists, false otherwise.
+     */
+    private function gsfrmn_form_has_postdata($form)
+    {
+        if (empty($form->fields)) {
+            return false;
+        }
+
+        foreach ($form->fields as $field) {
+            $raw = isset($field->raw) ? $field->raw : array();
+            if (isset($raw['type']) && $raw['type'] === 'postdata') {
+                return true;
+            }
+        }
+
+        return false;
+    }
+    /**
+     * Convert a field label into a slug.
+     *
+     * Example: "Your Email" becomes "your_email".
+     *
+     * @param string $label Field label.
+     * @return string Slug using underscores instead of dashes.
+     */
+    private function gsfrmn_slug($label)
+    {
+        return str_replace('-', '_', sanitize_title((string) $label));
+    }
+
+    // names (slugs) of the fields that exist on the selected form,
+    // built exactly like the "Select Fields to Sync" screen does
+    private function gsfrmn_form_field_labels($form_id)
+    {
+        $slugs = array();
+        $form  = Forminator_API::get_form($form_id);
+        if (empty($form) || is_wp_error($form) || empty($form->fields)) {
+            return $slugs;
+        }
+        foreach ($form->fields as $field) {
+            $raw = isset($field->raw) ? $field->raw : array();
+            if (isset($raw['type']) && $raw['type'] === 'address') {
+                $slugs[] = $this->gsfrmn_slug('Address');
+            } elseif (!empty($raw['field_label'])) {
+                $slugs[] = $this->gsfrmn_slug($raw['field_label']);
+            }
+        }
+        return $slugs;
+    }
+
+    /**
+     * Find feed fields that no longer exist in the form.
+     *
+     * Useful to warn the user when a field was renamed or deleted
+     * after the feed was created.
+     *
+     * @param array $feed_fields Field labels saved in the feed.
+     * @param array $form_slugs  Slugs of the fields currently in the form.
+     * @return array Missing fields, formatted as "Label (slug)".
+     */
+    private function gsfrmn_missing_fields($feed_form_fields, $form_slugs)
+    {
+        $missing = array();
+        foreach ((array) $feed_form_fields as $key) {
+            $slug = $this->gsfrmn_slug($key);
+            if ($slug !== '' && !in_array($slug, $form_slugs, true)) {
+                $missing[] = $key . ' (' . $slug . ')';
+            }
+        }
+        return $missing;
     }
 }
 

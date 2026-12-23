@@ -6,7 +6,7 @@
  * Description: Send your Forminator Forms data to your Google Sheets spreadsheet.
  * Author: GSheetConnector
  * Author URI: https://www.gsheetconnector.com/
- * Version: 2.0.2
+ * Version: 2.0.3
  * Text Domain: gsheetconnector-forminator
  * License: GPLv2
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -22,8 +22,8 @@ if (GS_FORMNTR_Init::gscfrmn_is_pugin_active('GS_FORMNTR_Init_PRO')) {
     return;
 }
 
-define('GS_FORMNTR_VERSION', '2.0.2');
-define('GS_FORMNTR_DB_VERSION', '2.0.2');
+define('GS_FORMNTR_VERSION', '2.0.3');
+define('GS_FORMNTR_DB_VERSION', '2.0.3');
 define('GS_FORMNTR_ROOT', dirname(__FILE__));
 define('GS_FORMNTR_URL', plugins_url('/', __FILE__));
 define('GS_FORMNTR_BASE_FILE', basename(dirname(__FILE__)) . '/gsheetconnector-forminator.php');
@@ -137,6 +137,12 @@ if (!class_exists('GS_FORMNTR_Service')) {
     include_once(GS_FORMNTR_PATH . 'includes/class-gs-formntr-services.php');
 }
 
+// Webhook feeds (storage, AJAX handlers, sending on form submission)
+if (!class_exists('GS_FORMNTR_Webhook')) {
+    include_once(GS_FORMNTR_PATH . 'includes/webhook/class-gs-formntr-webhook.php');
+}
+GS_FORMNTR_Webhook::instance();
+
 // Remember the last connected Google account email (survives disconnects)
 GS_FORMNTR_Free_Utility::register_last_email_hooks();
 
@@ -191,6 +197,7 @@ class GS_FORMNTR_Init
 
         // load the js and css files
         add_action('init', array($this, 'load_css_and_js_files'));
+        add_filter('admin_body_class', array($this, 'add_responsive_body_class'));
 
         // load the classes
         add_action('init', array($this, 'load_all_classes'));
@@ -405,6 +412,22 @@ class GS_FORMNTR_Init
     }
 
     /**
+     * Scope global admin layout adjustments to this plugin's settings page.
+     *
+     * @param string $classes Admin body classes.
+     * @return string
+     */
+    public function add_responsive_body_class($classes)
+    {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Reading the page slug only.
+        if (isset($_GET['page']) && sanitize_text_field(wp_unslash($_GET['page'])) === 'formntr-gsheet-config') {
+            $classes .= ' gs-formntr-responsive';
+        }
+
+        return $classes;
+    }
+
+    /**
      * Enqueue CSS files
      * @since 1.0.15
      */
@@ -463,7 +486,7 @@ class GS_FORMNTR_Init
                 'gs-formntr-pro-feature',
                 GS_FORMNTR_URL . 'assets/css/pro-feature.css',
                 array(),
-                GS_FORMNTR_VERSION,
+                file_exists(GS_FORMNTR_ROOT . '/assets/css/pro-feature.css') ? filemtime(GS_FORMNTR_ROOT . '/assets/css/pro-feature.css') : GS_FORMNTR_VERSION,
                 'all'
             );
 

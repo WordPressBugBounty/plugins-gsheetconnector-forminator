@@ -60,21 +60,112 @@ if (!empty($authenticated) && $per == "valid") {
 <?php
 }
 
-if ($show_setting == 1) { ?>
+if ($show_setting == 1) {
+    // phpcs:disable WordPress.Security.NonceVerification
+    $gsfrmn_imported = isset($_GET['gsfrmn_imported']) ? absint($_GET['gsfrmn_imported']) : null;
+    $gsfrmn_skipped  = isset($_GET['gsfrmn_skipped']) ? absint($_GET['gsfrmn_skipped']) : 0;
+    $gsfrmn_mismatch = !empty($_GET['gsfrmn_mismatch']) ? sanitize_text_field(wp_unslash($_GET['gsfrmn_mismatch'])) : '';
+    $gsfrmn_type_mismatch = !empty($_GET['gsfrmn_type_mismatch']) ? absint($_GET['gsfrmn_type_mismatch']) : 0;
+    $gsfrmn_type_info_missing = !empty($_GET['gsfrmn_type_info_missing']) ? absint($_GET['gsfrmn_type_info_missing']) : 0;
+    $gsfrmn_form_mismatch = !empty($_GET['gsfrmn_form_mismatch']) ? absint($_GET['gsfrmn_form_mismatch']) : 0;
+    $gsfrmn_source_form_info_missing = !empty($_GET['gsfrmn_source_form_info_missing']) ? absint($_GET['gsfrmn_source_form_info_missing']) : 0;
+    // phpcs:enable WordPress.Security.NonceVerification
 
-    <div class="feed-error-message gsc-msg gsc-error d-none d-block fw-400 text-dark text-center pt-10 pb-10"></div>
-    <div class="feed-success-message gsc-msg gsc-success d-none d-block fw-400 text-dark text-center pt-10 pb-10"></div>
+    $gsfrmn_import_error = '';
+    $gsfrmn_import_success = '';
+    if ($gsfrmn_form_mismatch) {
+        $gsfrmn_import_error = __('The import file is invalid or could not be uploaded.', 'gsheetconnector-forminator');
+    } elseif ($gsfrmn_source_form_info_missing) {
+        $gsfrmn_import_error = __('The import file is invalid or could not be uploaded.', 'gsheetconnector-forminator');
+    } elseif ($gsfrmn_type_mismatch) {
+        $gsfrmn_import_error = __('The import file is invalid or could not be uploaded.', 'gsheetconnector-forminator');
+    } elseif ($gsfrmn_type_info_missing) {
+        $gsfrmn_import_error = __('The import file is invalid or could not be uploaded.', 'gsheetconnector-forminator');
+    } elseif ($gsfrmn_mismatch !== '') {
+        $gsfrmn_import_error = sprintf(
+            /* translators: %s: list of missing field names */
+            __('Your fields do not match this form. Missing on the selected form: %s', 'gsheetconnector-forminator'),
+            $gsfrmn_mismatch
+        );
+    } elseif ($gsfrmn_imported !== null) {
+        $gsfrmn_import_success = sprintf(
+            _n('%d feed imported.', '%d feeds imported.', $gsfrmn_imported, 'gsheetconnector-forminator'),
+            $gsfrmn_imported
+        );
+        if ($gsfrmn_skipped > 0) {
+            $gsfrmn_import_success .= ' ' . sprintf(
+                _n('%d feed skipped.', '%d feeds skipped.', $gsfrmn_skipped, 'gsheetconnector-forminator'),
+                $gsfrmn_skipped
+            );
+        }
+    }
+?>
+
+    <div class="feed-error-message gsc-msg gsc-error fw-400 text-dark text-center pt-10 pb-10" role="alert" style="<?php echo '' === $gsfrmn_import_error ? 'display:none' : ''; ?>"><?php echo esc_html($gsfrmn_import_error); ?></div>
+    <div class="feed-success-message gsc-msg gsc-success fw-400 text-dark text-center pt-10 pb-10" role="status" style="<?php echo '' === $gsfrmn_import_success ? 'display:none' : ''; ?>"><?php echo esc_html($gsfrmn_import_success); ?></div>
     <div class="formntr-main">
         <div class="heading mt-0"> <?php echo esc_html(__('Sheet Sync Feeds', 'gsheetconnector-forminator')); ?></div>
         <p><?php echo esc_html(__("Create, connect, manage, and monitor how your form submissions are automatically synced to Google Sheets in real time.", 'gsheetconnector-forminator')); ?>
         <div class="formntr-row">
             <div>
-                <button class="btn btn-primary formntr-btn mt-20" id="add-new-feed">
+                <button class="btn btn-primary formntr-btn mt-20 mr-5" id="add-new-feed">
                     <?php echo esc_html__('+ Add Form Feed', 'gsheetconnector-forminator'); ?>
                 </button>
-                <button class="btn btn-primary formntr-close-btn mt-20" id="close-feed" style="display:none">
+                <button class="btn btn-primary formntr-close-btn mt-20 mr-5" id="close-feed" style="display:none">
                     <?php echo esc_html__('- Close Form Feed', 'gsheetconnector-forminator'); ?>
                 </button>
+                <button type="button" class="btn formntr-btn mt-20 import-form-feed-table" id="gsfrmn-open-import">
+                    <svg xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle;overflow: hidden;" version="1.1" viewBox="0 0 1024 1024">
+                        <path fill="currentcolor" d="M854.4 661.312a32 32 0 0 1 31.68 27.648l0.32 4.352v128c0 39.168-30.208 71.296-68.544 74.432l-6.144 0.256h-598.4a74.688 74.688 0 0 1-74.368-68.544l-0.256-6.144v-128a32 32 0 0 1 63.68-4.352l0.32 4.352v128c0 5.12 3.456 9.28 8.192 10.432l2.432 0.256h598.4a10.688 10.688 0 0 0 10.368-8.192l0.32-2.496v-128a32 32 0 0 1 32-32zM512 128c17.664 0 32 16.768 32 37.376v434.56l183.744-183.68 3.264-2.88a32 32 0 0 1 41.984 48.128L535.04 699.52l-3.2 2.88a32 32 0 0 1-42.048-2.88L251.776 461.44l-2.88-3.264a32 32 0 0 1 2.88-41.984l3.2-2.88a32 32 0 0 1 42.048 2.88L480 599.296v-433.92C480 144.768 494.336 128 512 128z" />
+                    </svg>
+                    <?php echo esc_html__('Import', 'gsheetconnector-forminator'); ?>
+                </button>
+                <!-- Import popup: choose target form + file -->
+                <div id="gsfrmn-import-popup" class="frmntr-popup-overlay d-none">
+                    <div class="frmntr-popup text-center">
+                        <div class="gsc-modal-title"><?php echo esc_html__('Import Feed', 'gsheetconnector-forminator'); ?></div>
+                        <p class="gsfrmnp-modal-text mb-15"><?php esc_html_e('Upload a GSheetConnector for Forminator Forms feed file to import.', 'gsheetconnector-forminator'); ?></p>
+                        <form method="post" enctype="multipart/form-data" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+                            <input type="hidden" name="action" value="gsfrmn_import_feed">
+                            <?php wp_nonce_field('gsfrmn_import_feed'); ?>
+                            <select name="gsfrmn_target_form" class="form-control w-100" required>
+                                <option value=""><?php echo esc_html__('Select Form', 'gsheetconnector-forminator'); ?></option>
+                                <?php if (!empty($forms)) : foreach ($forms as $gsfrmn_form) : ?>
+                                        <option value="<?php echo esc_attr($gsfrmn_form->ID); ?>"><?php echo esc_html($gsfrmn_form->post_title); ?></option>
+                                <?php endforeach;
+                                endif; ?>
+                            </select>
+                            <small class="gsc-upload-help text-left">
+                                <?php echo esc_html__('Select the form to import this feed into.', 'gsheetconnector-forminator'); ?>
+                            </small>
+                            <input type="file" id="gsfrmn_import_file" name="gsfrmn_import_file" accept=".json,application/json" class="d-none" required>
+                            <label name="gsfrmn_import_file" for="gsfrmn_import_file"
+                                class="gsc-upload-box justify-center mt-20" accept=".json,application/json">
+                                <span class="gsc-upload-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+                                        <path d="M12 16V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                                        <path d="M8 8L12 4L16 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M4 16V18C4 19.1046 4.89543 20 6 20H18C19.1046 20 20 19.1046 20 18V16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                                    </svg>
+                                </span>
+
+                                <div class="gsc-upload-text">
+                                    <strong><?php echo esc_html__('Upload JSON File', 'gsheetconnector-forminator'); ?></strong>
+                                    <span><?php echo esc_html__('Click to select your .json file', 'gsheetconnector-forminator'); ?></span>
+                                </div>
+                            </label>
+                            <div id="gsfrmn-import-msg" class="gsc-msg fw-400 text-dark text-center pt-10 pb-10 mt-15 d-none" role="alert" aria-live="polite"></div>
+                            <div class="popup-actions d-flex justify-center gap-10 mt-20">
+                                <button type="button" class="btn deactivate-btn gsfrmn-popup-close"><?php echo esc_html__('Cancel', 'gsheetconnector-forminator'); ?></button>
+                                <button type="submit" id="gsfrmn-import-submit" class="btn btn-primary text-decoration-none">
+
+                                    <?php echo esc_html__('Import', 'gsheetconnector-forminator'); ?>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
             </div>
             <div class="formntr-pro-feed shadow-box mt-50 p-30">
                 <div class="heading mt-0"> <?php echo esc_html(__('Create Sheet Sync Feeds', 'gsheetconnector-forminator')); ?></div>
@@ -133,14 +224,14 @@ if ($show_setting == 1) { ?>
 
 
     <?php
-    $feedList = GS_FORMNTR_Feed_Store::all();
+    $feeds_per_page = 10;
+    $current_page = isset($_GET['feed_page']) ? max(1, absint($_GET['feed_page'])) : 1;
+    $total_feeds = GS_FORMNTR_Feed_Store::count_all();
+    $total_pages = (int) ceil($total_feeds / $feeds_per_page);
+    $current_page = min($current_page, max(1, $total_pages));
+    $feedList = GS_FORMNTR_Feed_Store::get_page($feeds_per_page, ($current_page - 1) * $feeds_per_page);
     if (!empty($feedList)) {
-
-
-
-
     ?>
-
         <div class="formntr-forminatorform-feeds-list form-feed-table-common mt-30">
             <table id="gsc-forminatorformformtable" class="full-table">
                 <tr class="pt-30">
@@ -168,6 +259,7 @@ if ($show_setting == 1) { ?>
                     $sheet_name   = isset($get_feed_sheet['sheet_name']) ? $get_feed_sheet['sheet_name'] : '';
                     $tab_id   = isset($get_feed_sheet['tab_id']) ? $get_feed_sheet['tab_id'] : '';
                     $tab_name   = isset($get_feed_sheet['tab_name']) ? $get_feed_sheet['tab_name'] : '';
+                    $sheet_connected = trim((string) $sheet_id) !== '' && trim((string) $tab_id) !== '';
 
 
                     $get_feed_status = isset($fl['status']) ? (int) $fl['status'] : 1;
@@ -180,7 +272,7 @@ if ($show_setting == 1) { ?>
                         $format = get_option('date_format') . ' ' . get_option('time_format');
 
                         // Format the raw value directly — no timezone conversion
-                        $created_display = date($format, strtotime($created_raw));// phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date
+                        $created_display = date($format, strtotime($created_raw)); // phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date
 
                         // Get the timezone name label only (does not affect the time shown above)
                         $tz_string = get_option('timezone_string');
@@ -251,16 +343,24 @@ if ($show_setting == 1) { ?>
                             <a href="<?php echo esc_html($feed_url); ?>">
                                 <i class="fa-regular fa-pen-to-square"></i>
                             </a>
+                            <a class="icon export-feed" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=gsfrmn_export_feed&feed_id=' . (int) $feed_id), 'gsfrmn_export_feed')); ?>"
+                                hover-tooltip="<?php echo esc_attr__('Export Feed', 'gsheetconnector-forminator'); ?>"
+                                aria-label="<?php echo esc_attr__('Export Feed', 'gsheetconnector-forminator'); ?>">
+                                <svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1024 1024">
+                                    <path fill="currentcolor" d="M854.4 661.312a32 32 0 0 1 31.68 27.648l0.32 4.352v128c0 39.168-30.208 71.296-68.544 74.432l-6.144 0.256h-598.4a74.688 74.688 0 0 1-74.368-68.544l-0.256-6.144v-128a32 32 0 0 1 63.68-4.352l0.32 4.352v128c0 5.12 3.456 9.28 8.192 10.432l2.432 0.256h598.4a10.688 10.688 0 0 0 10.368-8.192l0.32-2.496v-128a32 32 0 0 1 32-32z m-322.688-528.64l3.264 2.88 238.08 238.08a32 32 0 0 1-42.048 48.064l-3.2-2.88L544 235.136v441.728c0 20.608-14.336 37.376-32 37.376s-32-16.768-32-37.376V235.776l-183.04 183.04a32 32 0 0 1-41.92 2.88l-3.264-2.88a32 32 0 0 1-2.88-41.984l2.88-3.2 237.952-238.08a32 32 0 0 1 41.984-2.816z" />
+                                </svg>
+                            </a>
 
                             <a href="#" data-feed-id="<?php echo esc_html($feed_id); ?>" class="delete formntr-gs-btn formntr-pro-delete-feed-btn">
                                 <i class="fa-regular fa-trash-can"></i><span class="loading-sign-delete-feed-<?php echo esc_html($feed_id); ?>" data-feed-id="<?php echo esc_html($feed_id); ?>"></span>
                             </a>
+
                         </td>
 
                         <!-- SPREADSHEET CONNECTED -->
                         <td class="pt-15 pb-15 pl-20 pr-20 text-left">
                             <?php
-                            if ($sheet_id != '' && $tab_id != '') {
+                            if ($sheet_connected) {
                                 $connected_sheet = $sheet_name . ' - ' . $tab_name;
                                 $connected_sheet_url = 'https://docs.google.com/spreadsheets/d/' . $sheet_id . '/edit?gid=' . $tab_id . '#gid=' . $tab_id;
                             ?>
@@ -287,9 +387,11 @@ if ($show_setting == 1) { ?>
                                     class="check-toggle feed-status-toggle"
                                     id="formntr_feed_status_<?php echo esc_attr($feed_id); ?>"
                                     data-feed-id="<?php echo esc_attr($feed_id); ?>"
+                                    data-sheet-connected="<?php echo $sheet_connected ? '1' : '0'; ?>"
+                                    data-feed-url="<?php echo esc_url($feed_url); ?>"
                                     value="1"
                                     aria-label="<?php esc_attr_e('Enable or disable Google Sheet sync for this feed', 'gsheetconnector-forminator'); ?>"
-                                    <?php checked((int) $get_feed_status, 1); ?>>
+                                    <?php checked($sheet_connected && (int) $get_feed_status === 1, true); ?>>
                                 <label for="formntr_feed_status_<?php echo esc_attr($feed_id); ?>" class="button-toggle"></label>
                                 <span class="feed-status-spinner"></span>
                             </div>
@@ -323,8 +425,251 @@ if ($show_setting == 1) { ?>
                     </div>
                 <?php } ?>
             </table>
+            <?php if ($total_pages > 1) : ?>
+                <nav class="gsfrmn-feed-pagination pt-20" aria-label="<?php esc_attr_e('Feed list pages', 'gsheetconnector-forminator'); ?>">
+                    <?php
+                    echo wp_kses_post(paginate_links(array(
+                        'base'      => str_replace(
+                            '999999999',
+                            '%#%',
+                            add_query_arg(
+                                array(
+                                    'page'      => 'formntr-gsheet-config',
+                                    'tab'       => 'google-sheet',
+                                    'feed_page' => 999999999,
+                                ),
+                                admin_url('admin.php')
+                            )
+                        ),
+                        'format'    => '',
+                        'current'   => $current_page,
+                        'total'     => $total_pages,
+                        'prev_text' => __('&laquo; Previous', 'gsheetconnector-forminator'),
+                        'next_text' => __('Next &raquo;', 'gsheetconnector-forminator'),
+                        'type'      => 'list',
+                    )));
+                    ?>
+                </nav>
+            <?php endif; ?>
+        </div>
+        <div id="formntr-feed-not-connected-popup" class="frmntr-popup-overlay d-none">
+            <div class="frmntr-popup text-center">
+                <div class="gsc-modal-title"><?php esc_html_e('Google Sheet Connection Required', 'gsheetconnector-forminator'); ?></div>
+                <p class="gsc-modal-text"><?php esc_html_e('Connect this feed to a Google Sheet before changing its status to enabled.', 'gsheetconnector-forminator'); ?></p>
+                <div class="popup-actions d-flex justify-center gap-10">
+                    <button type="button" class="btn deactivate-btn formntr-feed-not-connected-close"><?php esc_html_e('Close', 'gsheetconnector-forminator'); ?></button>
+                    <a id="formntr-connect-feed-link" class="btn btn-primary link-hover-white" href="#"><?php esc_html_e('Connect Feed', 'gsheetconnector-forminator'); ?></a>
+                </div>
+            </div>
         </div>
     <?php } ?>
 <?php
 }
 ?>
+<script>
+    (function() {
+        var openBtn = document.getElementById('gsfrmn-open-import');
+        var popup = document.getElementById('gsfrmn-import-popup');
+        if (!openBtn || !popup) {
+            return;
+        }
+
+        var popupMsg = document.getElementById('gsfrmn-import-msg');
+        var popupMsgTimer;
+
+        function clearPopupMessage() {
+            window.clearTimeout(popupMsgTimer);
+            if (!popupMsg) {
+                return;
+            }
+            popupMsg.classList.add('d-none');
+            popupMsg.classList.remove('gsc-error', 'gsc-success');
+            popupMsg.textContent = '';
+        }
+
+        // Show the import result inside the popup; hide it again after 2 seconds.
+        function showPopupMessage(text, isSuccess) {
+            if (!popupMsg) {
+                return;
+            }
+            clearPopupMessage();
+            popupMsg.textContent = text;
+            popupMsg.classList.add(isSuccess ? 'gsc-success' : 'gsc-error');
+            popupMsg.classList.remove('d-none');
+            popupMsgTimer = window.setTimeout(clearPopupMessage, 2000);
+        }
+
+        function close() {
+            clearPopupMessage();
+            popup.classList.add('d-none');
+            var f = popup.querySelector('form');
+            if (f) {
+                f.reset();
+            }
+        }
+
+        openBtn.addEventListener('click', function() {
+            popup.classList.remove('d-none');
+        });
+        var importFailureMessage = <?php echo wp_json_encode(__('Unable to import feed. Please try again.', 'gsheetconnector-forminator')); ?>;
+        var exportFailureMessage = <?php echo wp_json_encode(__('Unable to export feed. Please try again.', 'gsheetconnector-forminator')); ?>;
+        var importForm = popup.querySelector('form');
+        var importButton = document.getElementById('gsfrmn-import-submit');
+        var importLoader = document.getElementById('gsfrmn-import-loader');
+        var importMessageTimer;
+        var $initialImportMessage = jQuery('.feed-error-message:visible, .feed-success-message:visible').filter(function() {
+            return jQuery(this).text().trim() !== '';
+        }).first();
+        if ($initialImportMessage.length) {
+            importMessageTimer = window.setTimeout(function() {
+                $initialImportMessage.fadeOut(300, function() {
+                    jQuery(this).addClass('d-none').empty();
+                });
+            }, 6000);
+        }
+
+        function showImportMessage($message, text) {
+            window.clearTimeout(importMessageTimer);
+            jQuery('.feed-error-message, .feed-success-message').stop(true, true).hide().empty();
+            $message.text(text).removeClass('d-none').fadeIn(200);
+            importMessageTimer = window.setTimeout(function() {
+                $message.fadeOut(300, function() {
+                    jQuery(this).addClass('d-none').empty();
+                });
+            }, 6000);
+        }
+
+        var importFileInput = importForm ? importForm.querySelector('input[type="file"]') : null;
+        var importFileLabel = importForm ? importForm.querySelector('label[for="gsfrmn_import_file"]') : null;
+        if (importFileInput && importFileLabel) {
+            importFileLabel.addEventListener('click', function(e) {
+                e.preventDefault();
+                importFileInput.click();
+            });
+            importFileInput.addEventListener('change', function() {
+                var filename = importFileLabel.querySelector('.gsc-upload-text span');
+                if (importFileInput.files.length && filename) {
+                    filename.textContent = importFileInput.files[0].name;
+                }
+            });
+        }
+        if (importForm && importButton) {
+            importForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                clearPopupMessage();
+
+                importButton.disabled = true;
+                if (importLoader) {
+                    importLoader.classList.add('loading');
+                }
+
+                jQuery.ajax({
+                    url: ajaxurl,
+                    type: 'POST',
+                    data: new FormData(importForm),
+                    processData: false,
+                    contentType: false,
+                    dataType: 'json'
+                }).done(function(response) {
+                    if (response && response.success) {
+                        showPopupMessage(response.data, true);
+                        setTimeout(function() {
+                            window.location.reload();
+                        }, 2000);
+                        return;
+                    }
+
+                    var message = response && typeof response.data === 'string' ?
+                        response.data :
+                        importFailureMessage;
+                    showPopupMessage(message, false);
+                }).fail(function(xhr) {
+                    var response = xhr.responseJSON;
+                    var message = response && typeof response.data === 'string' ?
+                        response.data :
+                        importFailureMessage;
+                    showPopupMessage(message, false);
+                }).always(function() {
+                    importButton.disabled = false;
+                    if (importLoader) {
+                        importLoader.classList.remove('loading');
+                    }
+                });
+            });
+        }
+        popup.querySelectorAll('.gsfrmn-popup-close').forEach(function(b) {
+            b.addEventListener('click', close);
+        });
+        popup.addEventListener('click', function(e) {
+            if (e.target === popup) {
+                close();
+            }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && !popup.classList.contains('d-none')) {
+                close();
+            }
+        });
+
+        // remove the import parameters so a refresh doesn't show the message again
+        var url = new URL(window.location.href);
+        var importParams = ['gsfrmn_imported', 'gsfrmn_skipped', 'gsfrmn_mismatch', 'gsfrmn_type_mismatch', 'gsfrmn_type_info_missing', 'gsfrmn_form_mismatch', 'gsfrmn_source_form_info_missing'];
+        var hasImportResult = importParams.some(function(p) {
+            return url.searchParams.has(p);
+        });
+        if (hasImportResult) {
+            importParams.forEach(function(p) {
+                url.searchParams.delete(p);
+            });
+            window.history.replaceState({}, '', url.toString());
+        }
+
+        document.querySelectorAll('.export-feed').forEach(function(exportLink) {
+            exportLink.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                var $success = jQuery('.feed-success-message');
+                var $error = jQuery('.feed-error-message');
+                $success.stop(true, true).hide().text('');
+                $error.stop(true, true).hide().text('');
+
+                fetch(exportLink.href, {
+                    credentials: 'same-origin'
+                }).then(function(response) {
+                    if (!response.ok) {
+                        throw new Error(exportFailureMessage);
+                    }
+
+                    var contentType = response.headers.get('Content-Type') || '';
+                    if (!/application\/json/i.test(contentType)) {
+                        throw new Error(exportFailureMessage);
+                    }
+
+                    var disposition = response.headers.get('Content-Disposition') || '';
+                    var filenameMatch = disposition.match(/filename="?([^";]+)"?/i);
+                    var filename = filenameMatch ? filenameMatch[1] : 'feed-export.json';
+                    return response.blob().then(function(file) {
+                        return {
+                            file: file,
+                            filename: filename
+                        };
+                    });
+                }).then(function(result) {
+                    var downloadUrl = window.URL.createObjectURL(result.file);
+                    var downloadLink = document.createElement('a');
+                    downloadLink.href = downloadUrl;
+                    downloadLink.download = result.filename;
+                    document.body.appendChild(downloadLink);
+                    downloadLink.click();
+                    downloadLink.remove();
+                    window.setTimeout(function() {
+                        window.URL.revokeObjectURL(downloadUrl);
+                    }, 1000);
+                }).catch(function() {
+                    $error.text(exportFailureMessage).fadeIn(200);
+                });
+            });
+        });
+    })();
+</script>

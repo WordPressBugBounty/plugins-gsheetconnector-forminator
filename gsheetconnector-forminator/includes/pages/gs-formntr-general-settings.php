@@ -33,6 +33,7 @@ switch ($active_tab) {
             'general_settings' => esc_html__('General Settings', 'gsheetconnector-forminator'),
             'role_settings' => esc_html__('Role Permissions', 'gsheetconnector-forminator'),
             'beta_version' => esc_html__('Version Control', 'gsheetconnector-forminator'),
+            'webhook' => esc_html__('Webhooks', 'gsheetconnector-forminator'),
 
         );
 
@@ -150,6 +151,12 @@ switch ($active_tab) {
                 break;
             case 'role_settings':
                 include GS_FORMNTR_PATH . "includes/pages/gs-formntr-role-setting.php";
+                break;
+            case 'webhook':
+                echo '<div class="wrap w-100 m-0"><div class="inner-wrap w-100 bg-white p-40">';
+                // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- routing only.
+                include GS_FORMNTR_PATH . (isset($_GET['webhook_id']) ? 'includes/pages/gs-formntr-edit-webhook.php' : 'includes/pages/gs-formntr-webhook.php');
+                echo '</div></div>';
                 break;
             case 'beta_version':
                 include(GS_FORMNTR_PATH . "includes/pages/gs-formntr-beta-version.php");
